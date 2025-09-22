@@ -1,0 +1,636 @@
+{
+	"info": {
+		"_postman_id": "promotion-api-test-collection",
+		"name": "Promotion API Test Collection",
+		"description": "Collection để test các API khuyến mãi của hệ thống rạp phim",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Chiến Dịch Khuyến Mãi",
+			"item": [
+				{
+					"name": "Lấy tất cả chiến dịch",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/campaigns",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "campaigns"]
+						}
+					}
+				},
+				{
+					"name": "Lấy chiến dịch theo ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/campaigns/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "campaigns", "1"]
+						}
+					}
+				},
+				{
+					"name": "Tạo chiến dịch mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tenChienDich\": \"Mùa Hè Sôi Động 2025\",\n  \"moTa\": \"Khuyến mãi đặc biệt cho mùa hè với nhiều ưu đãi hấp dẫn\",\n  \"loaiChienDich\": \"SU_KIEN\",\n  \"ngayBatDau\": \"2025-06-01T00:00:00\",\n  \"ngayKetThuc\": \"2025-08-31T23:59:59\",\n  \"trangThai\": \"HOAT_DONG\",\n  \"hinhAnhBanner\": \"/banners/summer-2025.jpg\",\n  \"mauSac\": \"#FF6B35\",\n  \"uuTien\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/campaigns",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "campaigns"]
+						}
+					}
+				},
+				{
+					"name": "Cập nhật chiến dịch",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tenChienDich\": \"Mùa Hè Sôi Động 2025 - Cập nhật\",\n  \"moTa\": \"Khuyến mãi đặc biệt cho mùa hè với nhiều ưu đãi hấp dẫn - Đã cập nhật\",\n  \"loaiChienDich\": \"SU_KIEN\",\n  \"ngayBatDau\": \"2025-06-01T00:00:00\",\n  \"ngayKetThuc\": \"2025-08-31T23:59:59\",\n  \"trangThai\": \"HOAT_DONG\",\n  \"hinhAnhBanner\": \"/banners/summer-2025-updated.jpg\",\n  \"mauSac\": \"#FF6B35\",\n  \"uuTien\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/campaigns/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "campaigns", "1"]
+						}
+					}
+				},
+				{
+					"name": "Xóa chiến dịch",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/campaigns/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "campaigns", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy chiến dịch theo loại",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/campaigns/type/SU_KIEN",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "campaigns", "type", "SU_KIEN"]
+						}
+					}
+				},
+				{
+					"name": "Lấy chiến dịch đang hoạt động",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/campaigns/active",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "campaigns", "active"]
+						}
+					}
+				},
+				{
+					"name": "Lấy chiến dịch theo thời gian",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/campaigns/time-range?tuNgay=2025-01-01T00:00:00&denNgay=2025-12-31T23:59:59",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "campaigns", "time-range"],
+							"query": [
+								{
+									"key": "tuNgay",
+									"value": "2025-01-01T00:00:00"
+								},
+								{
+									"key": "denNgay",
+									"value": "2025-12-31T23:59:59"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Khuyến Mãi Chi Tiết",
+			"item": [
+				{
+					"name": "Lấy tất cả khuyến mãi",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions"]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi theo ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "1"]
+						}
+					}
+				},
+				{
+					"name": "Tạo khuyến mãi mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idChienDich\": 1,\n  \"tenKhuyenMai\": \"Giảm 20% Mùa Hè\",\n  \"moTa\": \"Giảm 20% cho tất cả vé phim trong mùa hè\",\n  \"loaiGiam\": \"PHAN_TRAM\",\n  \"phanTramGiam\": 20.00,\n  \"mucGiamToiDa\": 50000.00,\n  \"dieuKienApDung\": \"Áp dụng cho tất cả phim từ 1/6 - 31/8\",\n  \"soLuongToiDa\": 1000,\n  \"trangThai\": \"HOAT_DONG\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions"]
+						}
+					}
+				},
+				{
+					"name": "Cập nhật khuyến mãi",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idChienDich\": 1,\n  \"tenKhuyenMai\": \"Giảm 25% Mùa Hè - Cập nhật\",\n  \"moTa\": \"Giảm 25% cho tất cả vé phim trong mùa hè - Đã cập nhật\",\n  \"loaiGiam\": \"PHAN_TRAM\",\n  \"phanTramGiam\": 25.00,\n  \"mucGiamToiDa\": 60000.00,\n  \"dieuKienApDung\": \"Áp dụng cho tất cả phim từ 1/6 - 31/8\",\n  \"soLuongToiDa\": 1000,\n  \"trangThai\": \"HOAT_DONG\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "1"]
+						}
+					}
+				},
+				{
+					"name": "Xóa khuyến mãi",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi theo chiến dịch",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/campaign/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "campaign", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi đang hoạt động",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/active",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "active"]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi theo loại",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/type/PHAN_TRAM",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "type", "PHAN_TRAM"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Tính Toán Khuyến Mãi",
+			"item": [
+				{
+					"name": "Tính toán khuyến mãi cho hóa đơn",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"khachHang\": {\n    \"idKhachHang\": 1,\n    \"hangThanhVien\": \"DONG\"\n  },\n  \"tongTien\": 150000,\n  \"danhSachPhim\": [\n    {\n      \"idPhim\": 1,\n      \"tenPhim\": \"Avengers: Endgame\"\n    }\n  ],\n  \"danhSachRap\": [\n    {\n      \"idRapChieu\": 1,\n      \"tenRapChieu\": \"CGV Aeon Mall\"\n    }\n  ],\n  \"danhSachCombo\": [\n    {\n      \"idCombo\": 1,\n      \"tenCombo\": \"Combo Gia Đình\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/calculate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "calculate"]
+						}
+					}
+				},
+				{
+					"name": "Áp dụng khuyến mãi cho hóa đơn",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/1/apply?idHoaDon=1&soTienGiam=20000",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "1", "apply"],
+							"query": [
+								{
+									"key": "idHoaDon",
+									"value": "1"
+								},
+								{
+									"key": "soTienGiam",
+									"value": "20000"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Khuyến Mãi Theo Đối Tượng",
+			"item": [
+				{
+					"name": "Lấy khuyến mãi sinh viên",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/student",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "student"]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi VIP",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/vip",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "vip"]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi sinh nhật",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/birthday?idKhachHang=1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "birthday"],
+							"query": [
+								{
+									"key": "idKhachHang",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi khách hàng mới",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/new-customer?idKhachHang=1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "new-customer"],
+							"query": [
+								{
+									"key": "idKhachHang",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Khuyến Mãi Theo Thời Gian",
+			"item": [
+				{
+					"name": "Lấy Flash Sale đang hoạt động",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/flash-sale",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "flash-sale"]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi cuối tuần",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/weekend",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "weekend"]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi theo giờ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/hourly",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "hourly"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Khuyến Mãi Theo Sản Phẩm",
+			"item": [
+				{
+					"name": "Lấy khuyến mãi theo phim",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/movie/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "movie", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi theo rạp",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/theater/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "theater", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy khuyến mãi combo",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/combo",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "combo"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Thống Kê Và Báo Cáo",
+			"item": [
+				{
+					"name": "Lấy tổng tiền giảm theo thời gian",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/statistics/total-discount?tuNgay=2025-01-01T00:00:00&denNgay=2025-12-31T23:59:59",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "statistics", "total-discount"],
+							"query": [
+								{
+									"key": "tuNgay",
+									"value": "2025-01-01T00:00:00"
+								},
+								{
+									"key": "denNgay",
+									"value": "2025-12-31T23:59:59"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Lấy số lượng khuyến mãi sử dụng theo thời gian",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/statistics/usage-count?tuNgay=2025-01-01T00:00:00&denNgay=2025-12-31T23:59:59",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "statistics", "usage-count"],
+							"query": [
+								{
+									"key": "tuNgay",
+									"value": "2025-01-01T00:00:00"
+								},
+								{
+									"key": "denNgay",
+									"value": "2025-12-31T23:59:59"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Lấy báo cáo hiệu quả khuyến mãi",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/statistics/effectiveness?tuNgay=2025-01-01T00:00:00&denNgay=2025-12-31T23:59:59",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "statistics", "effectiveness"],
+							"query": [
+								{
+									"key": "tuNgay",
+									"value": "2025-01-01T00:00:00"
+								},
+								{
+									"key": "denNgay",
+									"value": "2025-12-31T23:59:59"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Quản Lý Lịch Sử",
+			"item": [
+				{
+					"name": "Lấy lịch sử sử dụng khuyến mãi theo khách hàng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/history/customer/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "history", "customer", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy lịch sử sử dụng khuyến mãi theo thời gian",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/history/time-range?tuNgay=2025-01-01T00:00:00&denNgay=2025-12-31T23:59:59",
+							"host": ["{{base_url}}"],
+							"path": ["api", "promotions", "history", "time-range"],
+							"query": [
+								{
+									"key": "tuNgay",
+									"value": "2025-01-01T00:00:00"
+								},
+								{
+									"key": "denNgay",
+									"value": "2025-12-31T23:59:59"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

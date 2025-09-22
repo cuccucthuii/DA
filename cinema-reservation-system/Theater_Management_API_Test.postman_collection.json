@@ -1,0 +1,114 @@
+{
+  "info": {
+    "_postman_id": "theater-management-system",
+    "name": "Theater Management API",
+    "description": "API testing collection for Theater (Rap Chieu) Management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CRUD",
+      "item": [
+        {
+          "name": "Get All Theaters",
+          "request": {"method": "GET", "url": {"raw": "{{base_url}}/api/rap_chieu", "host": ["{{base_url}}"], "path": ["api","rap_chieu"]}},
+          "response": []
+        },
+        {
+          "name": "Get Theater by ID",
+          "request": {"method": "GET", "url": {"raw": "{{base_url}}/api/rap_chieu/1", "host": ["{{base_url}}"], "path": ["api","rap_chieu","1"]}},
+          "response": []
+        },
+        {
+          "name": "Create Theater",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"tenRapChieu\": \"Beta Quận 7\",\n  \"diaChi\": \"123 Nguyễn Văn Linh, Q7, HCM\",\n  \"soDienThoai\": \"0909123456\",\n  \"trangThaiRapChieu\": \"HOAT_DONG\"\n}"},
+            "url": {"raw": "{{base_url}}/api/rap_chieu", "host": ["{{base_url}}"], "path": ["api","rap_chieu"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Update Theater",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"tenRapChieu\": \"Beta Quận 7 - Updated\",\n  \"diaChi\": \"123 Nguyễn Văn Linh, Q7, HCM\",\n  \"soDienThoai\": \"0909123456\",\n  \"trangThaiRapChieu\": \"TAM_DUNG\"\n}"},
+            "url": {"raw": "{{base_url}}/api/rap_chieu/1", "host": ["{{base_url}}"], "path": ["api","rap_chieu","1"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Theater",
+          "request": {"method": "DELETE", "url": {"raw": "{{base_url}}/api/rap_chieu/1", "host": ["{{base_url}}"], "path": ["api","rap_chieu","1"]}},
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Search & Utils",
+      "item": [
+        {
+          "name": "Search Theaters",
+          "request": {"method": "GET", "url": {"raw": "{{base_url}}/api/rap_chieu/search?keyword=Beta&trangThai=HOAT_DONG&diaChi=HCM", "host": ["{{base_url}}"], "path": ["api","rap_chieu","search"], "query": [{"key":"keyword","value":"Beta"},{"key":"trangThai","value":"HOAT_DONG"},{"key":"diaChi","value":"HCM"}]}},
+          "response": []
+        },
+        {
+          "name": "List Active Theaters",
+          "request": {"method": "GET", "url": {"raw": "{{base_url}}/api/rap_chieu/active", "host": ["{{base_url}}"], "path": ["api","rap_chieu","active"]}},
+          "response": []
+        },
+        {
+          "name": "Theater Stats",
+          "request": {"method": "GET", "url": {"raw": "{{base_url}}/api/rap_chieu/stats", "host": ["{{base_url}}"], "path": ["api","rap_chieu","stats"]}},
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [{"key": "base_url", "value": "http://localhost:8080"}]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,764 @@
+{
+	"info": {
+		"_postman_id": "beta-cinemas-booking-system",
+		"name": "Beta Cinemas Booking System API Test",
+		"description": "Collection để test API của hệ thống đặt vé Beta Cinemas hoàn chỉnh",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. CRUD Cơ Bản",
+			"item": [
+				{
+					"name": "Tạo đặt vé mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idKhachHang\": 1,\n  \"idLichChieu\": 1,\n  \"idRapChieu\": 1,\n  \"idPhongChieu\": 1,\n  \"danhSachIdGhe\": [1, 2],\n  \"loaiVe\": \"VE_THUONG\",\n  \"ghiChu\": \"Khách hàng VIP\",\n  \"phuongThucThanhToan\": \"TIEN_MAT\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/tao-dat-ve",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "tao-dat-ve"]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé theo ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé theo mã",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/ma/BETA001",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "ma", "BETA001"]
+						}
+					}
+				},
+				{
+					"name": "Cập nhật đặt vé",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idDatVe\": 1,\n  \"danhSachIdGhe\": [1, 2, 3],\n  \"loaiVe\": \"VE_3D\",\n  \"ghiChu\": \"Cập nhật thông tin\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/cap-nhat",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "cap-nhat"]
+						}
+					}
+				},
+				{
+					"name": "Xóa đặt vé",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy tất cả đặt vé",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/tat-ca",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "tat-ca"]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé phân trang",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/phan-trang?page=0&size=10&sortBy=ngayDatVe&sortDir=desc",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "phan-trang"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sortBy",
+									"value": "ngayDatVe"
+								},
+								{
+									"key": "sortDir",
+									"value": "desc"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Quản lý Trạng thái",
+			"item": [
+				{
+					"name": "Xác nhận đặt vé",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/1/xac-nhan",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "1", "xac-nhan"]
+						}
+					}
+				},
+				{
+					"name": "Hủy vé",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idDatVe\": 1,\n  \"lyDoHuy\": \"Khách hàng yêu cầu hủy\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/huy-ve",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "huy-ve"]
+						}
+					}
+				},
+				{
+					"name": "Thanh toán vé",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idDatVe\": 1,\n  \"phuongThucThanhToan\": \"VNPAY\",\n  \"maGiaoDich\": \"VNPAY_123456789\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/thanh-toan",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "thanh-toan"]
+						}
+					}
+				},
+				{
+					"name": "Check-in vé",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idDatVe\": 1,\n  \"maDatVe\": \"BETA001\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/checkin",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "checkin"]
+						}
+					}
+				},
+				{
+					"name": "Cập nhật vé hết hạn",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/cap-nhat-ve-het-han",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "cap-nhat-ve-het-han"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Tìm kiếm và Lọc",
+			"item": [
+				{
+					"name": "Tìm kiếm đặt vé",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"maDatVe\": \"BETA\",\n  \"trangThaiDatVe\": \"DA_THANH_TOAN\",\n  \"daThanhToan\": true,\n  \"tuNgay\": \"2024-01-01T00:00:00\",\n  \"denNgay\": \"2024-12-31T23:59:59\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/tim-kiem?page=0&size=10",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "tim-kiem"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé theo khách hàng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/khach-hang/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "khach-hang", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé theo email khách hàng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/khach-hang/email/khachhang@example.com",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "khach-hang", "email", "khachhang@example.com"]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé theo số điện thoại",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/khach-hang/so-dien-thoai/0123456789",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "khach-hang", "so-dien-thoai", "0123456789"]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé theo trạng thái",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/trang-thai/DA_THANH_TOAN",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "trang-thai", "DA_THANH_TOAN"]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé theo rạp chiếu",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/rap-chieu/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "rap-chieu", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé theo phim",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/phim/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "phim", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé theo lịch chiếu",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/lich-chieu/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "lich-chieu", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy đặt vé theo thời gian",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/thoi-gian?tuNgay=2024-01-01T00:00:00&denNgay=2024-12-31T23:59:59",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "thoi-gian"],
+							"query": [
+								{
+									"key": "tuNgay",
+									"value": "2024-01-01T00:00:00"
+								},
+								{
+									"key": "denNgay",
+									"value": "2024-12-31T23:59:59"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Kiểm tra và Validation",
+			"item": [
+				{
+					"name": "Kiểm tra ghế có thể đặt",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/kiem-tra-ghe?danhSachIdGhe=1&danhSachIdGhe=2&idLichChieu=1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "kiem-tra-ghe"],
+							"query": [
+								{
+									"key": "danhSachIdGhe",
+									"value": "1"
+								},
+								{
+									"key": "danhSachIdGhe",
+									"value": "2"
+								},
+								{
+									"key": "idLichChieu",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Kiểm tra khách hàng có thể đặt vé",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/kiem-tra-khach-hang/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "kiem-tra-khach-hang", "1"]
+						}
+					}
+				},
+				{
+					"name": "Kiểm tra lịch chiếu hợp lệ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/kiem-tra-lich-chieu/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "kiem-tra-lich-chieu", "1"]
+						}
+					}
+				},
+				{
+					"name": "Kiểm tra vé có thể hủy",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/1/co-the-huy",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "1", "co-the-huy"]
+						}
+					}
+				},
+				{
+					"name": "Kiểm tra vé có thể check-in",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/1/co-the-checkin",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "1", "co-the-checkin"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Thống kê và Báo cáo",
+			"item": [
+				{
+					"name": "Lấy thống kê tổng quan",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/thong-ke/tong-quan",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "thong-ke", "tong-quan"]
+						}
+					}
+				},
+				{
+					"name": "Lấy thống kê theo rạp",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/thong-ke/rap/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "thong-ke", "rap", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy thống kê theo phim",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/thong-ke/phim/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "thong-ke", "phim", "1"]
+						}
+					}
+				},
+				{
+					"name": "Lấy thống kê theo thời gian",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/thong-ke/thoi-gian?tuNgay=2024-01-01T00:00:00&denNgay=2024-12-31T23:59:59",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "thong-ke", "thoi-gian"],
+							"query": [
+								{
+									"key": "tuNgay",
+									"value": "2024-01-01T00:00:00"
+								},
+								{
+									"key": "denNgay",
+									"value": "2024-12-31T23:59:59"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Tính tổng doanh thu theo thời gian",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/doanh-thu/thoi-gian?tuNgay=2024-01-01T00:00:00&denNgay=2024-12-31T23:59:59",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "doanh-thu", "thoi-gian"],
+							"query": [
+								{
+									"key": "tuNgay",
+									"value": "2024-01-01T00:00:00"
+								},
+								{
+									"key": "denNgay",
+									"value": "2024-12-31T23:59:59"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Tính tổng doanh thu theo rạp",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/doanh-thu/rap/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "doanh-thu", "rap", "1"]
+						}
+					}
+				},
+				{
+					"name": "Tính tổng doanh thu theo phim",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/doanh-thu/phim/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "doanh-thu", "phim", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Tính năng Đặc biệt",
+			"item": [
+				{
+					"name": "Lấy vé sắp chiếu",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/ve-sap-chieu",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "ve-sap-chieu"]
+						}
+					}
+				},
+				{
+					"name": "Lấy vé chưa check-in",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/ve-chua-checkin",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "ve-chua-checkin"]
+						}
+					}
+				},
+				{
+					"name": "Gửi email xác nhận đặt vé",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/1/gui-email-xac-nhan",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "1", "gui-email-xac-nhan"]
+						}
+					}
+				},
+				{
+					"name": "Gửi email nhắc nhở",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/1/gui-email-nhac-nho",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "1", "gui-email-nhac-nho"]
+						}
+					}
+				},
+				{
+					"name": "Gửi SMS xác nhận đặt vé",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/1/gui-sms-xac-nhan",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "1", "gui-sms-xac-nhan"]
+						}
+					}
+				},
+				{
+					"name": "Tạo mã QR cho vé",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/1/ma-qr",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "1", "ma-qr"]
+						}
+					}
+				},
+				{
+					"name": "Xuất báo cáo Excel",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/xuat-bao-cao-excel?tuNgay=2024-01-01T00:00:00&denNgay=2024-12-31T23:59:59&idRapChieu=1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "xuat-bao-cao-excel"],
+							"query": [
+								{
+									"key": "tuNgay",
+									"value": "2024-01-01T00:00:00"
+								},
+								{
+									"key": "denNgay",
+									"value": "2024-12-31T23:59:59"
+								},
+								{
+									"key": "idRapChieu",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Xuất báo cáo PDF",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/beta-cinemas/booking/1/xuat-bao-cao-pdf",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beta-cinemas", "booking", "1", "xuat-bao-cao-pdf"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Beta Cinemas Booking System API Test",
+					"console.log('Testing Beta Cinemas Booking System API...');"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Test response",
+					"pm.test('Status code is 200', function () {",
+					"    pm.response.to.have.status(200);",
+					"});",
+					"",
+					"pm.test('Response time is less than 2000ms', function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(2000);",
+					"});",
+					"",
+					"pm.test('Response has required fields', function () {",
+					"    const responseJson = pm.response.json();",
+					"    if (responseJson && typeof responseJson === 'object') {",
+					"        pm.expect(responseJson).to.have.property('idDatVe');",
+					"    }",
+					"});"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "api_version",
+			"value": "v1",
+			"type": "string"
+		}
+	]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

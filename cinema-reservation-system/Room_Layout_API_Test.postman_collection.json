@@ -1,0 +1,182 @@
+{
+	"info": {
+		"_postman_id": "room-layout-api-test",
+		"name": "Room Layout API Test",
+		"description": "Collection để test các API quản lý layout phòng chiếu dựa trên diện tích",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Tính toán số ghế từ diện tích",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/phong-layout/calculate-seats?dienTich=100",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"phong-layout",
+						"calculate-seats"
+					],
+					"query": [
+						{
+							"key": "dienTich",
+							"value": "100"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "2. Tạo ghế theo grid (Excel-like)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/phong-layout/generate-seats?chieuRong=8&chieuDai=10",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"phong-layout",
+						"generate-seats"
+					],
+					"query": [
+						{
+							"key": "chieuRong",
+							"value": "8"
+						},
+						{
+							"key": "chieuDai",
+							"value": "10"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "3. Tạo layout phòng chiếu",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"idPhong\": 1,\n    \"chieuRong\": 8,\n    \"chieuDai\": 10,\n    \"dienTich\": 100.0,\n    \"giaGheThuong\": 50000.0,\n    \"giaGheVIP\": 80000.0,\n    \"giaGheCouple\": 120000.0,\n    \"loaiGheMacDinh\": \"THUONG\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/phong-layout",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"phong-layout"
+					]
+				}
+			}
+		},
+		{
+			"name": "4. Lấy layout phòng chiếu",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/phong-layout/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"phong-layout",
+						"1"
+					]
+				}
+			}
+		},
+		{
+			"name": "5. Lấy tất cả layout phòng chiếu",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/phong-layout",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"phong-layout"
+					]
+				}
+			}
+		},
+		{
+			"name": "6. Cập nhật layout phòng chiếu",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"idPhong\": 1,\n    \"chieuRong\": 10,\n    \"chieuDai\": 12,\n    \"dienTich\": 120.0,\n    \"giaGheThuong\": 55000.0,\n    \"giaGheVIP\": 85000.0,\n    \"giaGheCouple\": 125000.0,\n    \"loaiGheMacDinh\": \"THUONG\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/phong-layout/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"phong-layout",
+						"1"
+					]
+				}
+			}
+		},
+		{
+			"name": "7. Xóa layout phòng chiếu",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/phong-layout/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"phong-layout",
+						"1"
+					]
+				}
+			}
+		}
+	]
+} 

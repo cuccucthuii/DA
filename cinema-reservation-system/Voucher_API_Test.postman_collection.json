@@ -1,0 +1,305 @@
+{
+	"info": {
+		"_postman_id": "voucher-api-test",
+		"name": "Voucher API Test",
+		"description": "Test collection for Voucher Management API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Voucher CRUD Operations",
+			"item": [
+				{
+					"name": "Get All Vouchers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Voucher by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Voucher",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"tenVoucher\": \"GIAM_20_PERCENT\",\n    \"phanTramGiam\": 20.00,\n    \"mucGiamToiDa\": 50000.00,\n    \"soTienGiam\": null,\n    \"ngayBatDau\": \"2024-01-01\",\n    \"ngayKetThuc\": \"2024-12-31\",\n    \"soLuong\": 100,\n    \"dieuKienGiam\": \"Áp dụng cho đơn hàng từ 100,000 VNĐ\",\n    \"ngayTao\": \"2024-01-01\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/vouchers",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Voucher",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"tenVoucher\": \"GIAM_25_PERCENT\",\n    \"phanTramGiam\": 25.00,\n    \"mucGiamToiDa\": 75000.00,\n    \"soTienGiam\": null,\n    \"ngayBatDau\": \"2024-01-01\",\n    \"ngayKetThuc\": \"2024-12-31\",\n    \"soLuong\": 50,\n    \"dieuKienGiam\": \"Áp dụng cho đơn hàng từ 150,000 VNĐ\",\n    \"ngayTao\": \"2024-01-01\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Voucher",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Voucher Business Operations",
+			"item": [
+				{
+					"name": "Get Available Vouchers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/available",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "available"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Customer Vouchers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/customer/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "customer", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validate Voucher",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"voucherCode\": \"GIAM_20_PERCENT\",\n    \"orderAmount\": 200000.00,\n    \"customerId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/validate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "validate"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Apply Voucher to Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": 1,\n    \"voucherId\": 1,\n    \"orderId\": null\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/apply",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "apply"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Assign Voucher to Customer",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/assign?customerId=1&voucherId=1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "assign"],
+							"query": [
+								{
+									"key": "customerId",
+									"value": "1"
+								},
+								{
+									"key": "voucherId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Use Voucher",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/use/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "use", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Voucher Advanced Operations",
+			"item": [
+				{
+					"name": "Get Vouchers by Date Range",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/date-range?startDate=2024-01-01&endDate=2024-12-31",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "date-range"],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2024-12-31"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Vouchers by Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/status/HOAT_DONG",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "status", "HOAT_DONG"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Voucher by Code",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/code/GIAM_20_PERCENT",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "code", "GIAM_20_PERCENT"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Calculate Discount",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/calculate?voucherCode=GIAM_20_PERCENT&orderAmount=200000",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "calculate"],
+							"query": [
+								{
+									"key": "voucherCode",
+									"value": "GIAM_20_PERCENT"
+								},
+								{
+									"key": "orderAmount",
+									"value": "200000"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check Customer Voucher",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/vouchers/check/1/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "vouchers", "check", "1", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8081"
+		}
+	]
+}

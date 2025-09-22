@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Bulk Schedule Showtimes - Auto Generation",
+    "description": "Test endpoint /bulk-schedule để tạo nhiều suất chiếu tự động theo pattern"
+  },
+  "item": [
+    {
+      "name": "1. Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tenDangNhap\": \"admin\",\n  \"matKhau\": \"admin123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. DAILY Pattern - 7 ngày liên tiếp",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"tenSuatChieu\": \"Nhà bà nữ - DAILY\",\n  \"gioChieu\": \"10:00:00\",\n  \"thoiGianBatDau\": \"10:00:00\",\n  \"thoiGianKetThuc\": \"12:00:00\",\n  \"giaVe\": 80000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Tự động tạo hàng ngày\",\n  \"ngayBatDau\": \"2025-09-20\",\n  \"ngayKetThuc\": \"2025-09-26\",\n  \"repeatPattern\": \"DAILY\",\n  \"skipWeekends\": false,\n  \"skipHolidays\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. WEEKDAYS Pattern - Chỉ ngày trong tuần",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"tenSuatChieu\": \"Nhà bà nữ - WEEKDAYS\",\n  \"gioChieu\": \"14:00:00\",\n  \"thoiGianBatDau\": \"14:00:00\",\n  \"thoiGianKetThuc\": \"16:00:00\",\n  \"giaVe\": 80000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Chỉ ngày trong tuần (T2-T6)\",\n  \"ngayBatDau\": \"2025-09-20\",\n  \"ngayKetThuc\": \"2025-09-26\",\n  \"repeatPattern\": \"WEEKDAYS\",\n  \"skipWeekends\": true,\n  \"skipHolidays\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. WEEKENDS Pattern - Chỉ cuối tuần",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"tenSuatChieu\": \"Nhà bà nữ - WEEKENDS\",\n  \"gioChieu\": \"18:00:00\",\n  \"thoiGianBatDau\": \"18:00:00\",\n  \"thoiGianKetThuc\": \"20:00:00\",\n  \"giaVe\": 100000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Chỉ cuối tuần (T7, CN)\",\n  \"ngayBatDau\": \"2025-09-20\",\n  \"ngayKetThuc\": \"2025-09-26\",\n  \"repeatPattern\": \"WEEKENDS\",\n  \"skipWeekends\": false,\n  \"skipHolidays\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. CUSTOM Pattern - Ngày cụ thể",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"tenSuatChieu\": \"Nhà bà nữ - CUSTOM\",\n  \"gioChieu\": \"20:00:00\",\n  \"thoiGianBatDau\": \"20:00:00\",\n  \"thoiGianKetThuc\": \"22:00:00\",\n  \"giaVe\": 120000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Ngày cụ thể được chọn\",\n  \"ngayBatDau\": \"2025-09-20\",\n  \"ngayKetThuc\": \"2025-09-26\",\n  \"repeatPattern\": \"CUSTOM\",\n  \"ngayCuThe\": [\n    \"2025-09-20\",\n    \"2025-09-22\",\n    \"2025-09-24\",\n    \"2025-09-26\"\n  ],\n  \"skipWeekends\": false,\n  \"skipHolidays\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. ALTERNATE_DAYS Pattern - Cách ngày",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"tenSuatChieu\": \"Nhà bà nữ - ALTERNATE_DAYS\",\n  \"gioChieu\": \"16:00:00\",\n  \"thoiGianBatDau\": \"16:00:00\",\n  \"thoiGianKetThuc\": \"18:00:00\",\n  \"giaVe\": 90000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Cách ngày (1 ngày nghỉ, 1 ngày chiếu)\",\n  \"ngayBatDau\": \"2025-09-20\",\n  \"ngayKetThuc\": \"2025-09-26\",\n  \"repeatPattern\": \"ALTERNATE_DAYS\",\n  \"skipWeekends\": false,\n  \"skipHolidays\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. Multiple Times per Day - Với gioChieuBoSung",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"tenSuatChieu\": \"Nhà bà nữ - MULTIPLE_TIMES\",\n  \"gioChieu\": \"10:00:00\",\n  \"thoiGianBatDau\": \"10:00:00\",\n  \"thoiGianKetThuc\": \"12:00:00\",\n  \"giaVe\": 80000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Nhiều suất trong ngày\",\n  \"ngayBatDau\": \"2025-09-20\",\n  \"ngayKetThuc\": \"2025-09-22\",\n  \"repeatPattern\": \"DAILY\",\n  \"skipWeekends\": false,\n  \"skipHolidays\": false,\n  \"gioChieuBoSung\": [\n    \"14:00:00\",\n    \"18:00:00\",\n    \"20:00:00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8. WEEKLY Pattern - Hàng tuần",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"tenSuatChieu\": \"Nhà bà nữ - WEEKLY\",\n  \"gioChieu\": \"19:00:00\",\n  \"thoiGianBatDau\": \"19:00:00\",\n  \"thoiGianKetThuc\": \"21:00:00\",\n  \"giaVe\": 110000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Hàng tuần vào thứ 6\",\n  \"ngayBatDau\": \"2025-09-20\",\n  \"ngayKetThuc\": \"2025-10-18\",\n  \"repeatPattern\": \"WEEKLY\",\n  \"skipWeekends\": false,\n  \"skipHolidays\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9. Get All Showtimes - Kiểm tra kết quả",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu?size=50",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu"],
+          "query": [
+            {
+              "key": "size",
+              "value": "50"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10. Get Showtimes by Movie - Kiểm tra theo phim",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/phim/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "phim", "1"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "jwt_token",
+      "value": "YOUR_JWT_TOKEN_HERE"
+    }
+  ]
+}
+
+
+
+

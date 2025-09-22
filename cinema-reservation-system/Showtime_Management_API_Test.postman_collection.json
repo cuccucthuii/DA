@@ -1,0 +1,495 @@
+{
+	"info": {
+		"_postman_id": "showtime-management-system",
+		"name": "Showtime Management System API",
+		"description": "Comprehensive API testing collection for Showtime Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Showtime CRUD Operations",
+			"item": [
+				{
+					"name": "Get All Showtimes (Paginated)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu?page=0&size=10&sort=ngayChieu,desc",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sort",
+									"value": "ngayChieu,desc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Showtime by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Showtime",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tenSuatChieu\": \"Suất chiếu sáng\",\n  \"ngayChieu\": \"2024-01-15\",\n  \"gioChieu\": \"09:00:00\",\n  \"thoiGianBatDau\": \"09:00:00\",\n  \"thoiGianKetThuc\": \"11:30:00\",\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"giaVe\": 150000,\n  \"ghiChu\": \"Suất chiếu sáng cho phim Avengers\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Showtime",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tenSuatChieu\": \"Suất chiếu sáng (Updated)\",\n  \"ngayChieu\": \"2024-01-15\",\n  \"gioChieu\": \"09:30:00\",\n  \"thoiGianBatDau\": \"09:30:00\",\n  \"thoiGianKetThuc\": \"12:00:00\",\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"giaVe\": 150000,\n  \"ghiChu\": \"Suất chiếu sáng cho phim Avengers - Đã cập nhật\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Showtime",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Showtime Status Management",
+			"item": [
+				{
+					"name": "Update Showtime Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idSuatChieu\": 1,\n  \"trangThai\": \"DA_HUY\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/status",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "status"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Activate Showtime",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/1/activate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "1", "activate"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deactivate Showtime",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/1/deactivate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "1", "deactivate"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Showtime Search & Filter",
+			"item": [
+				{
+					"name": "Search Showtimes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/search?keyword=suất chiếu&from=2024-01-01&to=2024-01-31&status=DA_LEN_LICH&page=0&size=10",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "search"],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "suất chiếu"
+								},
+								{
+									"key": "from",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "to",
+									"value": "2024-01-31"
+								},
+								{
+									"key": "status",
+									"value": "DA_LEN_LICH"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Showtimes by Movie",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/phim/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "phim", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Showtimes by Room",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/phong/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "phong", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Showtimes by Date",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/ngay/2024-01-15",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "ngay", "2024-01-15"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Showtime Scheduling & Availability",
+			"item": [
+				{
+					"name": "Get Available Showtimes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/available",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "available"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Today Showtimes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/today",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "today"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Upcoming Showtimes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/upcoming/7",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "upcoming", "7"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check Time Conflict",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/conflict-check?phongChieuId=1&ngayChieu=2024-01-15&thoiGianBatDau=09:00:00&thoiGianKetThuc=11:30:00",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "conflict-check"],
+							"query": [
+								{
+									"key": "phongChieuId",
+									"value": "1"
+								},
+								{
+									"key": "ngayChieu",
+									"value": "2024-01-15"
+								},
+								{
+									"key": "thoiGianBatDau",
+									"value": "09:00:00"
+								},
+								{
+									"key": "thoiGianKetThuc",
+									"value": "11:30:00"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Advanced Showtime Features",
+			"item": [
+				{
+					"name": "Get Showtime Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/stats",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "stats"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Bulk Showtimes",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"tenSuatChieu\": \"Suất chiếu sáng\",\n    \"ngayChieu\": \"2024-01-15\",\n    \"gioChieu\": \"09:00:00\",\n    \"thoiGianBatDau\": \"09:00:00\",\n    \"thoiGianKetThuc\": \"11:30:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"giaVe\": 150000\n  },\n  {\n    \"tenSuatChieu\": \"Suất chiếu chiều\",\n    \"ngayChieu\": \"2024-01-15\",\n    \"gioChieu\": \"14:00:00\",\n    \"thoiGianBatDau\": \"14:00:00\",\n    \"thoiGianKetThuc\": \"16:30:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"giaVe\": 150000\n  }\n]"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/bulk-create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "bulk-create"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Duplicate Showtime",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/1/duplicate?newDate=2024-01-16",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "1", "duplicate"],
+							"query": [
+								{
+									"key": "newDate",
+									"value": "2024-01-16"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Showtimes by Movie and Date Range",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/phim/1/date-range?startDate=2024-01-01&endDate=2024-01-31",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "phim", "1", "date-range"],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2024-01-31"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Available Showtimes by Movie and Date",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/suat-chieu/phim/1/available?ngayChieu=2024-01-15",
+							"host": ["{{base_url}}"],
+							"path": ["api", "suat-chieu", "phim", "1", "available"],
+							"query": [
+								{
+									"key": "ngayChieu",
+									"value": "2024-01-15"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,187 @@
+{
+  "info": {
+    "name": "Create Daily Recurring Showtimes",
+    "description": "Tạo suất chiếu hàng ngày với pattern lặp lại"
+  },
+  "item": [
+    {
+      "name": "1. Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tenDangNhap\": \"admin\",\n  \"matKhau\": \"admin123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Create Daily Showtimes - Basic",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"tenSuatChieu\": \"Inside Out 2 - 10:00\",\n  \"gioChieu\": \"10:00:00\",\n  \"thoiGianBatDau\": \"10:00:00\",\n  \"thoiGianKetThuc\": \"12:00:00\",\n  \"giaVe\": 80000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Suất chiếu hàng ngày\",\n  \"ngayBatDau\": \"2024-12-25\",\n  \"ngayKetThuc\": \"2024-12-31\",\n  \"repeatPattern\": \"DAILY\",\n  \"skipWeekends\": false,\n  \"skipHolidays\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Create Daily Showtimes - Weekdays Only",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 2,\n  \"tenSuatChieu\": \"Inside Out 2 - 14:00\",\n  \"gioChieu\": \"14:00:00\",\n  \"thoiGianBatDau\": \"14:00:00\",\n  \"thoiGianKetThuc\": \"16:00:00\",\n  \"giaVe\": 80000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Suất chiếu ngày trong tuần\",\n  \"ngayBatDau\": \"2024-12-25\",\n  \"ngayKetThuc\": \"2024-12-31\",\n  \"repeatPattern\": \"WEEKDAYS\",\n  \"skipWeekends\": true,\n  \"skipHolidays\": true,\n  \"ngayNghi\": [\"2024-12-25\", \"2024-12-26\"]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Create Daily Showtimes - Weekends Only",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 3,\n  \"tenSuatChieu\": \"Inside Out 2 - 20:00\",\n  \"gioChieu\": \"20:00:00\",\n  \"thoiGianBatDau\": \"20:00:00\",\n  \"thoiGianKetThuc\": \"22:00:00\",\n  \"giaVe\": 100000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Suất chiếu cuối tuần\",\n  \"ngayBatDau\": \"2024-12-25\",\n  \"ngayKetThuc\": \"2024-12-31\",\n  \"repeatPattern\": \"WEEKENDS\",\n  \"skipWeekends\": false,\n  \"skipHolidays\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Create Daily Showtimes - Multiple Times",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 1,\n  \"tenSuatChieu\": \"Inside Out 2 - Multiple Times\",\n  \"gioChieu\": \"10:00:00\",\n  \"thoiGianBatDau\": \"10:00:00\",\n  \"thoiGianKetThuc\": \"12:00:00\",\n  \"giaVe\": 80000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Nhiều suất trong ngày\",\n  \"ngayBatDau\": \"2024-12-25\",\n  \"ngayKetThuc\": \"2024-12-31\",\n  \"repeatPattern\": \"DAILY\",\n  \"skipWeekends\": false,\n  \"skipHolidays\": false,\n  \"gioChieuBoSung\": [\"14:00:00\", \"18:00:00\", \"21:00:00\"]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Create Daily Showtimes - Custom Dates",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idPhim\": 1,\n  \"idPhongChieu\": 2,\n  \"tenSuatChieu\": \"Inside Out 2 - Custom\",\n  \"gioChieu\": \"16:00:00\",\n  \"thoiGianBatDau\": \"16:00:00\",\n  \"thoiGianKetThuc\": \"18:00:00\",\n  \"giaVe\": 80000.00,\n  \"trangThai\": \"DA_LEN_LICH\",\n  \"ghiChu\": \"Suất chiếu theo ngày tùy chỉnh\",\n  \"ngayBatDau\": \"2024-12-25\",\n  \"ngayKetThuc\": \"2024-12-31\",\n  \"repeatPattern\": \"CUSTOM\",\n  \"ngayCuThe\": [\n    \"2024-12-25\",\n    \"2024-12-27\",\n    \"2024-12-29\",\n    \"2024-12-31\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-schedule",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-schedule"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. Get All Showtimes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "jwt_token",
+      "value": "YOUR_JWT_TOKEN_HERE"
+    }
+  ]
+}
+
+
+
+

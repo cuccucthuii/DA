@@ -1,0 +1,366 @@
+{
+	"info": {
+		"_postman_id": "vnpay-payment-test",
+		"name": "VNPay Payment Test",
+		"description": "Collection để test thanh toán VNPay trong hệ thống Cinema Reservation",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Đăng nhập để lấy Token",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"tenDangNhap\": \"customer1\",\n  \"matKhau\": \"123456\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/auth/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				},
+				"description": "Đăng nhập để lấy JWT token cần thiết cho các API thanh toán"
+			},
+			"response": []
+		},
+		{
+			"name": "2. Tạo hóa đơn (Đặt vé)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"idSuatChieu\": 1,\n  \"idKhachHang\": 1,\n  \"danhSachGhe\": [\n    {\n      \"idGheNgoi\": 1\n    },\n    {\n      \"idGheNgoi\": 2\n    }\n  ],\n  \"danhSachCombo\": [\n    {\n      \"idCombo\": 1,\n      \"soLuong\": 2\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/bookings/new",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"bookings",
+						"new"
+					]
+				},
+				"description": "Tạo hóa đơn mới bằng cách đặt vé phim"
+			},
+			"response": []
+		},
+		{
+			"name": "3. Tạo URL thanh toán VNPay",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/vnpay/create?idHoaDon={{hoa_don_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"vnpay",
+						"create"
+					],
+					"query": [
+						{
+							"key": "idHoaDon",
+							"value": "{{hoa_don_id}}"
+						}
+					]
+				},
+				"description": "Tạo URL thanh toán VNPay cho hóa đơn đã tạo"
+			},
+			"response": []
+		},
+		{
+			"name": "4. Thanh toán thông thường",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"idHoaDon\": {{hoa_don_id}},\n  \"phuongThucThanhToan\": \"TIEN_MAT\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/payments",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payments"
+					]
+				},
+				"description": "Thanh toán hóa đơn bằng tiền mặt"
+			},
+			"response": []
+		},
+		{
+			"name": "5. Xem lịch sử thanh toán",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/bookings/history",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"bookings",
+						"history"
+					]
+				},
+				"description": "Xem lịch sử đặt vé và thanh toán"
+			},
+			"response": []
+		},
+		{
+			"name": "6. Xem chi tiết hóa đơn",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{auth_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/bookings/{{hoa_don_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"bookings",
+						"{{hoa_don_id}}"
+					]
+				},
+				"description": "Xem chi tiết hóa đơn theo ID"
+			},
+			"response": []
+		},
+		{
+			"name": "7. Xem tất cả hóa đơn (Admin)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{admin_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/pay",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"pay"
+					]
+				},
+				"description": "Xem tất cả hóa đơn (chỉ Admin)"
+			},
+			"response": []
+		},
+		{
+			"name": "8. Test VNPay Callback (Thành công)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/vnpay/return?vnp_ResponseCode=00&vnp_TxnRef={{hoa_don_id}}&vnp_Amount=25000000&vnp_SecureHash=abc123&vnp_OrderInfo=Thanh+toan+ve+phim&vnp_BankCode=NCB&vnp_PayDate=20250831103000&vnp_TransactionNo=12345678",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"vnpay",
+						"return"
+					],
+					"query": [
+						{
+							"key": "vnp_ResponseCode",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TxnRef",
+							"value": "{{hoa_don_id}}"
+						},
+						{
+							"key": "vnp_Amount",
+							"value": "25000000"
+						},
+						{
+							"key": "vnp_SecureHash",
+							"value": "abc123"
+						},
+						{
+							"key": "vnp_OrderInfo",
+							"value": "Thanh toan ve phim"
+						},
+						{
+							"key": "vnp_BankCode",
+							"value": "NCB"
+						},
+						{
+							"key": "vnp_PayDate",
+							"value": "20250831103000"
+						},
+						{
+							"key": "vnp_TransactionNo",
+							"value": "12345678"
+						}
+					]
+				},
+				"description": "Test callback VNPay khi thanh toán thành công"
+			},
+			"response": []
+		},
+		{
+			"name": "9. Test VNPay Callback (Thất bại)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/vnpay/return?vnp_ResponseCode=07&vnp_TxnRef={{hoa_don_id}}&vnp_Amount=25000000&vnp_SecureHash=abc123&vnp_OrderInfo=Thanh+toan+ve+phim&vnp_BankCode=NCB&vnp_PayDate=20250831103000",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"vnpay",
+						"return"
+					],
+					"query": [
+						{
+							"key": "vnp_ResponseCode",
+							"value": "07"
+						},
+						{
+							"key": "vnp_TxnRef",
+							"value": "{{hoa_don_id}}"
+						},
+						{
+							"key": "vnp_Amount",
+							"value": "25000000"
+						},
+						{
+							"key": "vnp_SecureHash",
+							"value": "abc123"
+						},
+						{
+							"key": "vnp_OrderInfo",
+							"value": "Thanh toan ve phim"
+						},
+						{
+							"key": "vnp_BankCode",
+							"value": "NCB"
+						},
+						{
+							"key": "vnp_PayDate",
+							"value": "20250831103000"
+						}
+					]
+				},
+				"description": "Test callback VNPay khi thanh toán thất bại"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-extract token from login response",
+					"if (pm.info.requestName === '1. Đăng nhập để lấy Token') {",
+					"    pm.test('Extract token', function () {",
+					"        const response = pm.response.json();",
+					"        if (response.token) {",
+					"            pm.environment.set('auth_token', response.token);",
+					"            console.log('Token extracted:', response.token);",
+					"        }",
+					"    });",
+					"}",
+					"",
+					"// Auto-extract hóa đơn ID from booking response",
+					"if (pm.info.requestName === '2. Tạo hóa đơn (Đặt vé)') {",
+					"    pm.test('Extract hóa đơn ID', function () {",
+					"        const response = pm.response.json();",
+					"        if (response.idHoaDon) {",
+					"            pm.environment.set('hoa_don_id', response.idHoaDon);",
+					"            console.log('Hóa đơn ID extracted:', response.idHoaDon);",
+					"        }",
+					"    });",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8081",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "admin_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "hoa_don_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

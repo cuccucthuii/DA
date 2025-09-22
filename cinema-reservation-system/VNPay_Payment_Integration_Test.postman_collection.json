@@ -1,0 +1,799 @@
+{
+	"info": {
+		"_postman_id": "vnpay-payment-integration-test",
+		"name": "VNPay Payment Integration Test",
+		"description": "Test collection for VNPay payment integration with Beta Cinemas booking system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Test VNPay Configuration",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/test",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"test"
+					]
+				},
+				"description": "Test if VNPay service is running and configuration is loaded"
+			},
+			"response": []
+		},
+		{
+			"name": "2. Create VNPay Payment URL - Valid Booking",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"bookingId\": 1,\n  \"amount\": 150000,\n  \"orderInfo\": \"Thanh toan dat ve Beta Cinemas - Booking #1\",\n  \"orderType\": \"other\",\n  \"bankCode\": \"\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/create",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"create"
+					]
+				},
+				"description": "Create VNPay payment URL for a valid booking"
+			},
+			"response": []
+		},
+		{
+			"name": "3. Create VNPay Payment URL - Invalid Booking ID",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"bookingId\": 99999,\n  \"amount\": 150000,\n  \"orderInfo\": \"Thanh toan dat ve Beta Cinemas - Booking #99999\",\n  \"orderType\": \"other\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/create",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"create"
+					]
+				},
+				"description": "Test with non-existent booking ID"
+			},
+			"response": []
+		},
+		{
+			"name": "4. Create VNPay Payment URL - Amount Mismatch",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"bookingId\": 1,\n  \"amount\": 200000,\n  \"orderInfo\": \"Thanh toan dat ve Beta Cinemas - Booking #1\",\n  \"orderType\": \"other\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/create",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"create"
+					]
+				},
+				"description": "Test with amount that doesn't match booking total"
+			},
+			"response": []
+		},
+		{
+			"name": "5. Create VNPay Payment URL - Specific Bank",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"bookingId\": 1,\n  \"amount\": 150000,\n  \"orderInfo\": \"Thanh toan dat ve Beta Cinemas - Booking #1\",\n  \"orderType\": \"other\",\n  \"bankCode\": \"NCB\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/create",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"create"
+					]
+				},
+				"description": "Create payment URL with specific bank code (NCB)"
+			},
+			"response": []
+		},
+		{
+			"name": "6. VNPay Return - Successful Payment",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/return?vnp_Amount=15000000&vnp_BankCode=NCB&vnp_BankTranNo=VNP14425313&vnp_CardType=ATM&vnp_OrderInfo=Thanh+toan+dat+ve+Beta+Cinemas+-+Booking+%231&vnp_PayDate=20241201120000&vnp_ResponseCode=00&vnp_TmnCode=V680NE3U&vnp_TransactionNo=14425313&vnp_TransactionStatus=00&vnp_TxnRef=BETA_1_1701422400000&vnp_SecureHash=VALID_SIGNATURE",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"return"
+					],
+					"query": [
+						{
+							"key": "vnp_Amount",
+							"value": "15000000"
+						},
+						{
+							"key": "vnp_BankCode",
+							"value": "NCB"
+						},
+						{
+							"key": "vnp_BankTranNo",
+							"value": "VNP14425313"
+						},
+						{
+							"key": "vnp_CardType",
+							"value": "ATM"
+						},
+						{
+							"key": "vnp_OrderInfo",
+							"value": "Thanh toan dat ve Beta Cinemas - Booking #1"
+						},
+						{
+							"key": "vnp_PayDate",
+							"value": "20241201120000"
+						},
+						{
+							"key": "vnp_ResponseCode",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TmnCode",
+							"value": "V680NE3U"
+						},
+						{
+							"key": "vnp_TransactionNo",
+							"value": "14425313"
+						},
+						{
+							"key": "vnp_TransactionStatus",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TxnRef",
+							"value": "BETA_1_1701422400000"
+						},
+						{
+							"key": "vnp_SecureHash",
+							"value": "VALID_SIGNATURE"
+						}
+					]
+				},
+				"description": "Simulate successful payment return from VNPay"
+			},
+			"response": []
+		},
+		{
+			"name": "7. VNPay Return - Failed Payment",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/return?vnp_Amount=15000000&vnp_BankCode=&vnp_BankTranNo=&vnp_CardType=&vnp_OrderInfo=Thanh+toan+dat+ve+Beta+Cinemas+-+Booking+%231&vnp_PayDate=&vnp_ResponseCode=07&vnp_TmnCode=V680NE3U&vnp_TransactionNo=&vnp_TransactionStatus=02&vnp_TxnRef=BETA_1_1701422400000&vnp_SecureHash=VALID_SIGNATURE",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"return"
+					],
+					"query": [
+						{
+							"key": "vnp_Amount",
+							"value": "15000000"
+						},
+						{
+							"key": "vnp_BankCode",
+							"value": ""
+						},
+						{
+							"key": "vnp_BankTranNo",
+							"value": ""
+						},
+						{
+							"key": "vnp_CardType",
+							"value": ""
+						},
+						{
+							"key": "vnp_OrderInfo",
+							"value": "Thanh toan dat ve Beta Cinemas - Booking #1"
+						},
+						{
+							"key": "vnp_PayDate",
+							"value": ""
+						},
+						{
+							"key": "vnp_ResponseCode",
+							"value": "07"
+						},
+						{
+							"key": "vnp_TmnCode",
+							"value": "V680NE3U"
+						},
+						{
+							"key": "vnp_TransactionNo",
+							"value": ""
+						},
+						{
+							"key": "vnp_TransactionStatus",
+							"value": "02"
+						},
+						{
+							"key": "vnp_TxnRef",
+							"value": "BETA_1_1701422400000"
+						},
+						{
+							"key": "vnp_SecureHash",
+							"value": "VALID_SIGNATURE"
+						}
+					]
+				},
+				"description": "Simulate failed payment return from VNPay"
+			},
+			"response": []
+		},
+		{
+			"name": "8. VNPay Return - Invalid Signature",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/return?vnp_Amount=15000000&vnp_BankCode=NCB&vnp_BankTranNo=VNP14425313&vnp_CardType=ATM&vnp_OrderInfo=Thanh+toan+dat+ve+Beta+Cinemas+-+Booking+%231&vnp_PayDate=20241201120000&vnp_ResponseCode=00&vnp_TmnCode=V680NE3U&vnp_TransactionNo=14425313&vnp_TransactionStatus=00&vnp_TxnRef=BETA_1_1701422400000&vnp_SecureHash=INVALID_SIGNATURE",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"return"
+					],
+					"query": [
+						{
+							"key": "vnp_Amount",
+							"value": "15000000"
+						},
+						{
+							"key": "vnp_BankCode",
+							"value": "NCB"
+						},
+						{
+							"key": "vnp_BankTranNo",
+							"value": "VNP14425313"
+						},
+						{
+							"key": "vnp_CardType",
+							"value": "ATM"
+						},
+						{
+							"key": "vnp_OrderInfo",
+							"value": "Thanh toan dat ve Beta Cinemas - Booking #1"
+						},
+						{
+							"key": "vnp_PayDate",
+							"value": "20241201120000"
+						},
+						{
+							"key": "vnp_ResponseCode",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TmnCode",
+							"value": "V680NE3U"
+						},
+						{
+							"key": "vnp_TransactionNo",
+							"value": "14425313"
+						},
+						{
+							"key": "vnp_TransactionStatus",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TxnRef",
+							"value": "BETA_1_1701422400000"
+						},
+						{
+							"key": "vnp_SecureHash",
+							"value": "INVALID_SIGNATURE"
+						}
+					]
+				},
+				"description": "Test with invalid signature"
+			},
+			"response": []
+		},
+		{
+			"name": "9. VNPay IPN - Successful Payment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "vnp_Amount",
+							"value": "15000000"
+						},
+						{
+							"key": "vnp_BankCode",
+							"value": "NCB"
+						},
+						{
+							"key": "vnp_BankTranNo",
+							"value": "VNP14425313"
+						},
+						{
+							"key": "vnp_CardType",
+							"value": "ATM"
+						},
+						{
+							"key": "vnp_OrderInfo",
+							"value": "Thanh toan dat ve Beta Cinemas - Booking #1"
+						},
+						{
+							"key": "vnp_PayDate",
+							"value": "20241201120000"
+						},
+						{
+							"key": "vnp_ResponseCode",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TmnCode",
+							"value": "V680NE3U"
+						},
+						{
+							"key": "vnp_TransactionNo",
+							"value": "14425313"
+						},
+						{
+							"key": "vnp_TransactionStatus",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TxnRef",
+							"value": "BETA_1_1701422400000"
+						},
+						{
+							"key": "vnp_SecureHash",
+							"value": "VALID_SIGNATURE"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/ipn",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"ipn"
+					]
+				},
+				"description": "Simulate VNPay IPN for successful payment"
+			},
+			"response": []
+		},
+		{
+			"name": "10. VNPay IPN - Failed Payment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "vnp_Amount",
+							"value": "15000000"
+						},
+						{
+							"key": "vnp_BankCode",
+							"value": ""
+						},
+						{
+							"key": "vnp_BankTranNo",
+							"value": ""
+						},
+						{
+							"key": "vnp_CardType",
+							"value": ""
+						},
+						{
+							"key": "vnp_OrderInfo",
+							"value": "Thanh toan dat ve Beta Cinemas - Booking #1"
+						},
+						{
+							"key": "vnp_PayDate",
+							"value": ""
+						},
+						{
+							"key": "vnp_ResponseCode",
+							"value": "07"
+						},
+						{
+							"key": "vnp_TmnCode",
+							"value": "V680NE3U"
+						},
+						{
+							"key": "vnp_TransactionNo",
+							"value": ""
+						},
+						{
+							"key": "vnp_TransactionStatus",
+							"value": "02"
+						},
+						{
+							"key": "vnp_TxnRef",
+							"value": "BETA_1_1701422400000"
+						},
+						{
+							"key": "vnp_SecureHash",
+							"value": "VALID_SIGNATURE"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/ipn",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"ipn"
+					]
+				},
+				"description": "Simulate VNPay IPN for failed payment"
+			},
+			"response": []
+		},
+		{
+			"name": "11. VNPay IPN - Invalid TmnCode",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "vnp_Amount",
+							"value": "15000000"
+						},
+						{
+							"key": "vnp_BankCode",
+							"value": "NCB"
+						},
+						{
+							"key": "vnp_BankTranNo",
+							"value": "VNP14425313"
+						},
+						{
+							"key": "vnp_CardType",
+							"value": "ATM"
+						},
+						{
+							"key": "vnp_OrderInfo",
+							"value": "Thanh toan dat ve Beta Cinemas - Booking #1"
+						},
+						{
+							"key": "vnp_PayDate",
+							"value": "20241201120000"
+						},
+						{
+							"key": "vnp_ResponseCode",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TmnCode",
+							"value": "INVALID_TMN_CODE"
+						},
+						{
+							"key": "vnp_TransactionNo",
+							"value": "14425313"
+						},
+						{
+							"key": "vnp_TransactionStatus",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TxnRef",
+							"value": "BETA_1_1701422400000"
+						},
+						{
+							"key": "vnp_SecureHash",
+							"value": "VALID_SIGNATURE"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/ipn",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"ipn"
+					]
+				},
+				"description": "Test IPN with invalid TmnCode"
+			},
+			"response": []
+		},
+		{
+			"name": "12. VNPay IPN - Amount Mismatch",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "vnp_Amount",
+							"value": "20000000"
+						},
+						{
+							"key": "vnp_BankCode",
+							"value": "NCB"
+						},
+						{
+							"key": "vnp_BankTranNo",
+							"value": "VNP14425313"
+						},
+						{
+							"key": "vnp_CardType",
+							"value": "ATM"
+						},
+						{
+							"key": "vnp_OrderInfo",
+							"value": "Thanh toan dat ve Beta Cinemas - Booking #1"
+						},
+						{
+							"key": "vnp_PayDate",
+							"value": "20241201120000"
+						},
+						{
+							"key": "vnp_ResponseCode",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TmnCode",
+							"value": "V680NE3U"
+						},
+						{
+							"key": "vnp_TransactionNo",
+							"value": "14425313"
+						},
+						{
+							"key": "vnp_TransactionStatus",
+							"value": "00"
+						},
+						{
+							"key": "vnp_TxnRef",
+							"value": "BETA_1_1701422400000"
+						},
+						{
+							"key": "vnp_SecureHash",
+							"value": "VALID_SIGNATURE"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/ipn",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"ipn"
+					]
+				},
+				"description": "Test IPN with amount mismatch"
+			},
+			"response": []
+		},
+		{
+			"name": "13. Verify Booking Status After Payment",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/beta-cinemas-booking/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"beta-cinemas-booking",
+						"1"
+					]
+				},
+				"description": "Check booking status after successful payment"
+			},
+			"response": []
+		},
+		{
+			"name": "14. Test Complete Payment Flow",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"bookingId\": 1,\n  \"amount\": 150000,\n  \"orderInfo\": \"Complete payment flow test - Booking #1\",\n  \"orderType\": \"other\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/payment/vnpay/create",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"payment",
+						"vnpay",
+						"create"
+					]
+				},
+				"description": "Complete flow: create payment URL, then simulate return and IPN"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8081",
+			"type": "string"
+		}
+	]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

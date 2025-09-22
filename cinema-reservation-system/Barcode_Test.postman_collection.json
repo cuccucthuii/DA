@@ -1,0 +1,202 @@
+{
+	"info": {
+		"_postman_id": "barcode-test",
+		"name": "Barcode Test",
+		"description": "Collection để test tạo barcode và QR code",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Test Barcode Generation (HTML)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/barcode/test",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"barcode",
+						"test"
+					]
+				},
+				"description": "Test tạo barcode và QR code với giao diện HTML"
+			},
+			"response": []
+		},
+		{
+			"name": "2. Generate Barcode Image",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/barcode/generate/6337652498106002",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"barcode",
+						"generate",
+						"6337652498106002"
+					]
+				},
+				"description": "Tạo barcode dạng hình ảnh PNG"
+			},
+			"response": []
+		},
+		{
+			"name": "3. Generate QR Code Image",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/barcode/qr/6337652498106002",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"barcode",
+						"qr",
+						"6337652498106002"
+					]
+				},
+				"description": "Tạo QR code dạng hình ảnh PNG"
+			},
+			"response": []
+		},
+		{
+			"name": "4. Generate Barcode Base64",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/barcode/base64/6337652498106002",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"barcode",
+						"base64",
+						"6337652498106002"
+					]
+				},
+				"description": "Tạo barcode dạng Base64 string"
+			},
+			"response": []
+		},
+		{
+			"name": "5. Generate QR Code Base64",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/barcode/qr/base64/6337652498106002",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"barcode",
+						"qr",
+						"base64",
+						"6337652498106002"
+					]
+				},
+				"description": "Tạo QR code dạng Base64 string"
+			},
+			"response": []
+		},
+		{
+			"name": "6. Test Email with Barcode",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"invoiceId\": 1\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/email/booking-confirmation/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"email",
+						"booking-confirmation",
+						"1"
+					]
+				},
+				"description": "Test gửi email với barcode embedded"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8081",
+			"type": "string"
+		}
+	]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

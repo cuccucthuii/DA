@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Bulk Create Showtimes - Single Form",
+    "description": "Tạo nhiều suất chiếu từ 1 form duy nhất"
+  },
+  "item": [
+    {
+      "name": "1. Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tenDangNhap\": \"admin\",\n  \"matKhau\": \"admin123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Bulk Create - Multiple Times Same Day",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 08:00\",\n    \"ngayChieu\": \"2025-09-20\",\n    \"gioChieu\": \"08:00:00\",\n    \"thoiGianBatDau\": \"08:00:00\",\n    \"thoiGianKetThuc\": \"10:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Suất sớm\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 10:00\",\n    \"ngayChieu\": \"2025-09-20\",\n    \"gioChieu\": \"10:00:00\",\n    \"thoiGianBatDau\": \"10:00:00\",\n    \"thoiGianKetThuc\": \"12:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Suất sáng\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 14:00\",\n    \"ngayChieu\": \"2025-09-20\",\n    \"gioChieu\": \"14:00:00\",\n    \"thoiGianBatDau\": \"14:00:00\",\n    \"thoiGianKetThuc\": \"16:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Suất chiều\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 18:00\",\n    \"ngayChieu\": \"2025-09-20\",\n    \"gioChieu\": \"18:00:00\",\n    \"thoiGianBatDau\": \"18:00:00\",\n    \"thoiGianKetThuc\": \"20:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Suất tối\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 20:00\",\n    \"ngayChieu\": \"2025-09-20\",\n    \"gioChieu\": \"20:00:00\",\n    \"thoiGianBatDau\": \"20:00:00\",\n    \"thoiGianKetThuc\": \"22:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Suất muộn\"\n  }\n]"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-create",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-create"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Bulk Create - Multiple Days",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 10:00 - 20/9\",\n    \"ngayChieu\": \"2025-09-20\",\n    \"gioChieu\": \"10:00:00\",\n    \"thoiGianBatDau\": \"10:00:00\",\n    \"thoiGianKetThuc\": \"12:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 20/9\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 10:00 - 21/9\",\n    \"ngayChieu\": \"2025-09-21\",\n    \"gioChieu\": \"10:00:00\",\n    \"thoiGianBatDau\": \"10:00:00\",\n    \"thoiGianKetThuc\": \"12:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 21/9\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 10:00 - 22/9\",\n    \"ngayChieu\": \"2025-09-22\",\n    \"gioChieu\": \"10:00:00\",\n    \"thoiGianBatDau\": \"10:00:00\",\n    \"thoiGianKetThuc\": \"12:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 22/9\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 10:00 - 23/9\",\n    \"ngayChieu\": \"2025-09-23\",\n    \"gioChieu\": \"10:00:00\",\n    \"thoiGianBatDau\": \"10:00:00\",\n    \"thoiGianKetThuc\": \"12:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 23/9\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 10:00 - 24/9\",\n    \"ngayChieu\": \"2025-09-24\",\n    \"gioChieu\": \"10:00:00\",\n    \"thoiGianBatDau\": \"10:00:00\",\n    \"thoiGianKetThuc\": \"12:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 24/9\"\n  }\n]"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-create",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-create"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Bulk Create - Multiple Days + Multiple Times",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 10:00 - 20/9\",\n    \"ngayChieu\": \"2025-09-20\",\n    \"gioChieu\": \"10:00:00\",\n    \"thoiGianBatDau\": \"10:00:00\",\n    \"thoiGianKetThuc\": \"12:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 20/9 - Suất sáng\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 14:00 - 20/9\",\n    \"ngayChieu\": \"2025-09-20\",\n    \"gioChieu\": \"14:00:00\",\n    \"thoiGianBatDau\": \"14:00:00\",\n    \"thoiGianKetThuc\": \"16:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 20/9 - Suất chiều\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 18:00 - 20/9\",\n    \"ngayChieu\": \"2025-09-20\",\n    \"gioChieu\": \"18:00:00\",\n    \"thoiGianBatDau\": \"18:00:00\",\n    \"thoiGianKetThuc\": \"20:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 20/9 - Suất tối\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 10:00 - 21/9\",\n    \"ngayChieu\": \"2025-09-21\",\n    \"gioChieu\": \"10:00:00\",\n    \"thoiGianBatDau\": \"10:00:00\",\n    \"thoiGianKetThuc\": \"12:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 21/9 - Suất sáng\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 14:00 - 21/9\",\n    \"ngayChieu\": \"2025-09-21\",\n    \"gioChieu\": \"14:00:00\",\n    \"thoiGianBatDau\": \"14:00:00\",\n    \"thoiGianKetThuc\": \"16:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 21/9 - Suất chiều\"\n  },\n  {\n    \"tenSuatChieu\": \"Nhà bà nữ - 18:00 - 21/9\",\n    \"ngayChieu\": \"2025-09-21\",\n    \"gioChieu\": \"18:00:00\",\n    \"thoiGianBatDau\": \"18:00:00\",\n    \"thoiGianKetThuc\": \"20:00:00\",\n    \"trangThai\": \"DA_LEN_LICH\",\n    \"idPhim\": 1,\n    \"idPhongChieu\": 1,\n    \"ghiChu\": \"Ngày 21/9 - Suất tối\"\n  }\n]"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu/bulk-create",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu", "bulk-create"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Get All Showtimes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/suat-chieu",
+          "host": ["{{base_url}}"],
+          "path": ["api", "suat-chieu"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "jwt_token",
+      "value": "YOUR_JWT_TOKEN_HERE"
+    }
+  ]
+}
+
+
+
+

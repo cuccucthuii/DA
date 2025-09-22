@@ -1,0 +1,534 @@
+{
+  "info": {
+    "name": "User Authentication System Test",
+    "description": "Comprehensive test collection for user authentication, registration, OTP, and social login",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Customer Registration",
+      "item": [
+        {
+          "name": "Register New Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"customer{{$randomInt}}\",\n  \"matKhau\": \"password123\",\n  \"email\": \"customer{{$randomInt}}@example.com\",\n  \"soDienThoai\": \"0123456789\",\n  \"tenKhachHang\": \"Nguyễn Văn A\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register/customer",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register", "customer"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Customer - Duplicate Username",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"existinguser\",\n  \"matKhau\": \"password123\",\n  \"email\": \"existing@example.com\",\n  \"soDienThoai\": \"0123456789\",\n  \"tenKhachHang\": \"Existing User\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register/customer",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register", "customer"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. User Login",
+      "item": [
+        {
+          "name": "Login Success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    pm.collectionVariables.set('userId', response.userId);",
+                  "    pm.test('Login successful', () => {",
+                  "        pm.expect(response.message).to.include('thành công');",
+                  "        pm.expect(response.token).to.exist;",
+                  "        pm.expect(response.role).to.exist;",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"customer1\",\n  \"matKhau\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Failed - Wrong Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"customer1\",\n  \"matKhau\": \"wrongpassword\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Failed - User Not Found",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenDangNhap\": \"nonexistentuser\",\n  \"matKhau\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. OTP Verification",
+      "item": [
+        {
+          "name": "Send OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"0123456789\",\n  \"email\": \"test@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/send-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "send-otp"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify OTP - Success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"0123456789\",\n  \"otp\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/verify-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "verify-otp"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify OTP - Wrong Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"0123456789\",\n  \"otp\": \"999999\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/verify-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "verify-otp"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Social Login",
+      "item": [
+        {
+          "name": "Google Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accessToken\": \"mock_google_token\",\n  \"provider\": \"GOOGLE\",\n  \"email\": \"user@gmail.com\",\n  \"name\": \"Google User\",\n  \"picture\": \"https://lh3.googleusercontent.com/avatar.jpg\",\n  \"socialId\": \"123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/social/google",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "social", "google"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Facebook Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accessToken\": \"mock_facebook_token\",\n  \"provider\": \"FACEBOOK\",\n  \"email\": \"user@facebook.com\",\n  \"name\": \"Facebook User\",\n  \"picture\": \"https://graph.facebook.com/avatar.jpg\",\n  \"socialId\": \"987654321\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/social/facebook",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "social", "facebook"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Social Login - Auto Detect",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accessToken\": \"mock_token\",\n  \"provider\": \"GOOGLE\",\n  \"email\": \"user@example.com\",\n  \"name\": \"Social User\",\n  \"picture\": \"https://example.com/avatar.jpg\",\n  \"socialId\": \"555666777\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/social/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "social", "login"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Account Management",
+      "item": [
+        {
+          "name": "Link Social Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accessToken\": \"mock_google_token\",\n  \"provider\": \"GOOGLE\",\n  \"email\": \"user@gmail.com\",\n  \"name\": \"Google User\",\n  \"picture\": \"https://lh3.googleusercontent.com/avatar.jpg\",\n  \"socialId\": \"123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/social/link",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "social", "link"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Linked Accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/social/linked-accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "social", "linked-accounts"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unlink Social Account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/social/unlink/GOOGLE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "social", "unlink", "GOOGLE"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Protected Endpoints Test",
+      "item": [
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/user/current",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "current"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Booking History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings/history",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bookings", "history"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Access Without Token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings/history",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bookings", "history"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. Token Validation",
+      "item": [
+        {
+          "name": "Validate Social Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/social/validate?token=mock_token&provider=GOOGLE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "social", "validate"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "mock_token"
+                },
+                {
+                  "key": "provider",
+                  "value": "GOOGLE"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-generate random data for testing",
+          "pm.globals.set('randomUsername', 'user' + Math.floor(Math.random() * 10000));",
+          "pm.globals.set('randomEmail', 'user' + Math.floor(Math.random() * 10000) + '@example.com');"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Global test for all requests",
+          "pm.test('Response time is less than 5000ms', () => {",
+          "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+          "});",
+          "",
+          "pm.test('Response has proper content type', () => {",
+          "    if (pm.response.headers.get('Content-Type')) {",
+          "        pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+          "    }",
+          "});"
+        ]
+      }
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

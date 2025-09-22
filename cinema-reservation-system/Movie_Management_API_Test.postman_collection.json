@@ -1,0 +1,328 @@
+{
+	"info": {
+		"_postman_id": "movie-management-system",
+		"name": "Movie Management System API",
+		"description": "Comprehensive API testing collection for Movie Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Movie CRUD Operations",
+			"item": [
+				{
+					"name": "Get All Movies",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Movie by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Movie",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "phim",
+									"value": "{\n  \"tenPhim\": \"Avengers: Endgame\",\n  \"moTa\": \"Phim siêu anh hùng Marvel\",\n  \"thoiLuong\": 181,\n  \"ngayPhatHanh\": \"2019-04-26\",\n  \"trangThai\": \"DANG_CHIEU\",\n  \"dinhDang\": \"3D\",\n  \"tuoiGioiHan\": \"T13\",\n  \"namSanXuat\": 2019,\n  \"doPhoBien\": \"PHO_BIEN\",\n  \"giaVeCoBan\": 150000,\n  \"theLoaiIds\": [1, 2],\n  \"daoDienIds\": [1],\n  \"dienVienIds\": [1, 2, 3],\n  \"trailerUrl\": \"https://youtube.com/watch?v=example\"\n}",
+									"type": "text"
+								},
+								{
+									"key": "poster",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "banner",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/phim/add",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "add"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Movie",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "phim",
+									"value": "{\n  \"tenPhim\": \"Avengers: Endgame (Updated)\",\n  \"moTa\": \"Phim siêu anh hùng Marvel - Phiên bản cập nhật\",\n  \"thoiLuong\": 181,\n  \"ngayPhatHanh\": \"2019-04-26\",\n  \"trangThai\": \"DANG_CHIEU\",\n  \"dinhDang\": \"3D\",\n  \"tuoiGioiHan\": \"T13\",\n  \"namSanXuat\": 2019,\n  \"doPhoBien\": \"PHO_BIEN\",\n  \"giaVeCoBan\": 150000,\n  \"theLoaiIds\": [1, 2],\n  \"daoDienIds\": [1],\n  \"dienVienIds\": [1, 2, 3],\n  \"trailerUrl\": \"https://youtube.com/watch?v=example\"\n}",
+									"type": "text"
+								},
+								{
+									"key": "poster",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "banner",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/phim/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Movie",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Movie Search & Filter",
+			"item": [
+				{
+					"name": "Filter Movies by Genre",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim/filter?theLoai=Hành động",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "filter"],
+							"query": [
+								{
+									"key": "theLoai",
+									"value": "Hành động"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Filter Movies by Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim/filter?trangThai=DANG_CHIEU",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "filter"],
+							"query": [
+								{
+									"key": "trangThai",
+									"value": "DANG_CHIEU"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Movies by Keyword",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim/search?keyword=Avengers",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "search"],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "Avengers"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Movie Recommendations",
+			"item": [
+				{
+					"name": "Get Trending Movies",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim/trending",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "trending"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Upcoming Movies",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim/upcoming",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "upcoming"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Similar Movies",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim/1/similar",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "1", "similar"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Movie Details & Related",
+			"item": [
+				{
+					"name": "Get Movie Reviews",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim/1/reviews",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "1", "reviews"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Movie Showtimes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/phim/1/showtimes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "phim", "1", "showtimes"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
