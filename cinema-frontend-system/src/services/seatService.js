@@ -9,6 +9,11 @@ export function createSeat(data) {
   return axios.post(`${API_BASE_URL}/api/ghengoi`, data)
 }
 
+export function createSeats(data) {
+  return axios.post(`${API_BASE_URL}/api/ghengoi/datghe`, data)
+}
+
+
 export function updateSeat(id, seatData) {
   return axios.put(`${API_BASE_URL}/api/ghengoi/${id}`, seatData)
 }

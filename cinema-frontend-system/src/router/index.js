@@ -40,6 +40,7 @@ import POSHomePage from '../pages/POS/POSHomePage.vue'
 import ShowtimeSelectPage from '../pages/POS/ShowtimeSelectPage.vue'
 import SeatSelectPage from '../pages/POS/SeatSelectPage.vue'
 import PaymentPage from '../pages/POS/PaymentPage.vue'
+import PaymentSuccessPage from '../external/pages/PaymentSuccessPage.vue'
 
 const routes = [
   {
@@ -103,6 +104,11 @@ const routes = [
     path: '/feedback',
     name: 'Feedback',
     component: FeedbackPage
+  },
+  {
+    path: '/payment-success',
+    name: 'paymentSuccess',
+    component: PaymentSuccessPage
   },
   {
     path: '/account',

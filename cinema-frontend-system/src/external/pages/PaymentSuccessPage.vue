@@ -20,10 +20,10 @@
           <span class="label">Số hóa đơn:</span>
           <span class="value">{{ invoiceNumber }}</span>
         </div>
-        <div class="info-item">
+        <!-- <div class="info-item">
           <span class="label">Số tiền:</span>
           <span class="value">{{ formatCurrency(amount) }}</span>
-        </div>
+        </div> -->
         <div class="info-item">
           <span class="label">Thời gian:</span>
           <span class="value">{{ currentDateTime }}</span>
@@ -85,7 +85,7 @@ function goHome() {
 function bookAnother() {
   // Clear booking data
   localStorage.removeItem('bookingData')
-  router.push({ name: 'Booking' })
+  router.push({ name: 'Showtimes' })
 }
 
 onMounted(() => {

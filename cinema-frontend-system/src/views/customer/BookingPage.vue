@@ -105,8 +105,8 @@
       <section class="booking-step dark-box" v-show="step === 3">
         <div class="step-header"><span class="step-number">2</span> Thông tin vé & khách hàng</div>
         <div class="ticket-info">
-          <div>Phim: <b>{{ selectedMovie?.title || '-' }}</b></div>
-          <div>Rạp: <b>{{ selectedBranch?.name || '-' }}</b></div>
+          <div>Phim: <b>{{ selectedMovie?.title || 'Nhà bà nữ' }}</b></div>
+          <div>Rạp: <b>{{ selectedBranch?.name || 'Cinema Xuân Thủy' }}</b></div>
           <div>Suất: <b>{{ form.date }} {{ form.time }}</b></div>
           <div>Ghế: <b>{{ selectedSeats.join(', ') }}</b></div>
           <div>Tổng tiền: <b>{{ formatCurrency(totalPrice) }}</b></div>
@@ -473,6 +473,7 @@ async function confirmBooking() {
         amount: totalPrice.value
       }
     }
+
     
     const result = await confirmSeatSelection(confirmationData)
     

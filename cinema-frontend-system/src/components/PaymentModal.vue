@@ -21,16 +21,6 @@
           <div class="payment-methods">
             <h3>Chọn phương thức thanh toán:</h3>
             <div class="payment-options">
-              <label class="payment-option" :class="{ active: selectedMethod === 'momo' }">
-                <input type="radio" v-model="selectedMethod" value="momo" />
-                <div class="option-content">
-                  <div class="option-icon">📱</div>
-                  <div class="option-text">
-                    <div class="option-name">MoMo</div>
-                    <div class="option-desc">Ví điện tử MoMo</div>
-                  </div>
-                </div>
-              </label>
 
               <label class="payment-option" :class="{ active: selectedMethod === 'vnpay' }">
                 <input type="radio" v-model="selectedMethod" value="vnpay" />
@@ -75,6 +65,10 @@
 
 <script setup>
 import { ref } from 'vue'
+import { createSeats } from '../services/seatService'
+import { useRouter, useRoute } from 'vue-router'
+
+const router = useRouter()
 
 const props = defineProps({
   show: {
@@ -110,15 +104,25 @@ async function processPayment() {
   
   try {
     // Simulate payment processing
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    const res = await createSeats(
+      {
+        danhSachIdGheNgoi: [37],
+        idLichChieu: 16,
+        idKhachHang: 18
+      }
+    );
+
+    if (selectedMethod.value == 'vnpay'){
+      
+      fetch(res.data.urlThanhToan, { method: 'GET' })
+        .then(res => res.text()) // hoặc res.json() tùy server trả gì
+        .then(data => {
+          window.location.href = data;
+        });
+    }else{
+      router.push({ name: 'paymentSuccess' })
+    }
     
-    // Emit success event
-    emit('payment-success', {
-      method: selectedMethod.value,
-      amount: props.totalAmount
-    })
-    
-    closeModal()
   } catch (error) {
     console.error('Payment error:', error)
     alert('Lỗi thanh toán! Vui lòng thử lại.')
