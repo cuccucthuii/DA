@@ -8,7 +8,7 @@ spring:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/DevCinema03
     username: postgres
-    password: anh2005
+    password: 123456
 
   mail:
     host: smtp.gmail.com

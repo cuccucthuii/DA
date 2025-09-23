@@ -1,5 +1,5 @@
-import api from '@/services/api'
+import api from "@/services/api";
 
 export function fetchInvoices() {
-  return api.get('/api/pay')
+  return api.get("/api/pay");
 }

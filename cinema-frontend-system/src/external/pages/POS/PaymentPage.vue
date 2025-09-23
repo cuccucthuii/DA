@@ -1,8 +1,8 @@
 <template>
   <div class="payment-page">
     <div class="page-header">
-      <h1>💰 Thanh Toán (Giả lập)</h1>
-      <p>Xác nhận thông tin vé và thanh toán tại quầy.</p>
+      <h1>💰 Thanh Toán VNPay</h1>
+      <p>Xác nhận thông tin vé và thanh toán qua VNPay.</p>
     </div>
 
     <div v-if="loaded" class="ticket-summary">
@@ -12,7 +12,7 @@
       <p><strong>Ngày chiếu:</strong> {{ schedule.ngayChieu }}</p>
       <p><strong>Giờ:</strong> {{ schedule.gioChieu }}</p>
       <p><strong>Ghế:</strong> {{ seatNames }}</p>
-      <p><strong>Tổng tiền:</strong> {{ totalPrice }} VND</p>
+      <p><strong>Tổng tiền:</strong> {{ formatCurrency(totalPrice) }}</p>
     </div>
 
     <p v-else>🔄 Đang tải thông tin...</p>
@@ -20,58 +20,74 @@
     <button
       class="btn-confirm"
       :disabled="!loaded || saving"
-      @click="confirmPayment"
+      @click="initiateVNPayPayment"
     >
-      ✅ Xác nhận thanh toán
+      ✅ Thanh toán qua VNPay
     </button>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { fetchScheduleById } from '../../services/posService'
+import { ref, onMounted, computed } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { fetchScheduleById } from "../../services/posService";
+import { createVNPayPayment } from "../../services/vnpay";
 
-const route = useRoute()
-const router = useRouter()
+const route = useRoute();
+const router = useRouter();
 
-const scheduleId = route.query.scheduleId
-const seatIds = route.query.seatIds?.split(',') || []
+const scheduleId = route.query.scheduleId;
+const seatIds = route.query.seatIds?.split(",") || [];
+const invoiceId = route.query.invoiceId; // Giả định bạn truyền invoiceId từ bước trước
 
-const schedule = ref(null)
-const loaded = ref(false)
-const saving = ref(false)
+const schedule = ref(null);
+const loaded = ref(false);
+const saving = ref(false);
 
-const SEAT_PRICE = 70000
+const SEAT_PRICE = 70000;
+const totalPrice = computed(() => seatIds.length * SEAT_PRICE);
+const seatNames = computed(() => seatIds.map((id) => `G${id}`).join(", "));
 
-const totalPrice = computed(() => seatIds.length * SEAT_PRICE)
-const seatNames = computed(() => seatIds.map(id => `G${id}`).join(', '))
+function formatCurrency(amount) {
+  return new Intl.NumberFormat("vi-VN", {
+    style: "currency",
+    currency: "VND",
+  }).format(amount.value);
+}
 
 onMounted(async () => {
   try {
-    const res = await fetchScheduleById(scheduleId)
-    schedule.value = res.data
-    loaded.value = true
+    const res = await fetchScheduleById(scheduleId);
+    schedule.value = res.data;
+    loaded.value = true;
   } catch (err) {
-    console.error('❌ Error loading schedule:', err)
+    console.error("❌ Error loading schedule:", err);
   }
-})
+});
 
-async function confirmPayment() {
-  if (!scheduleId || !seatIds.length) {
-    alert('Thiếu thông tin vé!')
-    return
+async function initiateVNPayPayment() {
+  if (!scheduleId || !seatIds.length || !invoiceId) {
+    alert("Thiếu thông tin vé hoặc hóa đơn!");
+    return;
   }
 
-  saving.value = true
-  console.log('✅ BẮT ĐẦU GIẢ LẬP THANH TOÁN...')
-
-  // 🔥 Giả lập loading 2 giây
-  await new Promise(resolve => setTimeout(resolve, 2000))
-
-  alert('✅ Thanh toán thành công (giả lập)!')
-  router.push({ name: 'POSHome' })
-  saving.value = false
+  saving.value = true;
+  try {
+    const payload = {
+      amount: totalPrice.value,
+      orderInfo: `Thanh toan hoa don ${invoiceId}`,
+      returnUrl: window.location.origin + "/payment-success",
+      holdId: invoiceId,
+    };
+    const response = await createVNPayPayment(payload);
+    // Chuyển hướng đến URL thanh toán của VNPay
+    window.location.href = response.data;
+  } catch (err) {
+    console.error("❌ Error initiating VNPay payment:", err);
+    alert("Lỗi khi khởi tạo thanh toán VNPay. Vui lòng thử lại!");
+  } finally {
+    saving.value = false;
+  }
 }
 </script>
 
@@ -82,7 +98,7 @@ async function confirmPayment() {
   margin: 0 auto;
   background: #f8fafc;
   border-radius: 16px;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
   font-family: Arial, sans-serif;
 }
 
@@ -110,7 +126,7 @@ async function confirmPayment() {
   padding: 24px;
   border-radius: 12px;
   margin-bottom: 24px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   font-size: 16px;
   line-height: 1.6;
 }
@@ -146,5 +162,3 @@ async function confirmPayment() {
   cursor: not-allowed;
 }
 </style>
-
-<!-- hungall -->

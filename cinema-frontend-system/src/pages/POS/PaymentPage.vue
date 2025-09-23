@@ -28,50 +28,50 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { fetchScheduleById } from '../../services/posService'
+import { ref, onMounted, computed } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { fetchScheduleById } from "../../services/posService";
 
-const route = useRoute()
-const router = useRouter()
+const route = useRoute();
+const router = useRouter();
 
-const scheduleId = route.query.scheduleId
-const seatIds = route.query.seatIds?.split(',') || []
+const scheduleId = route.query.scheduleId;
+const seatIds = route.query.seatIds?.split(",") || [];
 
-const schedule = ref(null)
-const loaded = ref(false)
-const saving = ref(false)
+const schedule = ref(null);
+const loaded = ref(false);
+const saving = ref(false);
 
-const SEAT_PRICE = 70000
+const SEAT_PRICE = 70000;
 
-const totalPrice = computed(() => seatIds.length * SEAT_PRICE)
-const seatNames = computed(() => seatIds.map(id => `G${id}`).join(', '))
+const totalPrice = computed(() => seatIds.length * SEAT_PRICE);
+const seatNames = computed(() => seatIds.map((id) => `G${id}`).join(", "));
 
 onMounted(async () => {
   try {
-    const res = await fetchScheduleById(scheduleId)
-    schedule.value = res.data
-    loaded.value = true
+    const res = await fetchScheduleById(scheduleId);
+    schedule.value = res.data;
+    loaded.value = true;
   } catch (err) {
-    console.error('❌ Error loading schedule:', err)
+    console.error("❌ Error loading schedule:", err);
   }
-})
+});
 
 async function confirmPayment() {
   if (!scheduleId || !seatIds.length) {
-    alert('Thiếu thông tin vé!')
-    return
+    alert("Thiếu thông tin vé!");
+    return;
   }
 
-  saving.value = true
-  console.log('✅ BẮT ĐẦU GIẢ LẬP THANH TOÁN...')
+  saving.value = true;
+  console.log("✅ BẮT ĐẦU GIẢ LẬP THANH TOÁN...");
 
   // 🔥 Giả lập loading 2 giây
-  await new Promise(resolve => setTimeout(resolve, 2000))
+  await new Promise((resolve) => setTimeout(resolve, 2000));
 
-  alert('✅ Thanh toán thành công (giả lập)!')
-  router.push({ name: 'POSHome' })
-  saving.value = false
+  alert("✅ Thanh toán thành công (giả lập)!");
+  router.push({ name: "POSHome" });
+  saving.value = false;
 }
 </script>
 
@@ -82,7 +82,7 @@ async function confirmPayment() {
   margin: 0 auto;
   background: #f8fafc;
   border-radius: 16px;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
   font-family: Arial, sans-serif;
 }
 
@@ -110,7 +110,7 @@ async function confirmPayment() {
   padding: 24px;
   border-radius: 12px;
   margin-bottom: 24px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   font-size: 16px;
   line-height: 1.6;
 }
