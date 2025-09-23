@@ -1,5 +1,6 @@
+// cinema-frontend-system/src/pages/USER/ShowtimesPage.vue
 <template>
-  <Header 
+  <Header
     :is-logged-in="isLoggedIn"
     :user-info="userInfo"
     @show-auth-modal="handleShowAuthModal"
@@ -7,15 +8,27 @@
   />
   <div class="showtimes-page">
     <div class="showtimes-hero">
-      <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=1200&q=80" alt="Showtimes Banner" class="showtimes-hero-img" />
+      <img
+        src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=1200&q=80"
+        alt="Showtimes Banner"
+        class="showtimes-hero-img"
+      />
       <div class="showtimes-hero-content">
         <h1>Lịch Chiếu Phim</h1>
-        <p>Chọn rạp, ngày và phim để xem lịch chiếu chi tiết và đặt vé nhanh chóng!</p>
+        <p>
+          Chọn rạp, ngày và phim để xem lịch chiếu chi tiết và đặt vé nhanh
+          chóng!
+        </p>
       </div>
     </div>
     <div class="showtimes-filter">
-      <button class="btn-cinema-picker" @click="openCinemaModal" @mousedown="console.log('Button mousedown')" @mouseup="console.log('Button mouseup')">
-        {{ selectedCinemaName || 'Tất cả rạp' }}
+      <button
+        class="btn-cinema-picker"
+        @click="openCinemaModal"
+        @mousedown="console.log('Button mousedown')"
+        @mouseup="console.log('Button mouseup')"
+      >
+        {{ selectedCinemaName || "Tất cả rạp" }}
       </button>
       <input type="date" v-model="selectedDate" />
       <input type="text" v-model="search" placeholder="Tìm phim..." />
@@ -28,15 +41,30 @@
       <p>Không có phim nào phù hợp với bộ lọc.</p>
     </div>
     <div v-else class="showtimes-list">
-      <div v-for="movie in filteredMovies" :key="movie.idPhim" class="showtimes-movie-card">
-        <img :src="getPosterUrl(movie.posterUrl)" :alt="movie.tenPhim" class="showtimes-movie-img" @click="goToMovieDetail(movie)" style="cursor: pointer;" />
+      <div
+        v-for="movie in filteredMovies"
+        :key="movie.idPhim"
+        class="showtimes-movie-card"
+      >
+        <img
+          :src="getPosterUrl(movie.posterUrl)"
+          :alt="movie.tenPhim"
+          class="showtimes-movie-img"
+          @click="goToMovieDetail(movie)"
+          style="cursor: pointer"
+        />
         <div class="showtimes-movie-info">
-          <h2 @click="goToMovieDetail(movie)" style="cursor: pointer;">{{ movie.tenPhim }}</h2>
+          <h2 @click="goToMovieDetail(movie)" style="cursor: pointer">
+            {{ movie.tenPhim }}
+          </h2>
           <div class="showtimes-movie-meta">
-            {{ movie.theLoai ? movie.theLoai.join(', ') : 'Chưa phân loại' }} | 
-            {{ movie.thoiLuong ? movie.thoiLuong + ' phút' : 'Chưa cập nhật' }}
+            {{ movie.theLoai ? movie.theLoai.join(", ") : "Chưa phân loại" }} |
+            {{ movie.thoiLuong ? movie.thoiLuong + " phút" : "Chưa cập nhật" }}
           </div>
-          <div class="showtimes-movie-status" :class="getStatusClass(movie.trangThai)">
+          <div
+            class="showtimes-movie-status"
+            :class="getStatusClass(movie.trangThai)"
+          >
             {{ formatStatus(movie.trangThai) }}
           </div>
           <button class="btn-book" @click="bookMovie(movie)">Đặt vé</button>
@@ -52,7 +80,7 @@
     @cinema-selected="onCinemaSelected"
     @showtime-flow="onCinemaSelected"
   />
-  
+
   <ShowtimeModal
     :visible="showShowtimeModal"
     :movie="selectedMovie"
@@ -62,7 +90,7 @@
   />
 
   <!-- Auth Modal -->
-  <AuthModal 
+  <AuthModal
     :show="showAuthModal"
     @close="showAuthModal = false"
     @login-success="handleLoginSuccess"
@@ -70,208 +98,226 @@
 </template>
 
 <script setup>
-import HomeFooter from '@/components/HomeFooter.vue'
-import Header from '@/components/Header.vue'
-import CinemaSelectModal from '@/components/CinemaSelectModal.vue'
-import ShowtimeModal from '@/components/ShowtimeModal.vue'
-import { ref, computed, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
-import { fetchMovies } from '../../services/movieService'
-import { fetchBranches } from '../../services/branchService'
-import { API_BASE_URL } from '@/services/api'
-import AuthModal from '@/components/AuthModal.vue'
+import HomeFooter from "@/components/HomeFooter.vue";
+import Header from "@/components/Header.vue";
+import CinemaSelectModal from "@/components/CinemaSelectModal.vue";
+import ShowtimeModal from "@/components/ShowtimeModal.vue";
+import { ref, computed, onMounted } from "vue";
+import { useRouter } from "vue-router";
+import { fetchMovies } from "../../services/movieService";
+import { fetchBranches } from "../../services/branchService";
+import { API_BASE_URL } from "@/services/api";
+import AuthModal from "@/components/AuthModal.vue";
 
-const branches = ref([])
-const cinemas = ref([])
-const selectedCinema = ref('')
-const selectedCinemaObj = ref(null)
-const showCinemaModal = ref(false)
-const showShowtimeModal = ref(false)
-const selectedMovie = ref(null)
-const selectedCinemaName = computed(() => selectedCinemaObj.value?.tenRapChieu || selectedCinemaObj.value?.tenRap || selectedCinema.value || '')
+const branches = ref([]);
+const cinemas = ref([]);
+const selectedCinema = ref("");
+const selectedCinemaObj = ref(null);
+const showCinemaModal = ref(false);
+const showShowtimeModal = ref(false);
+const selectedMovie = ref(null);
+const selectedCinemaName = computed(
+  () =>
+    selectedCinemaObj.value?.tenRapChieu ||
+    selectedCinemaObj.value?.tenRap ||
+    selectedCinema.value ||
+    ""
+);
 
-function openCinemaModal(){ 
-  console.log('🎬 Opening cinema modal...')
-  showCinemaModal.value = true 
-  console.log('🎬 showCinemaModal.value:', showCinemaModal.value)
+function openCinemaModal() {
+  console.log("🎬 Opening cinema modal...");
+  showCinemaModal.value = true;
+  console.log("🎬 showCinemaModal.value:", showCinemaModal.value);
 }
-function onCinemaSelected(cinema){ 
-  selectedCinemaObj.value = cinema; 
-  showCinemaModal.value = false
+function onCinemaSelected(cinema) {
+  selectedCinemaObj.value = cinema;
+  showCinemaModal.value = false;
   // Mở modal lịch chiếu sau khi chọn rạp
   if (selectedMovie.value) {
-    showShowtimeModal.value = true
+    showShowtimeModal.value = true;
   }
 }
 
 function onShowtimeSelected(showtimeData) {
-  console.log('Selected showtime:', showtimeData)
+  console.log("Selected showtime:", showtimeData);
   // Chuyển thẳng đến trang chọn ghế với thông tin đã chọn
-  router.push({ 
-    path: '/booking', 
-    query: { 
+  router.push({
+    path: "/booking",
+    query: {
       movieId: String(showtimeData.movie.idPhim || showtimeData.movie.id),
-      cinemaId: String(showtimeData.cinema.idRapChieu || showtimeData.cinema.id),
+      cinemaId: String(
+        showtimeData.cinema.idRapChieu || showtimeData.cinema.id
+      ),
       date: showtimeData.date,
       time: showtimeData.time,
       scheduleId: String(showtimeData.scheduleId),
-      step: '2' // Chuyển thẳng đến step 2 (chọn ghế)
-    }
-  })
+      step: "2", // Chuyển thẳng đến step 2 (chọn ghế)
+    },
+  });
 }
-const selectedDate = ref('')
-const search = ref('')
+const selectedDate = ref("");
+const search = ref("");
 
-const router = useRouter()
-const movies = ref([])
-const loadingMovies = ref(true)
-const loadingBranches = ref(true)
+const router = useRouter();
+const movies = ref([]);
+const loadingMovies = ref(true);
+const loadingBranches = ref(true);
 
 // Login state management
-const isLoggedIn = ref(false)
-const userInfo = ref({})
-const showAuthModal = ref(false)
+const isLoggedIn = ref(false);
+const userInfo = ref({});
+const showAuthModal = ref(false);
 
 // Load login state from localStorage
 function loadLoginState() {
-  isLoggedIn.value = localStorage.getItem('isLoggedIn') === 'true'
-  const storedUserInfo = localStorage.getItem('userInfo')
+  isLoggedIn.value = localStorage.getItem("isLoggedIn") === "true";
+  const storedUserInfo = localStorage.getItem("userInfo");
   if (storedUserInfo) {
     try {
-      userInfo.value = JSON.parse(storedUserInfo)
+      userInfo.value = JSON.parse(storedUserInfo);
     } catch (error) {
-      console.error('Error parsing userInfo:', error)
-      userInfo.value = {}
+      console.error("Error parsing userInfo:", error);
+      userInfo.value = {};
     }
   }
 }
 
 // Auth modal handlers
 function handleShowAuthModal(type) {
-  showAuthModal.value = true
+  showAuthModal.value = true;
 }
 
 function handleLoginSuccess(userData) {
-  isLoggedIn.value = true
-  userInfo.value = userData
-  showAuthModal.value = false
+  isLoggedIn.value = true;
+  userInfo.value = userData;
+  showAuthModal.value = false;
 }
 
 function handleLogoutSuccess() {
-  isLoggedIn.value = false
-  userInfo.value = {}
+  isLoggedIn.value = false;
+  userInfo.value = {};
 }
 
 // Hàm load movies
 async function loadMovies() {
-  loadingMovies.value = true
+  loadingMovies.value = true;
   try {
-    const res = await fetchMovies()
-    movies.value = res.data
+    const res = await fetchMovies();
+    movies.value = res.data;
   } catch (error) {
-    console.error('Lỗi tải phim:', error)
+    console.error("Lỗi tải phim:", error);
   } finally {
-    loadingMovies.value = false
+    loadingMovies.value = false;
   }
 }
 
 async function loadBranches() {
-  loadingBranches.value = true
+  loadingBranches.value = true;
   try {
-    const res = await fetchBranches()
-    const list = Array.isArray(res?.data) ? res.data : (res?.data?.content || [])
-    branches.value = list
-    cinemas.value = list.map(b => b.tenRap || b.ten || b.name).filter(Boolean)
+    const res = await fetchBranches();
+    const list = Array.isArray(res?.data) ? res.data : res?.data?.content || [];
+    branches.value = list;
+    cinemas.value = list
+      .map((b) => b.tenRap || b.ten || b.name)
+      .filter(Boolean);
   } catch (error) {
-    console.error('Lỗi tải rạp chiếu:', error)
-    branches.value = []
-    cinemas.value = []
+    console.error("Lỗi tải rạp chiếu:", error);
+    branches.value = [];
+    cinemas.value = [];
   } finally {
-    loadingBranches.value = false
+    loadingBranches.value = false;
   }
 }
 
 onMounted(async () => {
-  loadLoginState() // Load login state first
-  await Promise.all([loadMovies(), loadBranches()])
-  
+  loadLoginState(); // Load login state first
+  await Promise.all([loadMovies(), loadBranches()]);
+
   // Xử lý query parameters từ trang booking
-  const currentRoute = router.currentRoute.value
+  const currentRoute = router.currentRoute.value;
   if (currentRoute.query.movieId) {
-    const movie = movies.value.find(m => String(m.idPhim) === String(currentRoute.query.movieId))
+    const movie = movies.value.find(
+      (m) => String(m.idPhim) === String(currentRoute.query.movieId)
+    );
     if (movie) {
-      selectedMovie.value = movie
+      selectedMovie.value = movie;
     }
   }
   if (currentRoute.query.cinemaId) {
-    const cinema = branches.value.find(b => String(b.id) === String(currentRoute.query.cinemaId))
+    const cinema = branches.value.find(
+      (b) => String(b.id) === String(currentRoute.query.cinemaId)
+    );
     if (cinema) {
-      selectedCinemaObj.value = cinema
+      selectedCinemaObj.value = cinema;
     }
   }
   if (currentRoute.query.date) {
-    selectedDate.value = String(currentRoute.query.date)
+    selectedDate.value = String(currentRoute.query.date);
   }
-  
+
   // Lắng nghe sự kiện khi có thay đổi phim từ admin
-  window.addEventListener('moviesUpdated', async () => {
-    console.log('🔄 Phát hiện thay đổi phim, đang refresh dữ liệu...')
-    await loadMovies()
-  })
-})
+  window.addEventListener("moviesUpdated", async () => {
+    console.log("🔄 Phát hiện thay đổi phim, đang refresh dữ liệu...");
+    await loadMovies();
+  });
+});
 
 // Logic xác định phim đang chiếu giống HomePage
-const DEFAULT_SHOWING_DAYS = 30
+const DEFAULT_SHOWING_DAYS = 30;
 
 const isMovieAvailableForBooking = (movie) => {
   // Loại bỏ phim đã ngừng chiếu
-  if (movie?.trangThai === 'NGUNG_CHIEU') return false
-  
+  if (movie?.trangThai === "NGUNG_CHIEU") return false;
+
   // Hiển thị cả phim đang chiếu và sắp chiếu
-  return movie?.trangThai === 'DANG_CHIEU' || movie?.trangThai === 'SAP_CHIEU'
-}
+  return movie?.trangThai === "DANG_CHIEU" || movie?.trangThai === "SAP_CHIEU";
+};
 
 const filteredMovies = computed(() => {
-  const availableMovies = movies.value.filter(m => isMovieAvailableForBooking(m))
-  const searchFiltered = availableMovies.filter(m =>
-    (!search.value || m.tenPhim.toLowerCase().includes(search.value.toLowerCase()))
-  )
-  
-  return searchFiltered
-})
+  const availableMovies = movies.value.filter((m) =>
+    isMovieAvailableForBooking(m)
+  );
+  const searchFiltered = availableMovies.filter(
+    (m) =>
+      !search.value ||
+      m.tenPhim.toLowerCase().includes(search.value.toLowerCase())
+  );
+
+  return searchFiltered;
+});
 
 function getPosterUrl(url) {
-  if (!url) return ''
-  if (url.startsWith('http')) return url
-  if (url.startsWith('/')) return url // Public assets
-  return API_BASE_URL + url
+  if (!url) return "";
+  if (url.startsWith("http")) return url;
+  if (url.startsWith("/")) return url; // Public assets
+  return API_BASE_URL + url;
 }
 
 function getStatusClass(status) {
   const statusClasses = {
-    'DANG_CHIEU': 'status-active',
-    'SAP_CHIEU': 'status-coming-soon',
-    'NGUNG_CHIEU': 'status-inactive'
-  }
-  return statusClasses[status] || 'status-default'
+    DANG_CHIEU: "status-active",
+    SAP_CHIEU: "status-coming-soon",
+    NGUNG_CHIEU: "status-inactive",
+  };
+  return statusClasses[status] || "status-default";
 }
 
 function formatStatus(status) {
   const statusMap = {
-    'DANG_CHIEU': 'Đang chiếu',
-    'SAP_CHIEU': 'Sắp chiếu',
-    'NGUNG_CHIEU': 'Ngừng chiếu'
-  }
-  return statusMap[status] || status
+    DANG_CHIEU: "Đang chiếu",
+    SAP_CHIEU: "Sắp chiếu",
+    NGUNG_CHIEU: "Ngừng chiếu",
+  };
+  return statusMap[status] || status;
 }
 
 function bookMovie(movie) {
-  selectedMovie.value = movie
-  showCinemaModal.value = true
+  selectedMovie.value = movie;
+  showCinemaModal.value = true;
 }
 
 function goToMovieDetail(movie) {
-  router.push(`/movie/${movie.idPhim}`)
+  router.push(`/movie/${movie.idPhim}`);
 }
 </script>
 
@@ -322,8 +368,8 @@ function goToMovieDetail(movie) {
   z-index: 1;
 }
 .showtimes-filter select,
-.showtimes-filter input[type='date'],
-.showtimes-filter input[type='text'] {
+.showtimes-filter input[type="date"],
+.showtimes-filter input[type="text"] {
   padding: 10px 16px;
   border-radius: 8px;
   border: 1.5px solid #48dbfb;
@@ -332,14 +378,14 @@ function goToMovieDetail(movie) {
   font-size: 1rem;
   outline: none;
 }
-.btn-cinema-picker { 
-  padding: 10px 16px; 
-  border-radius: 8px; 
-  border: 1.5px solid #48dbfb; 
-  background: #232526; 
-  color: #fff; 
-  font-size: 1rem; 
-  cursor: pointer; 
+.btn-cinema-picker {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1.5px solid #48dbfb;
+  background: #232526;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
   transition: all 0.3s ease;
   position: relative;
   z-index: 999;
@@ -362,7 +408,7 @@ function goToMovieDetail(movie) {
 .showtimes-movie-card {
   background: #232526;
   border-radius: 18px;
-  box-shadow: 0 4px 24px rgba(72,219,251,0.10);
+  box-shadow: 0 4px 24px rgba(72, 219, 251, 0.1);
   display: flex;
   gap: 18px;
   align-items: flex-start;
@@ -370,7 +416,7 @@ function goToMovieDetail(movie) {
   transition: box-shadow 0.2s, transform 0.2s;
 }
 .showtimes-movie-card:hover {
-  box-shadow: 0 8px 32px rgba(72,219,251,0.18);
+  box-shadow: 0 8px 32px rgba(72, 219, 251, 0.18);
   transform: translateY(-6px) scale(1.03);
 }
 .showtimes-movie-img {
@@ -452,8 +498,12 @@ function goToMovieDetail(movie) {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .showtimes-empty {
@@ -492,8 +542,16 @@ function goToMovieDetail(movie) {
 }
 
 @media (max-width: 700px) {
-  .showtimes-list { grid-template-columns: 1fr; }
-  .showtimes-movie-card { flex-direction: column; align-items: center; }
-  .showtimes-movie-img { width: 90px; height: 120px; }
+  .showtimes-list {
+    grid-template-columns: 1fr;
+  }
+  .showtimes-movie-card {
+    flex-direction: column;
+    align-items: center;
+  }
+  .showtimes-movie-img {
+    width: 90px;
+    height: 120px;
+  }
 }
-</style> 
+</style>

@@ -1,3 +1,4 @@
+// cinema-frontend-system/src/external/pages/USER/ShowtimesPage.vue
 <template>
   <Header />
   <div class="showtimes-page">
@@ -110,9 +111,9 @@ const loadingMovies = ref(true);
 
 // Cinema Modal
 const showCinemaModal = ref(false);
-const cinemaModalMode = ref('showtime');
+const cinemaModalMode = ref("showtime");
 
-// Showtime Modal  
+// Showtime Modal
 const showShowtimeModal = ref(false);
 const selectedMovieForShowtime = ref(null);
 const selectedCinemaForShowtime = ref(null);
@@ -153,9 +154,7 @@ function getPosterUrl(url) {
   if (!url) return "";
   if (url.startsWith("http")) return url;
   if (url.startsWith("/")) return url; // Public assets
-  return (
-    BASE_URL + url
-  );
+  return BASE_URL + url;
 }
 
 function getStatusClass(status) {
@@ -190,7 +189,7 @@ function handleCinemaSelection(cinema) {
   showShowtimeModal.value = true;
   console.log("🎬 Opening showtime modal with:", {
     movie: selectedMovieForShowtime.value,
-    cinema: selectedCinemaForShowtime.value
+    cinema: selectedCinemaForShowtime.value,
   });
 }
 
@@ -201,7 +200,7 @@ function openShowtimeModal(movie) {
 
 function handleShowtimeSelection(showtimeData) {
   console.log("🎯 ShowtimesPage: Handling showtime selection:", showtimeData);
-  
+
   // Redirect to booking page with pre-filled data
   router.push({
     name: "Booking",

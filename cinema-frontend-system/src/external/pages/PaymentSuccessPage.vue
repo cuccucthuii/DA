@@ -2,7 +2,7 @@
   <div class="success-container">
     <div class="success-content">
       <div class="success-icon">
-        <div class="checkmark">✓</div>
+        <div class="checkmark">{{ success ? "✓" : "✗" }}</div>
       </div>
 
       <h1>{{ success ? "Thanh toán thành công!" : "Thanh toán thất bại" }}</h1>
@@ -17,11 +17,11 @@
       <div v-if="success" class="transaction-info">
         <div class="info-item">
           <span class="label">Mã giao dịch:</span>
-          <span class="value">{{ transactionId }}</span>
+          <span class="value">{{ transactionId || "N/A" }}</span>
         </div>
         <div class="info-item">
           <span class="label">Số hóa đơn:</span>
-          <span class="value">{{ invoiceNumber }}</span>
+          <span class="value">{{ invoiceNumber || "N/A" }}</span>
         </div>
         <div class="info-item">
           <span class="label">Số tiền:</span>
@@ -53,7 +53,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import { verifyVNPayReturn } from "../../services/vnpay";
+import { verifyVNPayReturn } from "@/services/vnpay";
 
 const router = useRouter();
 const route = useRoute();
@@ -69,7 +69,7 @@ function formatCurrency(amount) {
   return new Intl.NumberFormat("vi-VN", {
     style: "currency",
     currency: "VND",
-  }).format(amount / 100); // VNPay gửi amount nhân 100
+  }).format(amount / 100);
 }
 
 function goHome() {
@@ -84,23 +84,24 @@ function bookAnother() {
 
 onMounted(async () => {
   try {
-    // Lấy query params từ VNPay
     const query = route.query;
     transactionId.value = query.vnp_TxnRef || "N/A";
-    invoiceNumber.value = query.vnp_OrderInfo?.split(" ")[3] || "N/A"; // Lấy idHoaDon từ orderInfo
+    invoiceNumber.value =
+      query.vnp_OrderInfo?.split("#")[1]?.split(" ")[0] || "N/A";
     amount.value = parseInt(query.vnp_Amount) || 0;
     bankCode.value = query.vnp_BankCode || "N/A";
 
-    // Xác minh giao dịch với backend
+    console.log("🔍 VNPay return query:", query);
     const response = await verifyVNPayReturn(query);
-    if (response.data.code === 1) {
+    console.log("📡 VNPay verify response:", response);
+    if (response.data && response.data.success) {
       success.value = true;
+      localStorage.removeItem("bookingData");
     } else {
       success.value = false;
-      console.error("❌ VNPay verification failed:", response.data.message);
+      console.error("❌ VNPay verification failed:", response.data?.message);
     }
 
-    // Current date time
     const now = new Date();
     currentDateTime.value = now.toLocaleString("vi-VN");
   } catch (err) {
@@ -111,193 +112,143 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-/* Giữ nguyên style từ code gốc */
 .success-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   display: flex;
   justify-content: center;
   align-items: center;
+  background: linear-gradient(135deg, #18191a 0%, #232526 100%);
   padding: 20px;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .success-content {
-  background: white;
-  padding: 50px;
-  border-radius: 20px;
-  text-align: center;
   max-width: 600px;
   width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 8px 32px rgba(72, 219, 251, 0.1);
+  text-align: center;
+  color: #fff;
 }
 
 .success-icon {
-  margin-bottom: 30px;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .checkmark {
-  width: 80px;
-  height: 80px;
+  width: 100%;
+  height: 100%;
+  background: #27ae60;
   border-radius: 50%;
-  background: linear-gradient(135deg, #4caf50, #45a049);
-  color: white;
-  font-size: 40px;
-  font-weight: bold;
-  display: inline-flex;
+  display: flex;
   justify-content: center;
   align-items: center;
-  animation: checkmarkPulse 2s ease-in-out infinite;
-  box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+  font-size: 48px;
+  font-weight: bold;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(39, 174, 96, 0.4);
 }
 
-@keyframes checkmarkPulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
+.checkmark.error {
+  background: #e74c3c;
+  box-shadow: 0 4px 16px rgba(231, 76, 60, 0.4);
 }
 
 h1 {
-  color: #2c3e50;
   font-size: 32px;
-  margin: 0 0 15px 0;
-  font-weight: 700;
+  font-weight: 800;
+  color: #48dbfb;
+  margin-bottom: 16px;
 }
 
 .success-message {
-  color: #7f8c8d;
   font-size: 18px;
-  line-height: 1.6;
-  margin-bottom: 40px;
+  color: #b2bec3;
+  margin-bottom: 24px;
 }
 
 .transaction-info {
-  background: #f8f9fa;
+  background: #18191a;
   border-radius: 12px;
-  padding: 25px;
-  margin-bottom: 40px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid #48dbfb33;
 }
 
 .info-item {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-  padding: 10px 0;
-  border-bottom: 1px solid #e9ecef;
+  padding: 12px 0;
+  border-bottom: 1px solid #333;
 }
 
 .info-item:last-child {
   border-bottom: none;
-  margin-bottom: 0;
 }
 
 .label {
-  color: #6c757d;
-  font-weight: 500;
+  color: #feca57;
+  font-weight: 600;
 }
 
 .value {
-  color: #2c3e50;
-  font-weight: 700;
+  color: #fff;
 }
 
 .success-actions {
   display: flex;
-  gap: 20px;
+  gap: 16px;
   justify-content: center;
-  margin-bottom: 40px;
+  margin-bottom: 24px;
 }
 
 .btn-home,
 .btn-booking {
-  padding: 15px 30px;
-  border: none;
-  border-radius: 10px;
+  padding: 12px 24px;
+  border-radius: 12px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
+  border: none;
   cursor: pointer;
   transition: all 0.3s ease;
-  min-width: 150px;
 }
 
 .btn-home {
-  background: linear-gradient(135deg, #95a5a6, #7f8c8d);
-  color: white;
+  background: linear-gradient(90deg, #48dbfb 0%, #667eea 100%);
+  color: #fff;
 }
 
 .btn-home:hover {
-  background: linear-gradient(135deg, #7f8c8d, #6c757d);
+  background: linear-gradient(90deg, #667eea 0%, #48dbfb 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(127, 140, 141, 0.3);
 }
 
 .btn-booking {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
+  background: #232526;
+  color: #48dbfb;
+  border: 2px solid #48dbfb;
 }
 
 .btn-booking:hover {
-  background: linear-gradient(135deg, #5a6fd8, #6a4190);
+  background: #48dbfb;
+  color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
 }
 
 .success-note {
-  background: #e8f4f8;
-  border: 2px solid #b8daff;
-  border-radius: 10px;
-  padding: 20px;
+  font-size: 16px;
+  color: #b2bec3;
+  line-height: 1.6;
 }
 
 .success-note p {
-  color: #004085;
   margin: 8px 0;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-@media (max-width: 768px) {
-  .success-container {
-    padding: 15px;
-  }
-
-  .success-content {
-    padding: 30px 20px;
-  }
-
-  .checkmark {
-    width: 60px;
-    height: 60px;
-    font-size: 30px;
-  }
-
-  h1 {
-    font-size: 24px;
-  }
-
-  .success-message {
-    font-size: 16px;
-  }
-
-  .success-actions {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .btn-home,
-  .btn-booking {
-    width: 100%;
-  }
-
-  .info-item {
-    flex-direction: column;
-    text-align: center;
-    gap: 5px;
-  }
 }
 </style>

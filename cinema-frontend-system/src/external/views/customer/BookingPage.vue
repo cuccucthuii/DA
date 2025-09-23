@@ -1,3 +1,4 @@
+<!-- src/pages/Booking.vue -->
 <template>
   <Header />
   <div class="booking-bg" :style="backgroundStyle">
@@ -6,18 +7,30 @@
       <!-- Stepper -->
       <div class="stepper">
         <!-- Chỉ hiển thị bước "Chọn suất" nếu chưa có thông tin đầy đủ -->
-        <div v-if="!hasCompleteBookingInfo" :class="['step', step >= 1 ? 'active' : '']">
+        <div
+          v-if="!hasCompleteBookingInfo"
+          :class="['step', step >= 1 ? 'active' : '']"
+        >
           <span class="step-icon">①</span> Chọn suất
         </div>
         <div :class="['step', step >= 2 ? 'active' : '']">
-          <span class="step-icon">{{ hasCompleteBookingInfo ? '①' : '②' }}</span> Chọn ghế
+          <span class="step-icon">{{
+            hasCompleteBookingInfo ? "①" : "②"
+          }}</span>
+          Chọn ghế
         </div>
         <div :class="['step', step === 3 ? 'active' : '']">
-          <span class="step-icon">{{ hasCompleteBookingInfo ? '②' : '③' }}</span> Thông tin
+          <span class="step-icon">{{
+            hasCompleteBookingInfo ? "②" : "③"
+          }}</span>
+          Thông tin
         </div>
       </div>
       <!-- Step 1: Chọn phim, rạp, ngày, suất chiếu -->
-      <section class="booking-step dark-box" v-show="step === 1 && !hasCompleteBookingInfo">
+      <section
+        class="booking-step dark-box"
+        v-show="step === 1 && !hasCompleteBookingInfo"
+      >
         <div class="step-header">
           <span class="step-number">1</span> Chọn phim, rạp, ngày, suất chiếu
         </div>
@@ -93,7 +106,10 @@
       <!-- Step 2: Sơ đồ ghế -->
       <section class="booking-step dark-box" v-show="step === 2">
         <div class="step-header">
-          <span class="step-number">{{ hasCompleteBookingInfo ? '1' : '2' }}</span> Chọn ghế
+          <span class="step-number">{{
+            hasCompleteBookingInfo ? "1" : "2"
+          }}</span>
+          Chọn ghế
           <div class="countdown" v-if="step === 2">
             <span class="timer-icon">⏰</span>
             <span :class="{ 'timer-warning': countdown <= 60 }">{{
@@ -101,7 +117,7 @@
             }}</span>
           </div>
         </div>
-        
+
         <!-- Hiển thị thông tin đã chọn từ modal -->
         <div v-if="hasCompleteBookingInfo" class="booking-summary">
           <h3>📋 Thông tin đã chọn:</h3>
@@ -110,7 +126,7 @@
               <strong>🎬 Phim:</strong> {{ getSelectedMovieName() }}
             </div>
             <div class="booking-item">
-              <strong>🏢 Rạp:</strong> {{ route.query.cinema || 'Đang tải...' }}
+              <strong>🏢 Rạp:</strong> {{ route.query.cinema || "Đang tải..." }}
             </div>
             <div class="booking-item">
               <strong>📅 Ngày:</strong> {{ route.query.date }}
@@ -120,26 +136,28 @@
             </div>
           </div>
         </div>
-        
+
         <!-- Time Expired Overlay -->
         <div v-if="isTimeExpired" class="time-expired-overlay">
           <div class="time-expired-content">
             <div class="expired-icon">⏰</div>
             <h3>Hết thời gian chọn ghế!</h3>
-            <p>Thời gian giữ ghế đã kết thúc. Vui lòng load lại trang để chọn ghế mới.</p>
+            <p>
+              Thời gian giữ ghế đã kết thúc. Vui lòng load lại trang để chọn ghế
+              mới.
+            </p>
             <button class="btn-reload" @click="reloadPage">
               🔄 Load lại trang
             </button>
           </div>
         </div>
-        
+
         <div class="seat-map">
-          
           <!-- Loading state -->
           <div v-if="loadingSeats" class="seats-loading">
             <p>Đang tải sơ đồ ghế...</p>
           </div>
-          
+
           <!-- Screen indicator -->
           <div class="cinema-screen">
             <div class="curved-screen">
@@ -147,13 +165,13 @@
             </div>
             <div class="screen-text">MÀN HÌNH</div>
           </div>
-          
+
           <!-- Seats grid -->
           <div v-if="loadingSeats" class="seats-loading">
             <div class="loading-spinner-large"></div>
             <p>Đang tải sơ đồ ghế...</p>
           </div>
-          
+
           <div v-else class="seats-container">
             <div class="seats-grid">
               <div v-for="row in seatRows" :key="row" class="seat-row">
@@ -173,7 +191,7 @@
                 <div class="row-label">{{ row }}</div>
               </div>
             </div>
-            
+
             <!-- Legend -->
             <div class="seat-legend">
               <div class="legend-item">
@@ -213,16 +231,32 @@
         </div>
         <div class="ticket-info">
           <div>
-            Phim: <b>{{ selectedMovie?.title || selectedMovie?.tenPhim || "Chưa chọn phim" }}</b>
+            Phim:
+            <b>{{
+              selectedMovie?.title || selectedMovie?.tenPhim || "Chưa chọn phim"
+            }}</b>
           </div>
           <div>
-            Rạp: <b>{{ selectedBranch?.name || selectedBranch?.tenRap || "Chưa chọn rạp" }}</b>
+            Rạp:
+            <b>{{
+              selectedBranch?.name || selectedBranch?.tenRap || "Chưa chọn rạp"
+            }}</b>
           </div>
           <div>
-            Suất: <b>{{ form.date && form.time ? `${form.date} ${form.time}` : "Chưa chọn suất chiếu" }}</b>
+            Suất:
+            <b>{{
+              form.date && form.time
+                ? `${form.date} ${form.time}`
+                : "Chưa chọn suất chiếu"
+            }}</b>
           </div>
           <div>
-            Ghế: <b>{{ selectedSeats.length > 0 ? selectedSeats.join(", ") : "Chưa chọn ghế" }}</b>
+            Ghế:
+            <b>{{
+              selectedSeats.length > 0
+                ? selectedSeats.join(", ")
+                : "Chưa chọn ghế"
+            }}</b>
           </div>
           <div>
             Tổng tiền: <b>{{ formatCurrency(totalPrice) }}</b>
@@ -249,7 +283,9 @@
         <div class="combo-selection">
           <h3>Chọn combo bỏng nước</h3>
           <div v-if="loadingCombos" class="loading">Đang tải combo...</div>
-          <div v-else-if="combos.length === 0" class="no-combos">Không có combo nào</div>
+          <div v-else-if="combos.length === 0" class="no-combos">
+            Không có combo nào
+          </div>
           <div v-else class="combo-grid">
             <div v-for="combo in combos" :key="combo.id" class="combo-card">
               <div class="combo-image">
@@ -260,18 +296,20 @@
                 <p class="combo-description">{{ combo.description }}</p>
                 <div class="combo-price">{{ formatCurrency(combo.price) }}</div>
                 <div class="combo-actions">
-                  <button 
-                    type="button" 
-                    class="combo-btn remove" 
+                  <button
+                    type="button"
+                    class="combo-btn remove"
                     @click="removeCombo(combo.id)"
                     :disabled="getComboQuantity(combo.id) === 0"
                   >
                     -
                   </button>
-                  <span class="combo-quantity">{{ getComboQuantity(combo.id) }}</span>
-                  <button 
-                    type="button" 
-                    class="combo-btn add" 
+                  <span class="combo-quantity">{{
+                    getComboQuantity(combo.id)
+                  }}</span>
+                  <button
+                    type="button"
+                    class="combo-btn add"
                     @click="addCombo(combo)"
                   >
                     +
@@ -280,11 +318,15 @@
               </div>
             </div>
           </div>
-          
+
           <!-- Selected Combos Summary -->
           <div v-if="selectedCombos.length > 0" class="selected-combos">
             <h4>Combo đã chọn:</h4>
-            <div v-for="combo in selectedCombos" :key="combo.id" class="selected-combo-item">
+            <div
+              v-for="combo in selectedCombos"
+              :key="combo.id"
+              class="selected-combo-item"
+            >
               <span>{{ combo.name }} x{{ combo.quantity }}</span>
               <span>{{ formatCurrency(combo.price * combo.quantity) }}</span>
             </div>
@@ -331,6 +373,8 @@ import { fetchMovies } from "@/services/movieService";
 import { fetchSchedules } from "@/services/scheduleService";
 import { getAllCombos } from "@/services/comboService";
 import { getSeatsBySchedule, mapSeatsData } from "@/services/seatService";
+import { createPOSInvoice } from "@/services/posService";
+import { createVNPayPayment } from "@/services/vnpay";
 import { useRoute, useRouter } from "vue-router";
 import Header from "@/components/Header.vue";
 import HomeFooter from "@/components/HomeFooter.vue";
@@ -364,59 +408,53 @@ async function loadMovies() {
 
 // Load seats function
 async function loadSeats() {
-  // Debug: Log tất cả route query để kiểm tra
-  console.log('🔍 Current route.query:', route.query);
-  
-  // Get schedule ID from route query
+  console.log("🔍 Current route.query:", route.query);
   const scheduleId = route.query.scheduleId;
-  
-  console.log('📅 Schedule ID found:', scheduleId);
-  
+  console.log("📅 Schedule ID found:", scheduleId);
+
   if (!scheduleId) {
-    console.warn('⚠️ No scheduleId provided in query params:', Object.keys(route.query));
-    // Fallback to hardcoded data
+    console.warn(
+      "⚠️ No scheduleId provided in query params:",
+      Object.keys(route.query)
+    );
     seatRows.value = ["A", "B", "C", "D", "E"];
     seatCols.value = [1, 2, 3, 4, 5, 6, 7, 8];
     bookedSeats.value = ["A2", "A3", "B5", "C7", "D1"];
     return;
   }
-  
+
   loadingSeats.value = true;
   try {
-    console.log('🪑 Loading seats for schedule:', scheduleId);
+    console.log("🪑 Loading seats for schedule:", scheduleId);
     const response = await getSeatsBySchedule(scheduleId);
-    console.log('📡 Raw API response:', response);
-    
+    console.log("📡 Raw API response:", response);
+
     if (response.success && response.data) {
-      console.log('✅ Seats loaded successfully from API');
-      const mappedData = response.data; // Đã được mapped trong service
-      console.log('🗺️ Mapped data:', mappedData);
-      
+      console.log("✅ Seats loaded successfully from API");
+      const mappedData = response.data;
+      console.log("🗺️ Mapped data:", mappedData);
+
       seatRows.value = mappedData.seatRows;
       seatCols.value = mappedData.seatCols;
       bookedSeats.value = mappedData.bookedSeats;
       roomInfo.value = mappedData.roomInfo;
-      
-      console.log('🎭 Final seat state:', {
+
+      console.log("🎭 Final seat state:", {
         rows: seatRows.value,
         cols: seatCols.value,
         booked: bookedSeats.value,
-        total: mappedData.totalSeats
+        total: mappedData.totalSeats,
       });
     } else {
-      console.error('❌ Failed to load seats:', response.message);
-      showToast(`⚠️ ${response.message}`, 'error');
-      // Fallback to hardcoded data
+      console.error("❌ Failed to load seats:", response.message);
+      showToast(`⚠️ ${response.message}`, "error");
       seatRows.value = ["A", "B", "C", "D", "E", "F"];
       seatCols.value = [1, 2, 3, 4, 5, 6, 7, 8];
       bookedSeats.value = [];
     }
-    
   } catch (error) {
-    console.error('💥 Exception in loadSeats:', error);
-    showToast('❌ Lỗi khi tải danh sách ghế', 'error');
-    
-    // Fallback data
+    console.error("💥 Exception in loadSeats:", error);
+    showToast("❌ Lỗi khi tải danh sách ghế", "error");
     seatRows.value = ["A", "B", "C", "D", "E", "F"];
     seatCols.value = [1, 2, 3, 4, 5, 6, 7, 8];
     bookedSeats.value = [];
@@ -431,23 +469,21 @@ async function loadCombos() {
   try {
     const response = await getAllCombos();
     const rawCombos = response.data || response || [];
-    
-    // Map API response to expected format
-    combos.value = rawCombos.map(combo => ({
+
+    combos.value = rawCombos.map((combo) => ({
       id: combo.idCombo,
       name: combo.tenCombo,
       description: combo.moTa,
       price: combo.giaCombo,
       status: combo.trangThai,
-      image: combo.image || '/logo.png?v=2', // Default image if not provided
+      image: combo.image || "/logo.png?v=2",
       createdAt: combo.ngayTao,
-      updatedAt: combo.ngayCapNhat
+      updatedAt: combo.ngayCapNhat,
     }));
-    
+
     console.log("🍿 Loaded combos:", combos.value);
   } catch (error) {
     console.error("❌ Error loading combos:", error);
-    // Fallback với mock data nếu API không có
     combos.value = [
       {
         id: 1,
@@ -455,24 +491,24 @@ async function loadCombos() {
         description: "Bắp rang bơ + Nước ngọt 330ml",
         price: 50000,
         status: "HOAT_DONG",
-        image: "/logo.png?v=2"
+        image: "/logo.png?v=2",
       },
       {
         id: 2,
-        name: "Combo B: Bắp + Nước + Snack", 
+        name: "Combo B: Bắp + Nước + Snack",
         description: "Bắp rang bơ + Nước ngọt + Snack khoai tây",
         price: 80000,
         status: "HOAT_DONG",
-        image: "/logo.png?v=2"
+        image: "/logo.png?v=2",
       },
       {
         id: 3,
         name: "Combo VIP: Bắp + Nước + Snack + Kem",
-        description: "Bắp rang bơ + Nước ngọt + Snack + Kem ốc quế", 
+        description: "Bắp rang bơ + Nước ngọt + Snack + Kem ốc quế",
         price: 120000,
         status: "HOAT_DONG",
-        image: "/logo.png?v=2"
-      }
+        image: "/logo.png?v=2",
+      },
     ];
   } finally {
     loadingCombos.value = false;
@@ -484,16 +520,13 @@ function filterMoviesByBranch() {
     movies.value = allMovies.value;
     return;
   }
-  // Lọc các suất chiếu theo branchId
   const branchSchedules = schedules.value.filter(
     (sch) =>
       sch.branchId == form.value.branch || sch.rapChieuId == form.value.branch
   );
-  // Lấy id phim từ các suất chiếu này
   const movieIds = [
     ...new Set(branchSchedules.map((sch) => sch.movieId || sch.phimId)),
   ];
-  // Lọc phim từ allMovies
   movies.value = allMovies.value.filter(
     (m) => movieIds.includes(m.id) || movieIds.includes(m.idPhim)
   );
@@ -503,7 +536,6 @@ watch(
   () => form.value.branch,
   () => {
     filterMoviesByBranch();
-    // Nếu phim đã chọn không còn trong danh sách, reset
     if (
       form.value.movie &&
       !movies.value.find(
@@ -514,6 +546,7 @@ watch(
     }
   }
 );
+
 const schedules = ref([]);
 async function loadSchedules() {
   try {
@@ -524,57 +557,51 @@ async function loadSchedules() {
   }
 }
 loadSchedules();
+
 const branches = [
   { id: 1, name: "Cinema Center Hà Nội" },
   { id: 2, name: "Cinema Center Sài Gòn" },
 ];
+
 const allTimes = ["09:00", "13:30", "16:00", "19:00", "21:30"];
 const availableTimes = computed(() =>
   form.value.movie && form.value.branch && form.value.date ? allTimes : []
 );
 
-// Disable select phim nếu có movieId trên query
 const isMovieLocked = computed(() => !!route.query.movieId);
-
-// Stepper
 const step = ref(1);
-
-// Check xem có đầy đủ thông tin từ modal không
 const hasCompleteBookingInfo = computed(() => {
   const { movieId, cinemaId, scheduleId, date, time } = route.query;
   return !!(movieId && cinemaId && scheduleId && date && time);
 });
 
-// Khởi tạo step dựa trên query params
-// Watch route changes to reload seats
-watch(() => route.query, (newQuery, oldQuery) => {
-  console.log('📍 Route query changed:', { old: oldQuery, new: newQuery });
-  
-  const hasScheduleId = newQuery.scheduleId;
-                    
-  if (hasScheduleId && step.value === 2) {
-    console.log('🔄 Reloading seats due to route change, scheduleId:', hasScheduleId);
-    loadSeats();
-  }
-}, { deep: true });
+watch(
+  () => route.query,
+  (newQuery, oldQuery) => {
+    console.log("📍 Route query changed:", { old: oldQuery, new: newQuery });
+    const hasScheduleId = newQuery.scheduleId;
+    if (hasScheduleId && step.value === 2) {
+      console.log(
+        "🔄 Reloading seats due to route change, scheduleId:",
+        hasScheduleId
+      );
+      loadSeats();
+    }
+  },
+  { deep: true }
+);
 
 onMounted(() => {
-  console.log('🚀 BookingPage mounted, route.query:', route.query);
+  console.log("🚀 BookingPage mounted, route.query:", route.query);
   loadMovies();
   loadCombos();
-  loadSeats(); // Load seats from API
-  
+  loadSeats();
   if (hasCompleteBookingInfo.value) {
     console.log("🚀 Có đầy đủ thông tin từ modal, skip đến bước chọn ghế");
-    
-    // Pre-fill form với thông tin từ query
-    const { movieId, cinemaId, date, time, cinema } = route.query;
-    form.value.movie = movieId;
-    form.value.branch = cinemaId;
-    form.value.date = date;
-    form.value.time = time;
-    
-    // Skip đến bước 2 (chọn ghế)
+    form.value.movie = route.query.movieId;
+    form.value.branch = route.query.cinemaId;
+    form.value.date = route.query.date;
+    form.value.time = route.query.time;
     step.value = 2;
     startCountdown();
   }
@@ -588,21 +615,19 @@ function goToStep(n) {
   else stopCountdown();
 }
 
-// Function để lấy tên phim từ movieId
 function getSelectedMovieName() {
   const movieId = route.query.movieId;
-  if (!movieId) return 'Đang tải...';
-  
-  const movie = allMovies.value.find(m => 
-    (m.id && m.id.toString() === movieId.toString()) || 
-    (m.idPhim && m.idPhim.toString() === movieId.toString())
+  if (!movieId) return "Đang tải...";
+  const movie = allMovies.value.find(
+    (m) =>
+      (m.id && m.id.toString() === movieId.toString()) ||
+      (m.idPhim && m.idPhim.toString() === movieId.toString())
   );
-  
-  return movie ? (movie.tenPhim || movie.title || 'Phim không xác định') : 'Đang tải...';
+  return movie
+    ? movie.tenPhim || movie.title || "Phim không xác định"
+    : "Đang tải...";
 }
 
-// Sơ đồ ghế (A1-A8, B1-B8, ...)
-// Seat management - dynamic from API
 const seatRows = ref([]);
 const seatCols = ref([]);
 const allSeatsData = ref([]);
@@ -610,13 +635,14 @@ const roomInfo = ref(null);
 const loadingSeats = ref(false);
 const bookedSeats = ref(["A2", "A3", "B5", "C7", "D1"]);
 const selectedSeats = ref([]);
-// Seat price - dynamic from API
+
 const seatPrice = computed(() => {
   if (allSeatsData.value && allSeatsData.value.length > 0) {
-    return allSeatsData.value[0].giaGhe || 50000;
+    return allSeatsData.value[0].giaGhe || 70000;
   }
-  return 50000; // Default price
+  return 70000;
 });
+
 const canSelectSeats = computed(
   () =>
     form.value.movie && form.value.branch && form.value.date && form.value.time
@@ -629,10 +655,11 @@ function isSeatBooked(row, col) {
 function getSeatClass(row, col) {
   const seatCode = row + col;
   return {
-    'seat': true,
-    'seat-available': !isSeatBooked(row, col) && !selectedSeats.value.includes(seatCode),
-    'seat-selected': selectedSeats.value.includes(seatCode),
-    'seat-booked': isSeatBooked(row, col)
+    seat: true,
+    "seat-available":
+      !isSeatBooked(row, col) && !selectedSeats.value.includes(seatCode),
+    "seat-selected": selectedSeats.value.includes(seatCode),
+    "seat-booked": isSeatBooked(row, col),
   };
 }
 
@@ -660,7 +687,6 @@ function toggleSeat(row, col) {
   }
 }
 
-// Countdown chọn ghế
 const COUNTDOWN_SECONDS = 60;
 const countdown = ref(COUNTDOWN_SECONDS);
 const isTimeExpired = ref(false);
@@ -672,6 +698,7 @@ const countdownDisplay = computed(() => {
   const sec = (countdown.value % 60).toString().padStart(2, "0");
   return `${min}:${sec}`;
 });
+
 function startCountdown() {
   stopCountdown();
   countdown.value = COUNTDOWN_SECONDS;
@@ -686,6 +713,7 @@ function startCountdown() {
     }
   }, 1000);
 }
+
 function stopCountdown() {
   if (countdownInterval) clearInterval(countdownInterval);
   countdownInterval = null;
@@ -697,64 +725,67 @@ function reloadPage() {
 
 onUnmounted(stopCountdown);
 
-// Thông tin vé & khách hàng
-// selectedMovie: lấy từ route.query hoặc form
 const selectedMovie = computed(() => {
   const movieId = route.query.movieId || form.value.movie;
   const movieTitle = route.query.movieTitle;
-  
-  console.log('🔍 selectedMovie computed - movieId:', movieId, 'allMovies.length:', allMovies.value.length);
-  
+
+  console.log(
+    "🔍 selectedMovie computed - movieId:",
+    movieId,
+    "allMovies.length:",
+    allMovies.value.length
+  );
+
   if (!movieId) {
-    console.log('❌ No movieId found');
+    console.log("❌ No movieId found");
     return null;
   }
-  
-  // Tìm movie đầy đủ từ allMovies
+
   const foundMovie = allMovies.value.find(
     (m) =>
       String(m.id) === String(movieId) || String(m.idPhim) === String(movieId)
   );
-  
+
   if (foundMovie) {
-    console.log('✅ Found movie in allMovies:', foundMovie.title || foundMovie.tenPhim);
+    console.log(
+      "✅ Found movie in allMovies:",
+      foundMovie.title || foundMovie.tenPhim
+    );
     return foundMovie;
   }
-  
-  // Fallback: chỉ có thông tin basic từ query
+
   if (movieTitle && movieId) {
-    console.log('⚠️ Using fallback movie data:', movieTitle);
-    return { 
+    console.log("⚠️ Using fallback movie data:", movieTitle);
+    return {
       id: movieId,
       idPhim: movieId,
       title: movieTitle,
       tenPhim: movieTitle,
-      posterUrl: '/logo.png?v=2',
-      bannerUrl: '/logo.png?v=2',
-      duration: ''
+      posterUrl: "/logo.png?v=2",
+      bannerUrl: "/logo.png?v=2",
+      duration: "",
     };
   }
-  
-  console.log('❌ No movie found at all');
+
+  console.log("❌ No movie found at all");
   return null;
 });
 
 const selectedBranch = computed(() => {
   const cinemaName = route.query.cinema;
   const cinemaId = route.query.cinemaId || form.value.branch;
-  
+
   if (cinemaName) {
     return { name: cinemaName, id: cinemaId };
   }
-  
+
   return branches.find((b) => b.id === cinemaId);
 });
 
-// Tính tổng tiền bao gồm ghế và combo
 const comboTotal = computed(() => {
   try {
     return selectedCombos.value.reduce((total, combo) => {
-      return total + (combo.price * combo.quantity);
+      return total + combo.price * combo.quantity;
     }, 0);
   } catch (error) {
     console.error("Error calculating combo total:", error);
@@ -774,21 +805,20 @@ const totalPrice = computed(() => {
 
 const customer = ref({ name: "", phone: "", email: "" });
 
-// Combo functions
 function addCombo(combo) {
-  const existingCombo = selectedCombos.value.find(c => c.id === combo.id);
+  const existingCombo = selectedCombos.value.find((c) => c.id === combo.id);
   if (existingCombo) {
     existingCombo.quantity++;
   } else {
     selectedCombos.value.push({
       ...combo,
-      quantity: 1
+      quantity: 1,
     });
   }
 }
 
 function removeCombo(comboId) {
-  const comboIndex = selectedCombos.value.findIndex(c => c.id === comboId);
+  const comboIndex = selectedCombos.value.findIndex((c) => c.id === comboId);
   if (comboIndex > -1) {
     if (selectedCombos.value[comboIndex].quantity > 1) {
       selectedCombos.value[comboIndex].quantity--;
@@ -799,11 +829,10 @@ function removeCombo(comboId) {
 }
 
 function getComboQuantity(comboId) {
-  const combo = selectedCombos.value.find(c => c.id === comboId);
+  const combo = selectedCombos.value.find((c) => c.id === comboId);
   return combo ? combo.quantity : 0;
 }
 
-// Toast
 const toast = ref({ show: false, message: "", type: "" });
 let toastTimeout = null;
 function showToast(message, type = "success") {
@@ -814,7 +843,7 @@ function showToast(message, type = "success") {
 
 function formatCurrency(amount) {
   try {
-    if (typeof amount !== 'number' || isNaN(amount)) {
+    if (typeof amount !== "number" || isNaN(amount)) {
       return "0 ₫";
     }
     return amount.toLocaleString("vi-VN") + " ₫";
@@ -824,65 +853,69 @@ function formatCurrency(amount) {
   }
 }
 
-function submitBooking() {
+async function submitBooking() {
   if (!customer.value.name || !customer.value.phone || !customer.value.email) {
     showToast("⚠️ Vui lòng nhập đủ thông tin!", "error");
     return;
   }
-  
-  // Chuẩn bị dữ liệu để lưu vào localStorage
-  const bookingData = {
-    customerInfo: {
-      name: customer.value.name,
-      phone: customer.value.phone,
-      email: customer.value.email
-    },
-    movieInfo: {
-      title: selectedMovie.value?.title || selectedMovie.value?.tenPhim || 'Không xác định',
-      poster: selectedMovie.value?.posterUrl || selectedMovie.value?.hinhAnh || selectedMovie.value?.bannerUrl || '/logo.png?v=2',
-      duration: selectedMovie.value?.duration || selectedMovie.value?.thoiLuong || '',
-      genre: selectedMovie.value?.genre || selectedMovie.value?.theLoai || '',
-      director: selectedMovie.value?.director || selectedMovie.value?.daoDien || '',
-      actors: selectedMovie.value?.actors || selectedMovie.value?.dienVien || '',
-      description: selectedMovie.value?.description || selectedMovie.value?.moTa || ''
-    },
-    showInfo: {
-      cinema: selectedBranch.value?.name || 'Rạp chiếu phim',
-      room: roomInfo.value?.name || roomInfo.value?.roomName || 'Phòng chiếu',
-      showtime: form.value.time || 'Chưa chọn',
-      date: form.value.date || 'Chưa chọn'
-    },
-    selectedSeats: selectedSeats.value?.map(seatId => {
-      // seatId là string như "A1", "B2", etc.
-      return {
-        id: seatId,
-        name: seatId // Đã là tên ghế rồi (A1, B2, etc.)
-      };
-    }) || [],
-    selectedCombos: selectedCombos.value || []
-  };
-  
-  // Debug log để kiểm tra dữ liệu
-  console.log('🎬 Selected Movie:', selectedMovie.value);
-  console.log('📋 Booking data prepared:', bookingData);
-  
-  // Lưu dữ liệu vào localStorage
-  try {
-    localStorage.setItem('bookingData', JSON.stringify(bookingData));
-    console.log('💾 Booking data saved to localStorage');
-  } catch (error) {
-    console.error('❌ Error saving to localStorage:', error);
-    showToast("❌ Lỗi lưu dữ liệu!", "error");
+
+  if (!selectedSeats.value.length) {
+    showToast("⚠️ Vui lòng chọn ít nhất một ghế!", "error");
     return;
   }
-  
-  // Hiển thị thông báo và chuyển trang
+
   showToast("📄 Đang tạo hóa đơn...", "success");
-  
-  // Chuyển đến trang hóa đơn
-  setTimeout(() => {
-    router.push({ name: 'InvoiceDetail' });
-  }, 1000);
+
+  try {
+    const invoicePayload = {
+      scheduleId: Number(route.query.scheduleId),
+      seatIds: selectedSeats.value,
+      totalPrice: totalPrice.value,
+      userId: localStorage.getItem("userInfo")
+        ? JSON.parse(localStorage.getItem("userInfo")).userId
+        : null,
+      customerName: customer.value.name,
+      customerPhone: customer.value.phone,
+      customerEmail: customer.value.email,
+      comboIds: selectedCombos.value.map((combo) => combo.id),
+    };
+
+    console.log("📋 Invoice payload:", invoicePayload);
+
+    const invoiceResponse = await createPOSInvoice(invoicePayload);
+    if (!invoiceResponse.data || !invoiceResponse.data.idHoaDon) {
+      throw new Error("Không nhận được idHoaDon từ server");
+    }
+
+    const invoiceId = invoiceResponse.data.idHoaDon;
+    console.log("✅ Invoice created, idHoaDon:", invoiceId);
+
+    const vnpayPayload = {
+      invoiceId: invoiceId,
+      amount: totalPrice.value,
+      orderInfo: `Thanh toán hóa đơn #${invoiceId} cho phim ${
+        selectedMovie.value?.tenPhim || selectedMovie.value?.title || "N/A"
+      }`,
+      returnUrl: `${window.location.origin}/payment`,
+    };
+
+    console.log("💳 VNPay payload:", vnpayPayload);
+
+    const vnpayResponse = await createVNPayPayment(vnpayPayload);
+    if (vnpayResponse.data && vnpayResponse.data.paymentUrl) {
+      window.location.href = vnpayResponse.data.paymentUrl;
+    } else {
+      throw new Error("Không nhận được URL thanh toán từ server");
+    }
+  } catch (error) {
+    console.error("❌ Error in submitBooking:", error);
+    showToast(
+      `❌ Lỗi: ${
+        error.message || "Không thể tạo hóa đơn hoặc khởi tạo thanh toán"
+      }`,
+      "error"
+    );
+  }
 }
 
 const backgroundStyle = computed(() => {
@@ -913,7 +946,6 @@ const backgroundStyle = computed(() => {
   };
 });
 
-// Khi có movieId trên query, luôn set form.movie nếu tìm thấy trong allMovies
 watch(
   [() => allMovies.value, () => route.query.movieId],
   ([moviesArr, movieId]) => {
@@ -929,16 +961,14 @@ watch(
   { immediate: true }
 );
 
-// Debug selectedMovie
 watch(
   () => selectedMovie.value,
   (newMovie) => {
-    console.log('🎬 selectedMovie changed:', newMovie);
+    console.log("🎬 selectedMovie changed:", newMovie);
   },
   { immediate: true }
 );
 
-// Showtime Modal Functions
 function openShowtimeModal() {
   if (!form.value.movie) {
     showToast("⚠️ Vui lòng chọn phim trước!", "error");
@@ -949,12 +979,8 @@ function openShowtimeModal() {
 
 function handleShowtimeSelection(showtimeData) {
   console.log("🎯 BookingPage: Handling showtime selection:", showtimeData);
-  
-  // Auto-fill form with selected data
   form.value.date = showtimeData.date;
   form.value.time = showtimeData.time;
-
-  // Find and set branch if needed
   const branchName = showtimeData.cinema;
   const foundBranch = branches.value.find(
     (b) =>
@@ -964,23 +990,19 @@ function handleShowtimeSelection(showtimeData) {
   if (foundBranch) {
     form.value.branch = foundBranch.id;
   }
-
-  // Cập nhật URL với scheduleId để trigger reload seats
   if (showtimeData.id) {
     router.replace({
-      name: 'Booking',
+      name: "Booking",
       query: {
         ...route.query,
         scheduleId: showtimeData.id,
-      }
+      },
     });
   }
-
   showToast(
     `✅ Đã chọn suất ${showtimeData.time} ngày ${showtimeData.date}`,
     "success"
   );
-  
   showShowtimeModal.value = false;
 }
 </script>
@@ -1004,7 +1026,7 @@ function handleShowtimeSelection(showtimeData) {
   border-radius: 32px;
   box-shadow: 0 8px 48px 0 #48dbfb33, 0 1.5px 8px #23252655;
   position: relative;
-  z-index: 1;
+  zindex: 1;
 }
 
 .booking-title {
@@ -1224,7 +1246,6 @@ function handleShowtimeSelection(showtimeData) {
   align-items: center;
 }
 
-/* Time Expired Overlay */
 .time-expired-overlay {
   position: fixed;
   top: 0;
@@ -1247,9 +1268,7 @@ function handleShowtimeSelection(showtimeData) {
   color: #fff;
   max-width: 500px;
   width: 90%;
-  box-shadow: 
-    0 20px 60px rgba(0, 0, 0, 0.5),
-    0 0 40px rgba(231, 76, 60, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(231, 76, 60, 0.3);
   border: 2px solid rgba(231, 76, 60, 0.3);
   animation: expiredPulse 2s ease-in-out infinite alternate;
 }
@@ -1294,17 +1313,27 @@ function handleShowtimeSelection(showtimeData) {
 }
 
 @keyframes expiredPulse {
-  0% { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(231, 76, 60, 0.3); }
-  100% { box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), 0 0 50px rgba(231, 76, 60, 0.5); }
+  0% {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(231, 76, 60, 0.3);
+  }
+  100% {
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), 0 0 50px rgba(231, 76, 60, 0.5);
+  }
 }
 
 @keyframes iconShake {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-10deg); }
-  75% { transform: rotate(10deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
 }
 
-/* Sơ đồ ghế */
 .seat-map {
   margin-top: 12px;
   text-align: center;
@@ -1342,14 +1371,6 @@ function handleShowtimeSelection(showtimeData) {
   margin-right: 8px;
 }
 
-/* Cinema Screen */
-.cinema-screen {
-  margin-bottom: 40px;
-  text-align: center;
-  perspective: 1000px;
-}
-
-/* Cinema Screen */
 .cinema-screen {
   margin-bottom: 40px;
   text-align: center;
@@ -1372,23 +1393,21 @@ function handleShowtimeSelection(showtimeData) {
 .screen-surface {
   width: 100%;
   height: 60px;
-  background: linear-gradient(135deg, 
-    rgba(20, 25, 40, 0.9) 0%, 
-    rgba(36, 123, 160, 1) 15%, 
-    rgba(72, 219, 251, 1) 35%, 
-    rgba(72, 219, 251, 0.9) 50%, 
-    rgba(72, 219, 251, 1) 65%, 
-    rgba(36, 123, 160, 1) 85%, 
+  background: linear-gradient(
+    135deg,
+    rgba(20, 25, 40, 0.9) 0%,
+    rgba(36, 123, 160, 1) 15%,
+    rgba(72, 219, 251, 1) 35%,
+    rgba(72, 219, 251, 0.9) 50%,
+    rgba(72, 219, 251, 1) 65%,
+    rgba(36, 123, 160, 1) 85%,
     rgba(20, 25, 40, 0.9) 100%
   );
   border: 2px solid rgba(72, 219, 251, 0.5);
   border-radius: 50px 50px 30px 30px;
-  box-shadow: 
-    0 15px 40px rgba(0, 0, 0, 0.4),
-    0 8px 25px rgba(72, 219, 251, 0.5),
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 8px 25px rgba(72, 219, 251, 0.5),
     inset 0 4px 12px rgba(255, 255, 255, 0.3),
-    inset 0 -4px 12px rgba(0, 0, 0, 0.3),
-    0 0 30px rgba(72, 219, 251, 0.6);
+    inset 0 -4px 12px rgba(0, 0, 0, 0.3), 0 0 30px rgba(72, 219, 251, 0.6);
   position: relative;
   transform: perspective(600px) rotateX(-15deg) scaleY(1.2);
   transition: all 0.3s ease;
@@ -1396,57 +1415,59 @@ function handleShowtimeSelection(showtimeData) {
   overflow: hidden;
 }
 
-/* Hiệu ứng glow cho màn hình cong nhẹ nhàng */
 .curved-screen::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -15px;
   left: -10%;
   right: -10%;
   height: 90px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    rgba(116, 185, 255, 0.15) 20%, 
-    rgba(116, 185, 255, 0.25) 50%, 
-    rgba(116, 185, 255, 0.15) 80%, 
-    transparent 100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(116, 185, 255, 0.15) 20%,
+    rgba(116, 185, 255, 0.25) 50%,
+    rgba(116, 185, 255, 0.15) 80%,
+    transparent 100%
+  );
   border-radius: 50%;
   filter: blur(15px);
   animation: screenPulse 5s ease-in-out infinite alternate;
   z-index: -1;
 }
 
-/* Phản chiếu trên bề mặt màn hình */
 .screen-surface::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 40%;
-  background: linear-gradient(180deg, 
-    rgba(255, 255, 255, 0.3) 0%, 
-    rgba(255, 255, 255, 0.1) 50%, 
-    transparent 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
   border-radius: 50px 50px 0 0;
   pointer-events: none;
 }
 
-/* Hiệu ứng lóe sáng chạy qua màn hình */
 .screen-surface::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -50%;
   left: -100%;
   width: 50%;
   height: 200%;
-  background: linear-gradient(45deg, 
-    transparent, 
-    rgba(255, 255, 255, 0.2), 
-    rgba(72, 219, 251, 0.4), 
-    rgba(255, 255, 255, 0.6), 
-    rgba(72, 219, 251, 0.4), 
-    rgba(255, 255, 255, 0.2), 
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    rgba(72, 219, 251, 0.4),
+    rgba(255, 255, 255, 0.6),
+    rgba(72, 219, 251, 0.4),
+    rgba(255, 255, 255, 0.2),
     transparent
   );
   transform: rotate(25deg);
@@ -1455,14 +1476,11 @@ function handleShowtimeSelection(showtimeData) {
   z-index: 1;
 }
 
-/* Hover effect nhẹ nhàng - chỉ tăng cường hiệu ứng */
 .curved-screen:hover .screen-surface {
-  box-shadow: 
-    0 20px 50px rgba(0, 0, 0, 0.5),
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
     0 12px 35px rgba(72, 219, 251, 0.7),
     inset 0 5px 15px rgba(255, 255, 255, 0.4),
-    inset 0 -5px 15px rgba(0, 0, 0, 0.4),
-    0 0 40px rgba(72, 219, 251, 0.8);
+    inset 0 -5px 15px rgba(0, 0, 0, 0.4), 0 0 40px rgba(72, 219, 251, 0.8);
   transform: perspective(600px) rotateX(-18deg) scaleY(1.3);
 }
 
@@ -1475,7 +1493,6 @@ function handleShowtimeSelection(showtimeData) {
   text-shadow: 0 0 15px rgba(72, 219, 251, 0.6);
 }
 
-/* Seats Loading */
 .seats-loading {
   display: flex;
   flex-direction: column;
@@ -1494,7 +1511,6 @@ function handleShowtimeSelection(showtimeData) {
   margin-bottom: 20px;
 }
 
-/* Seats Container */
 .seats-container {
   text-align: center;
 }
@@ -1556,13 +1572,17 @@ function handleShowtimeSelection(showtimeData) {
 }
 
 .seat::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 60%;
-  background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 100%
+  );
   border-radius: 10px 10px 50% 50%;
 }
 
@@ -1608,7 +1628,7 @@ function handleShowtimeSelection(showtimeData) {
 }
 
 .seat-booked::after {
-  content: '✗';
+  content: "✗";
   position: absolute;
   top: 50%;
   left: 50%;
@@ -1619,7 +1639,6 @@ function handleShowtimeSelection(showtimeData) {
   text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
 }
 
-/* Legend */
 .seat-legend {
   display: flex;
   justify-content: center;
@@ -1781,7 +1800,6 @@ function handleShowtimeSelection(showtimeData) {
   letter-spacing: 1px;
 }
 
-/* Booking Summary Styles */
 .booking-summary {
   background: linear-gradient(135deg, #232526 0%, #414345 100%);
   border-radius: 12px;
@@ -1816,7 +1834,6 @@ function handleShowtimeSelection(showtimeData) {
   color: #feca57;
 }
 
-/* Combo Selection Styles */
 .combo-selection {
   background: linear-gradient(135deg, #232526 0%, #414345 100%);
   border-radius: 12px;
@@ -1867,7 +1884,6 @@ function handleShowtimeSelection(showtimeData) {
   object-fit: cover;
 }
 
-/* Animations */
 @keyframes spin {
   0% {
     transform: rotate(0deg);
@@ -1889,7 +1905,8 @@ function handleShowtimeSelection(showtimeData) {
 }
 
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 6px 20px rgba(72, 219, 251, 0.4);
   }
   50% {
@@ -2038,7 +2055,9 @@ function handleShowtimeSelection(showtimeData) {
   font-size: 16px;
 }
 
-.loading, .no-combos, .seats-loading {
+.loading,
+.no-combos,
+.seats-loading {
   text-align: center;
   color: #aaa;
   padding: 40px 20px;
@@ -2084,7 +2103,6 @@ function handleShowtimeSelection(showtimeData) {
     padding: 6px 10px;
   }
 
-  /* Mobile Seat Styles */
   .seats-grid {
     padding: 20px 15px;
     border-radius: 15px;
@@ -2162,7 +2180,6 @@ function handleShowtimeSelection(showtimeData) {
     font-size: 15px;
   }
 
-  /* Time Expired Mobile */
   .time-expired-content {
     padding: 30px 25px;
     margin: 0 15px;
