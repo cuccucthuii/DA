@@ -18,17 +18,17 @@
         </tr>
       </thead>
       <tbody>
-                 <tr v-for="(genre, idx) in genres" :key="genre.idTheLoai">
-           <td>{{ idx + 1 }}</td>
-           <td v-if="editId !== genre.idTheLoai">{{ genre.tenTheLoai }}</td>
+        <tr v-for="(genre, idx) in genres" :key="genre.idTheLoai">
+          <td>{{ idx + 1 }}</td>
+          <td v-if="editId !== genre.idTheLoai">{{ genre.tenTheLoai }}</td>
           <td v-else>
             <input v-model="editName" class="genre-input" />
           </td>
           <td>
-                         <button v-if="editId !== genre.idTheLoai" class="btn-edit" @click="startEdit(genre)">Sửa</button>
-             <button v-else class="btn-save" @click="saveEdit(genre)" :disabled="isLoading">Lưu</button>
-             <button v-if="editId === genre.idTheLoai" class="btn-cancel" @click="cancelEdit">Hủy</button>
-                         <button class="btn-delete" @click="handleDeleteGenre(genre)" :disabled="isLoading">Xóa</button>
+            <button v-if="editId !== genre.idTheLoai" class="btn-edit" @click="startEdit(genre)">Sửa</button>
+            <button v-else class="btn-save" @click="saveEdit(genre)" :disabled="isLoading">Lưu</button>
+            <button v-if="editId === genre.idTheLoai" class="btn-cancel" @click="cancelEdit">Hủy</button>
+            <button class="btn-delete" @click="handleDeleteGenre(genre)" :disabled="isLoading">Xóa</button>
           </td>
         </tr>
       </tbody>
@@ -59,10 +59,12 @@ async function loadGenres() {
     console.log('📡 API Response:', res)
     console.log('📡 Response data:', res.data)
     console.log('📡 Response status:', res.status)
-    
-    genres.value = res.data
+
+    // Sắp xếp theo ID giảm dần để thể loại mới nhất lên đầu
+    const genresData = res.data || []
+    genres.value = genresData.sort((a, b) => (b.id || 0) - (a.id || 0))
     console.log('📋 Genres loaded:', genres.value)
-    
+
     // Debug: Kiểm tra cấu trúc dữ liệu
     if (genres.value && genres.value.length > 0) {
       console.log('🔍 First genre structure:', genres.value[0])
@@ -78,18 +80,44 @@ async function loadGenres() {
   }
 }
 
+// Functions to manage genres list
+function addNewGenre(newGenre) {
+  // Thêm item mới lên đầu danh sách
+  genres.value.unshift(newGenre)
+  console.log('✅ New genre added to top:', newGenre)
+}
+
+function updateGenreInList(updatedGenre) {
+  const index = genres.value.findIndex(genre => genre.id === updatedGenre.id)
+  if (index !== -1) {
+    genres.value[index] = updatedGenre
+    console.log('✅ Genre updated:', updatedGenre)
+  }
+}
+
+function removeGenre(genreId) {
+  genres.value = genres.value.filter(genre => genre.id !== genreId)
+  console.log('✅ Genre removed:', genreId)
+}
+
 async function addGenre() {
   const name = newGenre.value.trim()
   if (!name) return
-     if (genres.value.some(g => g.tenTheLoai.toLowerCase() === name.toLowerCase())) {
+  if (genres.value.some(g => g.tenTheLoai.toLowerCase() === name.toLowerCase())) {
     showMessage('Thể loại này đã tồn tại', 'error')
     return
   }
-  
+
   isLoading.value = true
   try {
-         await createGenre({ tenTheLoai: name })
-    await loadGenres()
+    const result = await createGenre({ tenTheLoai: name })
+
+    // Thêm lên đầu danh sách thay vì reload
+    if (result && result.data) {
+      addNewGenre(result.data)
+    } else {
+      await loadGenres()
+    }
     newGenre.value = ''
     showMessage('Thêm thể loại thành công', 'success')
   } catch (error) {
@@ -108,15 +136,22 @@ function startEdit(genre) {
 async function saveEdit(genre) {
   const name = editName.value.trim()
   if (!name) return
-     if (genres.value.some(g => g.tenTheLoai.toLowerCase() === name.toLowerCase() && g.idTheLoai !== genre.idTheLoai)) {
+  if (genres.value.some(g => g.tenTheLoai.toLowerCase() === name.toLowerCase() && g.idTheLoai !== genre.idTheLoai)) {
     showMessage('Thể loại này đã tồn tại', 'error')
     return
   }
-  
+
   isLoading.value = true
   try {
-         await updateGenre(genre.idTheLoai, { tenTheLoai: name })
-    await loadGenres()
+    const updateResponse = await updateGenre(genre.idTheLoai, { tenTheLoai: name })
+
+    // Cập nhật trong danh sách thay vì reload
+    if (updateResponse && updateResponse.data) {
+      updateGenreInList(updateResponse.data)
+    } else {
+      await loadGenres() // Fallback: reload nếu không có data
+    }
+
     editId.value = null
     editName.value = ''
     showMessage('Cập nhật thể loại thành công', 'success')
@@ -134,11 +169,11 @@ function cancelEdit() {
 }
 
 async function handleDeleteGenre(genre) {
-     if (!confirm(`Bạn có chắc chắn muốn xóa thể loại "${genre.tenTheLoai}"?`)) return
-  
+  if (!confirm(`Bạn có chắc chắn muốn xóa thể loại "${genre.tenTheLoai}"?`)) return
+
   isLoading.value = true
   try {
-         await deleteGenre(genre.idTheLoai)
+    await deleteGenre(genre.idTheLoai)
     await loadGenres()
     showMessage('Xóa thể loại thành công', 'success')
   } catch (error) {
@@ -168,20 +203,23 @@ onMounted(() => {
   margin: 40px auto;
   background: #fff;
   border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(44,62,80,0.10);
+  box-shadow: 0 4px 24px rgba(44, 62, 80, 0.10);
   padding: 32px 24px 40px 24px;
 }
+
 h1 {
   text-align: center;
   color: #764ba2;
   margin-bottom: 28px;
 }
+
 .genre-actions {
   display: flex;
   gap: 12px;
   margin-bottom: 24px;
   justify-content: center;
 }
+
 .genre-input {
   padding: 10px 14px;
   border-radius: 8px;
@@ -190,10 +228,12 @@ h1 {
   min-width: 180px;
   transition: border 0.2s;
 }
+
 .genre-input:focus {
   border-color: #667eea;
   outline: none;
 }
+
 .btn-add {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: #fff;
@@ -205,13 +245,16 @@ h1 {
   cursor: pointer;
   transition: background 0.2s;
 }
+
 .btn-add:hover:not(:disabled) {
   background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
 }
+
 .btn-add:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
 .genre-table {
   width: 100%;
   border-collapse: collapse;
@@ -219,24 +262,52 @@ h1 {
   border-radius: 12px;
   overflow: hidden;
 }
-.genre-table th, .genre-table td {
+
+.genre-table th,
+.genre-table td {
   padding: 14px 12px;
   text-align: left;
   font-size: 15px;
 }
+
+.genre-table td:nth-child(1) {
+  color: #000000;
+  font-weight: 700;
+  text-align: center;
+  background: #e3f2fd;
+  width: 60px;
+}
+
+.genre-table td:nth-child(2) {
+  color: #000000;
+  font-weight: 600;
+}
+
 .genre-table th {
   background: #e0e7ff;
-  color: #2c3e50;
+  color: #000000;
   font-weight: 700;
 }
+
+.genre-table th:nth-child(1) {
+  background: #e3f2fd;
+  text-align: center;
+  width: 60px;
+}
+
 .genre-table tr {
   background: #fff;
   transition: background 0.2s;
 }
+
 .genre-table tr:hover {
   background: #f3f6fd;
 }
-.btn-edit, .btn-save, .btn-cancel, .btn-delete {
+
+.btn-edit,
+.btn-save,
+.btn-cancel,
+.btn-delete {
   border: none;
   border-radius: 6px;
   padding: 7px 14px;
@@ -246,47 +317,59 @@ h1 {
   cursor: pointer;
   transition: background 0.2s;
 }
+
 .btn-edit {
   background: #e0e7ff;
   color: #764ba2;
 }
+
 .btn-edit:hover {
   background: #d1d5fa;
 }
+
 .btn-save {
   background: #27ae60;
   color: #fff;
 }
+
 .btn-save:hover:not(:disabled) {
   background: #219150;
 }
+
 .btn-save:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
 .btn-cancel {
   background: #b2bec3;
   color: #fff;
 }
+
 .btn-cancel:hover {
   background: #636e72;
 }
+
 .btn-delete {
   background: #ff6b6b;
   color: #fff;
 }
+
 .btn-delete:hover:not(:disabled) {
   background: #ee5a52;
 }
+
 .btn-delete:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
 .loading-state {
   text-align: center;
   padding: 40px 0;
   color: #7f8c8d;
 }
+
 .loading-spinner {
   width: 40px;
   height: 40px;
@@ -296,10 +379,17 @@ h1 {
   animation: spin 1s linear infinite;
   margin: 0 auto 16px;
 }
+
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
+
 .message {
   margin-top: 16px;
   padding: 12px 16px;
@@ -307,24 +397,29 @@ h1 {
   font-weight: 600;
   text-align: center;
 }
+
 .message.success {
   background: #d4edda;
   color: #155724;
   border: 1px solid #c3e6cb;
 }
+
 .message.error {
   background: #f8d7da;
   color: #721c24;
   border: 1px solid #f5c6cb;
 }
+
 @media (max-width: 700px) {
   .genre-admin-container {
     padding: 16px 4px 24px 4px;
     max-width: 98vw;
   }
-  .genre-table th, .genre-table td {
+
+  .genre-table th,
+  .genre-table td {
     padding: 10px 4px;
     font-size: 13px;
   }
 }
-</style> 
+</style>

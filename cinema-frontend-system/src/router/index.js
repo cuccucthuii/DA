@@ -33,6 +33,10 @@ import AdminLayout from '../layout/AdminLayout.vue'
 import AdminAddEmployee from '../pages/admin/AdminAddEmployee.vue'
 import WelcomeAdmin from '../pages/admin/WelcomeAdmin.vue'
 import WelcomeEmployee from '../pages/admin/WelcomeEmployee.vue'
+import EmployeeManagement from '../pages/admin/EmployeeManagement.vue'
+import CustomerManagement from '../pages/admin/CustomerManagement.vue'
+import DirectorManagement from '../pages/admin/DirectorManagement.vue'
+import ActorManagement from '../pages/admin/ActorManagement.vue'
 
 // POS Layout & Pages
 import POSLayout from '../layout/POSLayout.vue'
@@ -44,8 +48,8 @@ import PaymentPage from '../pages/POS/PaymentPage.vue'
 const routes = [
   {
     path: '/',
-    name: 'HomeRoot',
-    component: HomePage
+    name: 'Landing',
+    component: LandingPage
   },
   {
     path: '/home',
@@ -119,26 +123,35 @@ const routes = [
     component: () => import('../pages/AboutPage.vue')
   },
   {
+    path: '/login',
+    name: 'Login',
+    component: () => import('../pages/Login.vue')
+  },
+  {
     path: '/admin',
     component: AdminLayout,
     children: [
       { path: 'employee', name: 'WelcomeEmployee', component: WelcomeEmployee },
       { path: '', name: 'AdminWelcome', component: WelcomeAdmin },
       { path: 'dashboard', name: 'Dashboard', component: DashboardPage },
-      { path: 'account', name: 'AdminAccount', component: AdminAccount },
+      { path: 'account', redirect: { name: 'EmployeeManagement' } },
+      { path: 'employees', name: 'EmployeeManagement', component: EmployeeManagement },
+      { path: 'customers', name: 'CustomerManagement', component: CustomerManagement },
       { path: 'movies', name: 'Movies', component: MoviePage },
       { path: 'movies/add', name: 'AddMovie', component: AddMoviePage },
       { path: 'movies/edit/:id', name: 'EditMovie', component: EditMoviePage, props: true },
       { path: 'movies/:id', name: 'AdminMovieDetail', component: MovieDetailPage, props: true },
       { path: 'movies/trash', name: 'MovieTrash', component: MovieTrashPage },
       { path: 'genres', name: 'AdminMovieGenres', component: GenreManagementAdmin },
+      { path: 'directors', name: 'AdminDirectors', component: DirectorManagement },
+      { path: 'actors', name: 'AdminActors', component: ActorManagement },
       { path: 'rooms', name: 'Rooms', component: RoomPage },
       { path: 'branches', name: 'Branches', component: BranchPage },
       { path: 'schedule', name: 'Schedule', component: SchedulePage },
       { path: 'bills', name: 'Bills', component: BillPage },
       { path: 'seats', name: 'Seats', component: SeatPage },
       { path: 'invoices', name: 'Invoices', component: InvoicePage },
-      { path: 'add-employee', name: 'AddEmployee', component: AdminAddEmployee },
+      // { path: 'add-employee', name: 'AddEmployee', component: AdminAddEmployee },
     ]
   },
   // POS section
@@ -219,7 +232,7 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const authStore = useAuthStore()
-  
+
   // Ensure auth store is initialized
   if (!authStore.isLoggedIn && localStorage.getItem('isLoggedIn') === 'true') {
     authStore.initializeAuth()

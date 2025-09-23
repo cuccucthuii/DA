@@ -1,6 +1,11 @@
 import api from './api'
 import { AUTH_ENDPOINTS, USER_ENDPOINTS } from '../constants/api'
 
+// Customers APIs
+export function fetchCustomers() {
+  return api.get('/api/customers')
+}
+
 export function fetchUsers() {
   return api.get(USER_ENDPOINTS.GET_ALL)
 }

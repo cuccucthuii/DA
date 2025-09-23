@@ -17,69 +17,48 @@
             <label for="tenPhim">Tên Phim <span class="required">*</span></label>
             <input id="tenPhim" v-model="form.tenPhim" type="text" required placeholder="Nhập tên phim..." />
           </div>
-          
+
           <div class="form-group">
             <label for="moTa">Mô tả <span class="required">*</span></label>
             <textarea id="moTa" v-model="form.moTa" required placeholder="Nhập mô tả phim..."></textarea>
           </div>
-          
+
           <div class="form-group">
             <label for="thoiLuong">Thời lượng (phút) <span class="required">*</span></label>
-            <input id="thoiLuong" v-model.number="form.thoiLuong" type="number" min="1" required placeholder="VD: 120" />
-            <div v-if="form.thoiLuong !== null && form.thoiLuong < 90" class="error-msg">Thời lượng phải >= 90 phút</div>
+            <input id="thoiLuong" v-model.number="form.thoiLuong" type="number" min="1" required
+              placeholder="VD: 120" />
+            <div v-if="form.thoiLuong !== null && form.thoiLuong < 100" class="error-msg">Thời lượng phải >= 100 phút
+            </div>
           </div>
-          
+
           <div class="form-group">
             <label for="ngayPhatHanh">Ngày phát hành <span class="required">*</span></label>
             <input id="ngayPhatHanh" v-model="form.ngayPhatHanh" type="date" required />
             <div v-if="releaseDateError" class="error-msg">{{ releaseDateError }}</div>
           </div>
-          
+
           <div class="form-group">
             <label>Trạng thái</label>
             <input type="hidden" v-model="form.trangThai" />
             <span class="static-value">Sắp Chiếu</span>
           </div>
-          
+
           <div class="form-group">
             <label for="dinhDang">Định dạng <span class="required">*</span></label>
             <select id="dinhDang" v-model="form.dinhDang" required>
               <option value="">-- Chọn định dạng --</option>
               <option value="2D">2D</option>
               <option value="3D">3D</option>
-              <option value="4D">4D</option>
               <option value="IMAX">IMAX</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="tuoiGioiHan">Tuổi giới hạn <span class="required">*</span></label>
-            <select id="tuoiGioiHan" v-model="form.tuoiGioiHan" required>
-              <option value="">-- Chọn giới hạn tuổi --</option>
-              <option value="P">P (Mọi lứa tuổi)</option>
-              <option value="T13">T13</option>
-              <option value="T16">T16</option>
-              <option value="T18">T18</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="namSanXuat">Năm sản xuất <span class="required">*</span></label>
-            <input id="namSanXuat" v-model.number="form.namSanXuat" type="number" :min="2020" :max="currentYear" required placeholder="VD: 2025" />
-            <div v-if="form.namSanXuat && (form.namSanXuat < 2020 || form.namSanXuat > currentYear)" class="error-msg">
-              Năm sản xuất phải từ 2020 đến {{ currentYear }}
-            </div>
-          </div>
-
-          
-
-          
-          
-          <div class="form-group">
             <label for="trailerUrl">Trailer URL (YouTube) <span class="required">*</span></label>
-            <input id="trailerUrl" v-model="form.trailerUrl" type="url" required placeholder="https://youtube.com/..." />
+            <input id="trailerUrl" v-model="form.trailerUrl" type="url" required
+              placeholder="https://youtube.com/..." />
           </div>
-          
+
           <div class="form-group">
             <label for="theLoaiMoi">Thể loại <span class="required">*</span></label>
             <select id="theLoaiMoi" v-model="form.theLoaiMoi" multiple required class="genre-select">
@@ -98,17 +77,17 @@
               <small>💡 Chọn nhiều thể loại bằng cách giữ Ctrl (hoặc Cmd trên Mac)</small>
             </div>
           </div>
-          
+
           <div class="form-group">
             <label for="daoDienMoi">Đạo diễn <span class="required">*</span></label>
             <input id="daoDienMoi" v-model="form.daoDienMoi" type="text" required placeholder="Tên đạo diễn..." />
           </div>
-          
+
           <div class="form-group">
             <label for="dienVienMoi">Diễn viên chính <span class="required">*</span></label>
             <input id="dienVienMoi" v-model="form.dienVienMoi" type="text" required placeholder="Tên diễn viên..." />
           </div>
-          
+
           <div class="form-group">
             <label for="poster">Poster <span class="required">*</span></label>
             <input id="poster" type="file" @change="onFileChange($event, 'poster')" accept="image/*" required />
@@ -116,7 +95,7 @@
               <img :src="posterPreview" alt="Poster preview" />
             </div>
           </div>
-          
+
           <div class="form-group">
             <label for="banner">Banner <span class="required">*</span></label>
             <input id="banner" type="file" @change="onFileChange($event, 'banner')" accept="image/*" required />
@@ -125,7 +104,7 @@
             </div>
           </div>
         </div>
-        
+
         <div class="form-actions">
           <button type="button" @click="goBack" class="btn btn-secondary">
             <span class="btn-icon">←</span>
@@ -146,7 +125,7 @@
 <script setup>
 import { reactive, computed, ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import api from '../services/api'
+import axios from 'axios'
 import { fetchGenres } from '../services/movieService'
 
 const router = useRouter()
@@ -159,8 +138,6 @@ const form = reactive({
   ngayPhatHanh: '',
   trangThai: 'SAP_CHIEU',
   dinhDang: '',
-  tuoiGioiHan: '',
-  namSanXuat: null,
   trailerUrl: '',
   theLoaiMoi: [],
   daoDienMoi: '',
@@ -172,12 +149,11 @@ const form = reactive({
 const posterPreview = ref('')
 const bannerPreview = ref('')
 const genres = ref([])
-const currentYear = new Date().getFullYear()
 
 const releaseDateError = computed(() => {
   if (!form.ngayPhatHanh) return ''
   const today = new Date()
-  today.setHours(0,0,0,0)
+  today.setHours(0, 0, 0, 0)
   const releaseDate = new Date(form.ngayPhatHanh)
   if (releaseDate <= today) {
     return 'Ngày phát hành phải lớn hơn ngày hiện tại!'
@@ -196,8 +172,6 @@ function resetForm() {
   form.ngayPhatHanh = ''
   form.trangThai = 'SAP_CHIEU'
   form.dinhDang = ''
-  form.tuoiGioiHan = ''
-  form.namSanXuat = null
   form.trailerUrl = ''
   form.theLoaiMoi = []
   form.daoDienMoi = ''
@@ -213,7 +187,7 @@ async function loadGenres() {
     console.log('🔄 Đang tải danh sách thể loại từ API...')
     const response = await fetchGenres()
     console.log('📡 API Response:', response)
-    
+
     if (response.data && response.data.length > 0) {
       genres.value = response.data
       console.log('✅ Thể loại đã tải từ API:', genres.value)
@@ -256,44 +230,38 @@ async function submitForm() {
       alert('Vui lòng nhập tên phim!')
       return
     }
-    
+
     if (!form.moTa || form.moTa.trim() === '') {
       alert('Vui lòng nhập mô tả phim!')
       return
     }
-    
+
     // Validation thời lượng
-    if (!form.thoiLuong || form.thoiLuong < 90) {
-      alert('Thời lượng phim phải lớn hơn hoặc bằng 90 phút!')
+    if (!form.thoiLuong || form.thoiLuong < 100) {
+      alert('Thời lượng phim phải lớn hơn hoặc bằng 100 phút!')
       return
     }
-    
+
     // Validation ngày phát hành
     if (!form.ngayPhatHanh) {
       alert('Vui lòng nhập ngày phát hành!')
       return
     }
     const today = new Date()
-    today.setHours(0,0,0,0)
+    today.setHours(0, 0, 0, 0)
     const releaseDate = new Date(form.ngayPhatHanh)
     if (releaseDate <= today) {
       alert('Ngày phát hành phải lớn hơn ngày hiện tại!')
       return
     }
-    
+
     if (!form.dinhDang || form.dinhDang === '') {
       alert('Vui lòng chọn định dạng phim!')
       return
     }
-    
+
     if (!form.trailerUrl || form.trailerUrl.trim() === '') {
       alert('Vui lòng nhập trailer URL!')
-      return
-    }
-    
-    // Validation năm sản xuất
-    if (!form.namSanXuat || form.namSanXuat < 2020 || form.namSanXuat > currentYear) {
-      alert(`Năm sản xuất phải từ 2020 đến ${currentYear}!`)
       return
     }
 
@@ -301,22 +269,22 @@ async function submitForm() {
       alert('Vui lòng chọn thể loại phim!')
       return
     }
-    
+
     if (!form.daoDienMoi || form.daoDienMoi.trim() === '') {
       alert('Vui lòng nhập đạo diễn phim!')
       return
     }
-    
+
     if (!form.dienVienMoi || form.dienVienMoi.trim() === '') {
       alert('Vui lòng nhập diễn viên phim!')
       return
     }
-    
+
     if (!form.poster) {
       alert('Vui lòng chọn poster phim!')
       return
     }
-    
+
     if (!form.banner) {
       alert('Vui lòng chọn banner phim!')
       return
@@ -334,17 +302,16 @@ async function submitForm() {
       ngayPhatHanh: form.ngayPhatHanh,
       trangThai: form.trangThai,
       dinhDang: form.dinhDang,
-      tuoiGioiHan: form.tuoiGioiHan,
-      namSanXuat: form.namSanXuat,
       trailerUrl: form.trailerUrl,
       theLoaiMoi: form.theLoaiMoi || [],
       daoDienMoi: form.daoDienMoi ? form.daoDienMoi.split(',').map(s => s.trim()) : [],
-      dienVienMoi: form.dienVienMoi ? form.dienVienMoi.split(',').map(s => s.trim()) : []
+      dienVienMoi: form.dienVienMoi ? form.dienVienMoi.split(',').map(s => s.trim()) : [],
+      dienVienPhu: form.dienVienPhu.filter(actor => actor.trim() !== '')
     }))
     if (form.poster) formData.append('poster', form.poster)
     if (form.banner) formData.append('banner', form.banner)
 
-    const response = await api.post('/api/phim/add', formData, {
+    const response = await axios.post('http://localhost:8080/api/phim/add', formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
 
@@ -353,11 +320,11 @@ async function submitForm() {
     console.log('🖼️ Banner URL:', response.data.bannerUrl)
 
     alert('✅ Thêm phim thành công!')
-    
+
     // Thông báo cho các trang khác biết có thay đổi dữ liệu
     localStorage.setItem('moviesUpdated', Date.now().toString())
     window.dispatchEvent(new CustomEvent('moviesUpdated'))
-    
+
     resetForm()
     router.push('/admin/movies')
   } catch (error) {
@@ -389,7 +356,9 @@ async function submitForm() {
   backdrop-filter: blur(10px);
 }
 
-.header-content { flex: 1; }
+.header-content {
+  flex: 1;
+}
 
 .page-title {
   display: flex;
@@ -405,7 +374,9 @@ async function submitForm() {
   background-clip: text;
 }
 
-.header-icon { font-size: 28px; }
+.header-icon {
+  font-size: 28px;
+}
 
 .page-subtitle {
   margin: 0;
@@ -658,25 +629,30 @@ async function submitForm() {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 768px) {
   .add-movie-page {
     padding: 16px;
   }
-  
+
   .form-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .form-actions {
     flex-direction: column;
   }
-  
+
   .btn {
     justify-content: center;
   }
 }
-</style> 
+</style>

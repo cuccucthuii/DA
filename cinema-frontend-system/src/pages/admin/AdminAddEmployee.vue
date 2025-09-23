@@ -31,17 +31,9 @@
                 <label for="fullName" class="form-label">
                   Họ và tên <span class="required">*</span>
                 </label>
-                <input 
-                  id="fullName"
-                  v-model="form.fullName" 
-                  type="text"
-                  placeholder="Nhập họ và tên đầy đủ"
-                  class="form-input"
-                  @input="validateFullNameInput"
-                  @focus="fullNameError = ''"
-                  @blur="validateFullNameOnBlur"
-                  required 
-                />
+                <input id="fullName" v-model="form.fullName" type="text" placeholder="Nhập họ và tên đầy đủ"
+                  class="form-input" @input="validateFullNameInput" @focus="fullNameError = ''"
+                  @blur="validateFullNameOnBlur" required />
                 <div v-if="fullNameError" class="field-error">
                   {{ fullNameError }}
                 </div>
@@ -51,17 +43,10 @@
                 <label for="gender" class="form-label">
                   Giới tính <span class="required">*</span>
                 </label>
-                <select 
-                  id="gender"
-                  v-model="form.gender" 
-                  class="form-select"
-                  @change="validateGenderInput"
-                  @focus="genderError = ''"
-                  @blur="validateGenderOnBlur"
-                  required
-                >
+                <select id="gender" v-model="form.gender" class="form-select" @change="validateGenderInput"
+                  @focus="genderError = ''" @blur="validateGenderOnBlur" required>
                   <option value="">-- Chọn giới tính --</option>
-          <option value="Nam">Nam</option>
+                  <option value="Nam">Nam</option>
                   <option value="Nu">Nữ</option>
                   <option value="Khac">Khác</option>
                 </select>
@@ -74,16 +59,8 @@
                 <label for="birthday" class="form-label">
                   Ngày sinh <span class="required">*</span>
                 </label>
-                <input 
-                  id="birthday"
-                  v-model="form.birthday" 
-                  type="date" 
-                  class="form-input"
-                  @input="validateBirthdayInput"
-                  @focus="birthdayError = ''"
-                  @blur="validateBirthdayOnBlur"
-                  required 
-                />
+                <input id="birthday" v-model="form.birthday" type="date" class="form-input"
+                  @input="validateBirthdayInput" @focus="birthdayError = ''" @blur="validateBirthdayOnBlur" required />
                 <div v-if="birthdayError" class="field-error">
                   {{ birthdayError }}
                 </div>
@@ -93,18 +70,9 @@
                 <label for="cccd" class="form-label">
                   CCCD <span class="required">*</span>
                 </label>
-                <input 
-                  id="cccd"
-                  v-model="form.cccd" 
-                  type="text"
-                  placeholder="Nhập số CCCD"
-                  class="form-input"
-                  maxlength="12"
-                  @input="validateCCCDInput"
-                  @focus="cccdError = ''"
-                  @blur="validateCCCDOnBlur"
-                  required 
-                />
+                <input id="cccd" v-model="form.cccd" type="text" placeholder="Nhập số CCCD" class="form-input"
+                  maxlength="12" @input="validateCCCDInput" @focus="cccdError = ''" @blur="validateCCCDOnBlur"
+                  required />
                 <div v-if="cccdError" class="field-error">
                   {{ cccdError }}
                 </div>
@@ -123,42 +91,24 @@
                 <label for="phone" class="form-label">
                   Số điện thoại <span class="required">*</span>
                 </label>
-                                 <input 
-                   id="phone"
-                   v-model="form.phone" 
-                   type="tel"
-                   placeholder="VD: 0123456789 (10 số)"
-                   class="form-input"
-                   maxlength="10"
-                   pattern="[0-9]{10}"
-                   @input="validatePhoneInput"
-                   @focus="phoneError = ''"
-                   @blur="validatePhoneOnBlur"
-                   required 
-                 />
-                 <div v-if="phoneError" class="field-error">
-                   {{ phoneError }}
-                 </div>
+                <input id="phone" v-model="form.phone" type="tel" placeholder="VD: 0123456789 (10 số)"
+                  class="form-input" maxlength="10" pattern="[0-9]{10}" @input="validatePhoneInput"
+                  @focus="phoneError = ''" @blur="validatePhoneOnBlur" required />
+                <div v-if="phoneError" class="field-error">
+                  {{ phoneError }}
+                </div>
               </div>
 
               <div class="form-group">
                 <label for="email" class="form-label">
                   Email <span class="required">*</span>
                 </label>
-                                 <input 
-                   id="email"
-                   v-model="form.email" 
-                   type="email" 
-                   placeholder="VD: example@email.com"
-                   class="form-input"
-                   @input="validateEmailInput"
-                   @focus="emailError = ''"
-                   @blur="validateEmailOnBlur"
-                   required 
-                 />
-                 <div v-if="emailError" class="field-error">
-                   {{ emailError }}
-                 </div>
+                <input id="email" v-model="form.email" type="email" placeholder="VD: example@email.com"
+                  class="form-input" @input="validateEmailInput" @focus="emailError = ''" @blur="validateEmailOnBlur"
+                  required />
+                <div v-if="emailError" class="field-error">
+                  {{ emailError }}
+                </div>
               </div>
             </div>
           </div>
@@ -174,17 +124,9 @@
                 <label for="startDate" class="form-label">
                   Ngày vào làm <span class="required">*</span>
                 </label>
-                <input 
-                  id="startDate"
-                  v-model="form.startDate" 
-                  type="date" 
-                  class="form-input"
-                  :min="getTodayDate()"
-                  @input="validateStartDateInput"
-                  @focus="startDateError = ''"
-                  @blur="validateStartDateOnBlur"
-                  required 
-                />
+                <input id="startDate" v-model="form.startDate" type="date" class="form-input" :min="getTodayDate()"
+                  @input="validateStartDateInput" @focus="startDateError = ''" @blur="validateStartDateOnBlur"
+                  required />
                 <div v-if="startDateError" class="field-error">
                   {{ startDateError }}
                 </div>
@@ -194,27 +136,15 @@
                 <label for="cinemaId" class="form-label">
                   Rạp chiếu <span class="required">*</span>
                 </label>
-                <select 
-                  id="cinemaId"
-                  v-model="form.cinemaId" 
-                  class="form-select"
-                  @change="validateCinemaIdInput"
-                  @focus="cinemaIdError = ''"
-                  @blur="validateCinemaIdOnBlur"
-                  :disabled="isLoadingCinemas"
-                  required
-                >
+                <select id="cinemaId" v-model="form.cinemaId" class="form-select" @change="validateCinemaIdInput"
+                  @focus="cinemaIdError = ''" @blur="validateCinemaIdOnBlur" :disabled="isLoadingCinemas" required>
                   <option value="">
                     {{ isLoadingCinemas ? '🔄 Đang tải danh sách rạp...' : '-- Chọn rạp chiếu --' }}
                   </option>
-                  <option 
-                    v-for="cinema in cinemas" 
-                    :key="cinema.idRapChieu" 
-                    :value="cinema.idRapChieu"
-                  >
+                  <option v-for="cinema in cinemas" :key="cinema.idRapChieu" :value="cinema.idRapChieu">
                     {{ cinema.tenRapChieu }} - {{ cinema.diaChi }}
                   </option>
-        </select>
+                </select>
                 <div v-if="cinemaIdError" class="field-error">
                   {{ cinemaIdError }}
                 </div>
@@ -224,21 +154,17 @@
 
           <!-- Submit Button -->
           <div class="form-actions">
-            <button 
-              type="submit" 
-              class="submit-btn"
-              :disabled="isLoading"
-            >
+            <button type="submit" class="submit-btn" :disabled="isLoading">
               <span v-if="isLoading" class="loading-spinner"></span>
               <span v-else class="btn-text">
                 <span class="btn-icon">➕</span>
                 Thêm Nhân Viên
               </span>
             </button>
-      </div>
+          </div>
         </form>
       </div>
-      </div>
+    </div>
 
     <!-- Messages Section -->
     <div class="messages-section">
@@ -246,12 +172,12 @@
         <span class="message-icon">❌</span>
         <span class="message-text">{{ errorMessage }}</span>
       </div>
-      
+
       <div v-if="successMessage" class="message success-message">
         <span class="message-icon">✅</span>
         <span class="message-text">{{ successMessage }}</span>
       </div>
-      
+
       <div v-if="newEmployeeId" class="message info-message">
         <span class="message-icon">🎉</span>
         <div class="message-content">
@@ -264,12 +190,12 @@
           </div>
         </div>
       </div>
-      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue' 
+import { ref, onMounted } from 'vue'
 import axios from 'axios'
 import { fetchBranches } from '../../services/branchService'
 
@@ -300,177 +226,177 @@ const cinemaIdError = ref('')
 
 function validatePhoneInput() {
   const phone = form.value.phone
-  
+
   // Clear error if empty
   if (!phone) {
     phoneError.value = ''
     return
   }
-  
+
   // Check if starts with 0
   if (!phone.startsWith('0')) {
     phoneError.value = '❌ Số điện thoại phải bắt đầu bằng số 0!'
     return
   }
-  
+
   // Check if contains only numbers
   if (!/^\d+$/.test(phone)) {
     phoneError.value = '❌ Số điện thoại chỉ được chứa số!'
     return
   }
-  
+
   // Check length
   if (phone.length !== 10) {
     phoneError.value = '❌ Số điện thoại phải có đúng 10 số!'
     return
   }
-  
+
   // All validations passed
   phoneError.value = ''
 }
 
 function validateEmailInput() {
   const email = form.value.email
-  
+
   // Clear error if empty
   if (!email) {
     emailError.value = ''
     return
   }
-  
+
   // Comprehensive email regex
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-  
+
   if (!emailRegex.test(email)) {
     emailError.value = '❌ Email không đúng định dạng! (VD: example@domain.com)'
     return
   }
-  
+
   // Check for common invalid patterns
   if (email.startsWith('.') || email.endsWith('.') || email.includes('..')) {
     emailError.value = '❌ Email không được bắt đầu hoặc kết thúc bằng dấu chấm!'
     return
   }
-  
+
   if (email.includes('@.') || email.includes('.@')) {
     emailError.value = '❌ Email có ký tự không hợp lệ!'
     return
   }
-  
+
   // All validations passed
   emailError.value = ''
 }
 
 function validateFullNameInput() {
   const fullName = form.value.fullName.trim()
-  
+
   if (!fullName) {
     fullNameError.value = ''
     return
   }
-  
+
   if (fullName.length < 2) {
     fullNameError.value = '❌ Họ và tên phải có ít nhất 2 ký tự!'
     return
   }
-  
+
   if (fullName.length > 50) {
     fullNameError.value = '❌ Họ và tên không được quá 50 ký tự!'
     return
   }
-  
+
   // Check for valid characters (Vietnamese characters, spaces, hyphens)
   const nameRegex = /^[a-zA-ZÀ-ỹ\s\-]+$/
   if (!nameRegex.test(fullName)) {
     fullNameError.value = '❌ Họ và tên chỉ được chứa chữ cái, dấu cách và gạch ngang!'
     return
   }
-  
+
   fullNameError.value = ''
 }
 
 function validateCCCDInput() {
   const cccd = form.value.cccd
-  
+
   if (!cccd) {
     cccdError.value = ''
     return
   }
-  
+
   if (!/^\d+$/.test(cccd)) {
     cccdError.value = '❌ CCCD chỉ được chứa số!'
     return
   }
-  
+
   if (cccd.length !== 12) {
     cccdError.value = '❌ CCCD phải có đúng 12 số!'
     return
   }
-  
+
   cccdError.value = ''
 }
 
 function validateBirthdayInput() {
   const birthday = form.value.birthday
-  
+
   if (!birthday) {
     birthdayError.value = ''
     return
   }
-  
+
   const birthDate = new Date(birthday)
   const today = new Date()
   const age = today.getFullYear() - birthDate.getFullYear()
-  
+
   if (age < 18) {
     birthdayError.value = '❌ Nhân viên phải từ 18 tuổi trở lên!'
     return
   }
-  
+
   if (age > 65) {
     birthdayError.value = '❌ Nhân viên không được quá 65 tuổi!'
     return
   }
-  
+
   if (birthDate > today) {
     birthdayError.value = '❌ Ngày sinh không thể là tương lai!'
     return
   }
-  
+
   birthdayError.value = ''
 }
 
 function validateStartDateInput() {
   const startDate = form.value.startDate
-  
+
   if (!startDate) {
     startDateError.value = ''
     return
   }
-  
+
   const start = new Date(startDate)
   const today = new Date()
-  
+
   // Reset time to start of day for accurate comparison
   start.setHours(0, 0, 0, 0)
   today.setHours(0, 0, 0, 0)
-  
+
   if (start < today) {
     startDateError.value = '❌ Ngày vào làm phải từ hôm nay trở đi!'
     return
   }
-  
+
   startDateError.value = ''
 }
 
 function validateCinemaIdInput() {
   const cinemaId = form.value.cinemaId
-  
+
   if (!cinemaId) {
     cinemaIdError.value = '❌ Vui lòng chọn rạp chiếu!'
     return
   }
-  
+
   cinemaIdError.value = ''
 }
 
@@ -542,7 +468,7 @@ async function fetchCinemas() {
   isLoadingCinemas.value = true
   try {
     const response = await fetchBranches()
-    
+
     if (response.data) {
       cinemas.value = response.data
       console.log('✅ Danh sách rạp:', cinemas.value)
@@ -550,7 +476,7 @@ async function fetchCinemas() {
   } catch (error) {
     console.error('❌ Lỗi khi lấy danh sách rạp:', error)
     errorMessage.value = '❌ Không thể tải danh sách rạp chiếu!'
-    
+
     // Fallback data nếu API lỗi
     cinemas.value = [
       { idRapChieu: 1, tenRapChieu: 'Rạp CGV Aeon Mall', diaChi: '123 Đường ABC, Quận 1, TP.HCM' },
@@ -568,45 +494,45 @@ onMounted(() => {
 
 async function handleAddEmployee() {
   if (isLoading.value) return // Prevent multiple requests
-  
+
   errorMessage.value = ''
   successMessage.value = ''
   newEmployeeId.value = null
   isLoading.value = true
-  
+
   // Validate all required fields first
   let hasEmptyFields = false
-  
+
   if (!form.value.fullName.trim()) {
     fullNameError.value = '❌ Vui lòng nhập họ và tên!'
     hasEmptyFields = true
   }
-  
+
   if (!form.value.gender) {
     genderError.value = '❌ Vui lòng chọn giới tính!'
     hasEmptyFields = true
   }
-  
+
   if (!form.value.phone) {
     phoneError.value = '❌ Vui lòng nhập số điện thoại!'
     hasEmptyFields = true
   }
-  
+
   if (!form.value.email) {
     emailError.value = '❌ Vui lòng nhập email!'
     hasEmptyFields = true
   }
-  
+
   if (!form.value.birthday) {
     birthdayError.value = '❌ Vui lòng chọn ngày sinh!'
     hasEmptyFields = true
   }
-  
+
   if (!form.value.cccd) {
     cccdError.value = '❌ Vui lòng nhập CCCD!'
     hasEmptyFields = true
   }
-  
+
   if (!form.value.startDate) {
     startDateError.value = '❌ Vui lòng chọn ngày vào làm!'
     hasEmptyFields = true
@@ -614,22 +540,22 @@ async function handleAddEmployee() {
     // Validate date logic
     const start = new Date(form.value.startDate)
     const today = new Date()
-    
+
     // Reset time to start of day for accurate comparison
     start.setHours(0, 0, 0, 0)
     today.setHours(0, 0, 0, 0)
-    
+
     if (start < today) {
       startDateError.value = '❌ Ngày vào làm phải từ hôm nay trở đi!'
       hasEmptyFields = true
     }
   }
-  
+
   if (!form.value.cinemaId) {
     cinemaIdError.value = '❌ Vui lòng chọn rạp chiếu!'
     hasEmptyFields = true
   }
-  
+
   if (hasEmptyFields) {
     errorMessage.value = '❌ Vui lòng điền đầy đủ tất cả thông tin bắt buộc!'
     isLoading.value = false
@@ -641,67 +567,78 @@ async function handleAddEmployee() {
     isLoading.value = false
     return
   }
-  
+
   // Check email validation
   if (emailError.value) {
     errorMessage.value = '❌ Vui lòng sửa lỗi email!'
     isLoading.value = false
     return
   }
-  
+
   // Check other validations
   if (fullNameError.value || genderError.value || cccdError.value || birthdayError.value || startDateError.value || cinemaIdError.value) {
     errorMessage.value = '❌ Vui lòng sửa các lỗi trong form!'
     isLoading.value = false
     return
   }
-  
+
   try {
     // Lấy token admin từ localStorage
     const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
     const token = userInfo.token
-    
+
     // Kiểm tra email đã tồn tại chưa
     const emailCheckResponse = await axios.get(`http://localhost:8080/api/employees/check-email?email=${form.value.email}`, {
       headers: {
         Authorization: token ? `Bearer ${token}` : undefined
       }
     })
-    
+
     if (emailCheckResponse.data) {
       errorMessage.value = '❌ Email đã tồn tại!'
       isLoading.value = false
       return
     }
-    
+
     // Kiểm tra CCCD đã tồn tại chưa
     const cccdCheckResponse = await axios.get(`http://localhost:8080/api/employees/check-cccd?cccd=${form.value.cccd}`, {
       headers: {
         Authorization: token ? `Bearer ${token}` : undefined
       }
     })
-    
+
     if (cccdCheckResponse.data) {
       errorMessage.value = '❌ CCCD đã tồn tại!'
       isLoading.value = false
       return
     }
-    
+
     // Kiểm tra số điện thoại đã tồn tại chưa
     const phoneCheckResponse = await axios.get(`http://localhost:8080/api/employees/check-sdt?soDienThoai=${form.value.phone}`, {
       headers: {
         Authorization: token ? `Bearer ${token}` : undefined
       }
     })
-    
+
     if (phoneCheckResponse.data) {
       errorMessage.value = '❌ Số điện thoại đã tồn tại!'
       isLoading.value = false
       return
     }
-    
+
     // Nếu tất cả đều OK thì thêm nhân viên
-    const response = await axios.post('http://localhost:8080/api/employees/addEmployee', {
+    console.log('🔄 Gửi dữ liệu nhân viên lên API /api/auth/register-employee:', {
+      tenNhanVien: form.value.fullName,
+      email: form.value.email,
+      soDienThoai: form.value.phone,
+      ngaySinh: form.value.birthday,
+      gioiTinh: form.value.gender,
+      cccd: form.value.cccd,
+      ngayVaoLam: form.value.startDate,
+      idRapChieu: Number(form.value.cinemaId)
+    })
+
+    const response = await axios.post('http://localhost:8080/api/auth/register-employee', {
       tenNhanVien: form.value.fullName,
       email: form.value.email,
       soDienThoai: form.value.phone,
@@ -715,10 +652,23 @@ async function handleAddEmployee() {
         Authorization: token ? `Bearer ${token}` : undefined
       }
     })
-    
+
+    console.log('✅ Response từ API /api/auth/register-employee:', response)
+
     if (response.data) {
       successMessage.value = response.data.message || '✅ Thêm nhân viên thành công!'
       newEmployeeId.value = response.data.idNhanVien
+
+      // Gửi email thông báo cho nhân viên
+      try {
+        console.log('📧 Gửi email thông báo cho nhân viên...')
+        await sendEmployeeNotificationEmail(form.value.email, newEmployeeId.value, form.value.fullName)
+        console.log('✅ Email đã được gửi thành công!')
+      } catch (emailError) {
+        console.error('❌ Lỗi khi gửi email:', emailError)
+        console.log('⚠️ Email chưa được gửi tự động. Vui lòng kiểm tra console để xem thông tin cần gửi thủ công.')
+      }
+
       form.value = {
         fullName: '',
         gender: '',
@@ -733,6 +683,11 @@ async function handleAddEmployee() {
       errorMessage.value = '❌ Thêm nhân viên thất bại! Vui lòng thử lại.'
     }
   } catch (error) {
+    console.error('❌ Lỗi khi thêm nhân viên:', error)
+    console.error('❌ Error response:', error.response)
+    console.error('❌ Error status:', error.response?.status)
+    console.error('❌ Error data:', error.response?.data)
+
     if (error.response) {
       errorMessage.value = error.response.data.message || '❌ Thêm nhân viên thất bại!'
     } else {
@@ -740,6 +695,49 @@ async function handleAddEmployee() {
     }
   } finally {
     isLoading.value = false
+  }
+}
+
+// Function gửi email thông báo cho nhân viên
+async function sendEmployeeNotificationEmail(email, employeeId, fullName) {
+  try {
+    const emailContent = `
+      <h2>🎉 Chào mừng bạn đến với hệ thống quản lý rạp chiếu!</h2>
+      <p><strong>Xin chào ${fullName},</strong></p>
+      <p>Bạn đã được thêm vào hệ thống với thông tin sau:</p>
+      <ul>
+        <li><strong>ID Nhân viên:</strong> ${employeeId}</li>
+        <li><strong>Email:</strong> ${email}</li>
+        <li><strong>Họ và tên:</strong> ${fullName}</li>
+      </ul>
+      <p><strong>Bước tiếp theo:</strong></p>
+      <ol>
+        <li>Sử dụng ID nhân viên <strong>${employeeId}</strong> để đăng ký tài khoản</li>
+        <li>Truy cập trang đăng ký và điền thông tin</li>
+        <li>Sau khi đăng ký thành công, bạn có thể đăng nhập vào hệ thống</li>
+      </ol>
+      <p>Nếu có bất kỳ thắc mắc nào, vui lòng liên hệ với quản lý.</p>
+      <p>Trân trọng,<br>Hệ thống quản lý rạp chiếu</p>
+    `
+
+    const response = await axios.post('http://localhost:8080/api/email/test', null, {
+      params: {
+        to: email,
+        subject: `🎉 Thông báo tạo tài khoản nhân viên - ID: ${employeeId}`,
+        content: emailContent
+      },
+      headers: {
+        Authorization: token ? `Bearer ${token}` : undefined
+      }
+    })
+
+    console.log('✅ Email response:', response.data)
+    return response.data
+
+  } catch (error) {
+    console.error('❌ Lỗi khi gửi email:', error)
+    console.error('❌ Email error response:', error.response)
+    throw error
   }
 }
 </script>
@@ -955,8 +953,13 @@ async function handleAddEmployee() {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 /* Messages Section */
@@ -1030,47 +1033,47 @@ async function handleAddEmployee() {
   .add-employee-page {
     padding: 16px;
   }
-  
+
   .page-header {
     padding: 24px 20px;
   }
-  
+
   .page-title {
     font-size: 24px;
     flex-direction: column;
     gap: 8px;
   }
-  
+
   .page-subtitle {
     font-size: 16px;
   }
-  
+
   .form-header {
     padding: 24px 20px;
   }
-  
+
   .form-title {
     font-size: 20px;
   }
-  
+
   .employee-form {
     padding: 24px 20px;
   }
-  
+
   .form-grid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  
+
   .section-title {
     font-size: 18px;
   }
-  
+
   .submit-btn {
     width: 100%;
     justify-content: center;
   }
-  
+
   .message {
     padding: 16px;
     font-size: 14px;
@@ -1081,11 +1084,11 @@ async function handleAddEmployee() {
   .page-header {
     padding: 20px 16px;
   }
-  
+
   .employee-form {
     padding: 20px 16px;
   }
-  
+
   .form-input,
   .form-select {
     padding: 12px 14px;

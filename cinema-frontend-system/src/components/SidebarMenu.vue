@@ -13,9 +13,15 @@
         </router-link>
       </li>
       <li v-if="canManage" class="menu-item">
-        <router-link :to="{ name: 'Account' }" active-class="active" class="menu-link">
+        <router-link :to="{ name: 'EmployeeManagement' }" active-class="active" class="menu-link">
           <span class="icon">👤</span>
-          <span class="text">Quản lý tài khoản</span>
+          <span class="text">Quản lý Nhân viên</span>
+        </router-link>
+      </li>
+      <li v-if="canManage" class="menu-item">
+        <router-link :to="{ name: 'CustomerManagement' }" active-class="active" class="menu-link">
+          <span class="icon">👥</span>
+          <span class="text">Quản lý Khách hàng</span>
         </router-link>
       </li>
       <li class="menu-item" :class="{ expanded: showMoviesMenu }">
@@ -72,12 +78,7 @@
           <span class="text">Quản lí hóa đơn</span>
         </router-link>
       </li>
-      <li v-if="canManage" class="menu-item">
-        <router-link :to="{ name: 'AddEmployee' }" active-class="active" class="menu-link">
-          <span class="icon">➕</span>
-          <span class="text">Thêm nhân viên</span>
-        </router-link>
-      </li>
+
     </ul>
 
     <div class="logout-section">
@@ -128,6 +129,8 @@ const isEmployee = computed(() =>
   normalizedRole.includes('employee') ||
   normalizedRole.includes('staff')
 )
+// Hiển thị toàn bộ menu quản trị cho admin hoặc nhân viên
+const canManage = computed(() => isAdmin.value || isEmployee.value)
 const showMoviesMenu = ref(false)
 function toggleMoviesMenu() {
   showMoviesMenu.value = !showMoviesMenu.value
@@ -581,10 +584,32 @@ function confirmLogout() {
   opacity: 0;
 }
 
-.menu-item { position: relative; }
-.menu-link { display: flex; align-items: center; cursor: pointer; user-select: none; }
-.arrow { margin-left: auto; transition: transform 0.2s; }
-.arrow.open { transform: rotate(180deg); }
-.submenu { padding-left: 24px; }
-.expanded > .menu-link { background: #f3e8ff; color: #7c3aed; }
+.menu-item {
+  position: relative;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.arrow {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+
+.arrow.open {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  padding-left: 24px;
+}
+
+.expanded>.menu-link {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
 </style>

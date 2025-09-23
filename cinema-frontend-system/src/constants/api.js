@@ -1,6 +1,8 @@
 // cinema-frontend-system/src/constants/api.js
 // API Base URL
 export const API_BASE_URL = "http://localhost:8081";
+// Backwards-compatible alias used by some external modules
+export const BASE_URL = API_BASE_URL;
 
 // Auth endpoints
 export const AUTH_ENDPOINTS = {
@@ -64,6 +66,12 @@ export const SEAT_ENDPOINTS = {
   ADD: "/api/seat/add",
   UPDATE: "/api/seat",
   DELETE: "/api/seat",
+};
+
+// Additional seat endpoints used by booking flow
+export const SEAT_LAYOUT_ENDPOINTS = {
+  GET_BY_SHOWTIME: "/api/seat-layout/showtime", // GET /api/seat-layout/showtime/:showTimeId
+  CALCULATE_TOTAL: "/api/seat-layout/calculate-total",
 };
 
 // Schedule endpoints

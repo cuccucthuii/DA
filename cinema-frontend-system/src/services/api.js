@@ -14,9 +14,15 @@ api.interceptors.request.use(
   (config) => {
     const userInfo = localStorage.getItem("userInfo");
     if (userInfo) {
-      const { token } = JSON.parse(userInfo);
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+      try {
+        const { token, accessToken } = JSON.parse(userInfo);
+        const authToken = accessToken || token;
+        if (authToken) {
+          config.headers.Authorization = `Bearer ${authToken}`;
+        }
+      } catch (_) {
+        localStorage.removeItem("userInfo");
+        localStorage.removeItem("isLoggedIn");
       }
     }
     return config;
@@ -66,6 +72,41 @@ export default api;
 // API Base URL (server gốc) – dùng khi cần tuyệt đối
 export const API_BASE_URL =
   import.meta?.env?.VITE_API_BASE_URL || "http://localhost:8081";
+
+// Utility function để kiểm tra authentication
+export function checkAuth() {
+  const userInfo = localStorage.getItem("userInfo");
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+  if (!userInfo || !isLoggedIn) {
+    return false;
+  }
+
+  try {
+    const { token, accessToken } = JSON.parse(userInfo);
+    return !!(accessToken || token);
+  } catch (error) {
+    console.error("❌ Lỗi parse userInfo:", error);
+    localStorage.removeItem("userInfo");
+    localStorage.removeItem("isLoggedIn");
+    return false;
+  }
+}
+
+// Utility function để lấy token
+export function getToken() {
+  const userInfo = localStorage.getItem("userInfo");
+  if (userInfo) {
+    try {
+      const { token, accessToken } = JSON.parse(userInfo);
+      return accessToken || token || null;
+    } catch (error) {
+      console.error("❌ Lỗi parse userInfo:", error);
+      return null;
+    }
+  }
+  return null;
+}
 
 // Auth endpoints
 export const AUTH_ENDPOINTS = {

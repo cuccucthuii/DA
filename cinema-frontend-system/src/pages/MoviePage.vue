@@ -14,10 +14,6 @@
           <span class="btn-icon">➕</span>
           <span class="btn-text">Thêm Phim</span>
         </router-link>
-        <router-link to="/admin/genres" class="btn btn-secondary">
-          <span class="btn-icon">🏷️</span>
-          <span class="btn-text">Thể loại</span>
-        </router-link>
         <router-link to="/admin/movies/trash" class="btn btn-secondary">
           <span class="btn-icon">🗑️</span>
           <span class="btn-text">Thùng rác</span>
@@ -73,12 +69,13 @@
                 <select v-model="statusFilter" class="filter-select">
                   <option value="">Tất cả trạng thái</option>
                   <option value="DANG_CHIEU">🎭 Đang chiếu</option>
+                  <option value="SAP_CHIEU">⏳ Sắp chiếu</option>
                   <option value="NGUNG_CHIEU">⏸️ Ngừng chiếu</option>
                 </select>
                 <span class="filter-arrow">▼</span>
               </div>
             </div>
-            
+
             <div class="filter-group">
               <label class="filter-label">
                 <span class="filter-icon">🎭</span>
@@ -94,7 +91,7 @@
                 <span class="filter-arrow">▼</span>
               </div>
             </div>
-            
+
             <div class="filter-group">
               <label class="filter-label">
                 <span class="filter-icon">🎥</span>
@@ -110,13 +107,13 @@
                 <span class="filter-arrow">▼</span>
               </div>
             </div>
-            
+
             <div class="filter-actions">
               <button class="btn btn-clear-filters" @click="clearFilters" v-if="hasActiveFilters">
                 <span class="btn-icon">🔄</span>
                 <span class="btn-text">Xóa bộ lọc</span>
               </button>
-              
+
               <button class="btn btn-export" @click="exportData" :disabled="isExporting">
                 <span v-if="isExporting" class="loading-spinner-btn"></span>
                 <span v-else class="btn-icon">📊</span>
@@ -124,15 +121,10 @@
               </button>
             </div>
           </div>
-          
+
           <div class="search-section">
             <div class="search-box">
-              <input 
-                type="text" 
-                placeholder="Tìm kiếm phim..." 
-                v-model="searchQuery"
-                class="search-input"
-              />
+              <input type="text" placeholder="Tìm kiếm phim..." v-model="searchQuery" class="search-input" />
               <span class="search-icon">🔍</span>
             </div>
             <div class="search-stats" v-if="searchQuery || hasActiveFilters">
@@ -147,7 +139,7 @@
 
       <div class="table-container">
         <table v-if="filteredMovies.length" class="data-table">
-        <thead>
+          <thead>
             <tr>
               <th class="th-stt">STT</th>
               <th class="th-title">Tên Phim</th>
@@ -157,10 +149,6 @@
               <th class="th-status">Trạng thái</th>
               <th class="th-format">Định dạng</th>
               <th class="th-created">Ngày tạo</th>
-              <th class="th-age">Tuổi giới hạn</th>
-              <th class="th-year">Năm sản xuất</th>
-              <th class="th-popularity">Độ phổ biến</th>
-              <th class="th-price">Giá vé cơ bản</th>
               <th class="th-director">Đạo diễn</th>
               <th class="th-actors">Diễn viên chính</th>
               <th class="th-category">Thể loại</th>
@@ -168,106 +156,73 @@
               <th class="th-banner">Banner</th>
               <th class="th-trailer">Trailer</th>
               <th class="th-actions">Chức năng</th>
-          </tr>
-        </thead>
-        <tbody>
-            <tr v-for="(movie, index) in paginatedMovies" :key="movie.idPhim" class="table-row">
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(movie, index) in paginatedMovies" :key="getMovieId(movie)" class="table-row">
               <td class="td-stt">{{ calculateIndex(index) }}</td>
-              
+
               <td class="td-title">
                 <div class="movie-info">
                   <div class="movie-avatar">🎬</div>
                   <span class="movie-name">{{ movie.tenPhim }}</span>
                 </div>
-            </td>
+              </td>
 
               <td class="td-description">
                 <div class="description-text" :title="movie.moTa">
                   {{ truncateText(movie.moTa, 50) }}
                 </div>
-            </td>
+              </td>
 
               <td class="td-duration">{{ movie.thoiLuong }} phút</td>
               <td class="td-release">{{ formatDate(movie.ngayPhatHanh) }}</td>
-              
+
               <td class="td-status">
                 <span class="status-badge" :class="getStatusClass(movie.trangThai)">
                   {{ formatStatus(movie.trangThai) }}
                 </span>
               </td>
-              
+
               <td class="td-format">{{ movie.dinhDang }}</td>
               <td class="td-created">{{ formatDate(movie.ngayTao) }}</td>
-              
-              <td class="td-age">
-                <span class="age-badge">{{ field(movie, 'tuoiGioiHan', 'tuoi_gioi_han') ? field(movie, 'tuoiGioiHan', 'tuoi_gioi_han') + '+' : '-' }}</span>
-              </td>
-              
-              <td class="td-year">{{ field(movie, 'namSanXuat', 'nam_san_xuat') || '-' }}</td>
-              
-              <td class="td-popularity">
-                <div class="popularity-bar">
-                  <div class="popularity-fill" :style="{ width: (field(movie, 'doPhoBien', 'do_pho_bien') || 0) + '%' }"></div>
-                  <span class="popularity-text">{{ field(movie, 'doPhoBien', 'do_pho_bien') || 0 }}%</span>
-                </div>
-              </td>
-              
-              <td class="td-price">
-                <span class="price-badge">{{ field(movie, 'giaVeCoBan', 'gia_ve_co_ban') != null ? formatPrice(field(movie, 'giaVeCoBan', 'gia_ve_co_ban')) : '-' }}</span>
-              </td>
-              
+
               <td class="td-director">
                 <div class="text-list">{{ joinNames(movie.daoDien) }}</div>
               </td>
-              
+
               <td class="td-actors">
                 <div class="text-list">{{ joinNames(movie.dienVien) }}</div>
               </td>
-              
+
               <td class="td-category">
                 <div class="text-list">{{ joinNames(movie.theLoai) }}</div>
               </td>
-              
+
               <td class="td-poster">
                 <div class="image-container">
-                  <img
-                    v-if="field(movie, 'posterUrl', 'poster_url') || field(movie, 'poster', 'posterPath')"
-                    :src="fullImageUrl(field(movie, 'posterUrl', 'poster_url') || field(movie, 'poster', 'posterPath'))"
-                    alt="Poster phim"
-                    class="movie-poster"
-                    loading="lazy"
-                    @error="handleImageError($event, field(movie, 'posterUrl', 'poster_url') || field(movie, 'poster', 'posterPath'), 'poster')"
-                  />
+                  <img v-if="movie.posterUrl" :src="fullImageUrl(movie.posterUrl)" alt="Poster phim"
+                    class="movie-poster" loading="lazy" @error="handleImageError($event, movie.posterUrl, 'poster')" />
                   <div v-else class="no-image">📷</div>
                 </div>
               </td>
 
               <td class="td-banner">
                 <div class="image-container">
-                  <img
-                    v-if="field(movie, 'bannerUrl', 'banner_url') || field(movie, 'banner', 'bannerPath')"
-                    :src="fullImageUrl(field(movie, 'bannerUrl', 'banner_url') || field(movie, 'banner', 'bannerPath'))"
-                    alt="Banner phim"
-                    class="movie-banner"
-                    loading="lazy"
-                    @error="handleImageError($event, field(movie, 'bannerUrl', 'banner_url') || field(movie, 'banner', 'bannerPath'), 'banner')"
-                  />
+                  <img v-if="movie.bannerUrl" :src="fullImageUrl(movie.bannerUrl)" alt="Banner phim"
+                    class="movie-banner" loading="lazy" @error="handleImageError($event, movie.bannerUrl, 'banner')" />
                   <div v-else class="no-image">🖼️</div>
                 </div>
               </td>
-              
+
               <td class="td-trailer">
-              <button
-                v-if="field(movie, 'trailerUrl', 'trailer_url') || field(movie, 'trailer', 'trailerLink')"
-                @click="openTrailer(field(movie, 'trailerUrl', 'trailer_url') || field(movie, 'trailer', 'trailerLink'))"
-                  class="trailer-btn"
-                  title="Xem trailer"
-              >
+                <button v-if="movie.trailerUrl" @click="openTrailer(movie.trailerUrl)" class="trailer-btn"
+                  title="Xem trailer">
                   <span class="trailer-icon">▶️</span>
                   <span class="trailer-text">Xem</span>
-              </button>
+                </button>
                 <span v-else class="no-trailer">-</span>
-            </td>
+              </td>
 
               <td class="td-actions">
                 <div class="action-buttons">
@@ -277,20 +232,19 @@
                   <router-link :to="`/admin/movies/${movie.idPhim}`" class="action-btn view-btn" title="Xem chi tiết">
                     <span class="action-icon">👁️</span>
                   </router-link>
-                  <button class="action-btn delete-btn" @click="onDelete(movie)" title="Xóa">
-                    <span class="action-icon">❌</span>
-                  </button>
+
+
                 </div>
               </td>
-          </tr>
-        </tbody>
-      </table>
+            </tr>
+          </tbody>
+        </table>
 
         <div v-else-if="searchQuery" class="empty-state">
           <div class="empty-icon">🔍</div>
           <h3>Không tìm thấy kết quả</h3>
           <p>Không có phim nào phù hợp với từ khóa "{{ searchQuery }}"</p>
-    </div>
+        </div>
 
         <div v-else class="loading-state">
           <div class="loading-spinner"></div>
@@ -300,59 +254,15 @@
     </div>
 
     <!-- Pagination -->
-    <div class="pagination-section" v-if="totalPages > 1">
-      <div class="pagination-info">
-        <span class="pagination-text">
-          Hiển thị {{ (currentPage - 1) * pageSize + 1 }} - {{ Math.min(currentPage * pageSize, filteredMovies.length) }} 
-          trong tổng số {{ filteredMovies.length }} phim
-        </span>
-      </div>
-      
-      <div class="pagination-controls">
-      <button
-        @click="prevPage"
-        :disabled="currentPage === 1"
-          class="pagination-btn"
-      >
-          <span class="pagination-icon">⬅️</span>
-          <span class="pagination-text">Trước</span>
-      </button>
-        
-        <div class="page-numbers">
-      <button
-            v-for="page in visiblePages" 
-            :key="page"
-            @click="goToPage(page)"
-            :class="['page-btn', { active: page === currentPage }]"
-          >
-            {{ page }}
-          </button>
-        </div>
-        
-        <button 
-        @click="nextPage"
-        :disabled="currentPage === totalPages"
-          class="pagination-btn"
-      >
-          <span class="pagination-text">Sau</span>
-          <span class="pagination-icon">➡️</span>
-      </button>
-      </div>
-    </div>
+    <PaginationComponent :current-page="currentPage" :total-pages="totalPages"
+      :current-items-count="paginatedMovies.length" :total-items="filteredMovies.length" item-name="phim"
+      @page-change="goToPage" />
 
     <!-- Modal xem trailer -->
-    <TrailerModal
-      :show="showTrailerModal"
-      :url="currentTrailerUrl"
-      @close="showTrailerModal = false"
-    />
+    <TrailerModal :show="showTrailerModal" :url="currentTrailerUrl" @close="showTrailerModal = false" />
 
     <!-- Modal thêm phim -->
-    <AddMovieModal
-      :show="showAddModal"
-      @close="onCloseModal"
-      @saved="onSaved"
-    />
+    <AddMovieModal :show="showAddModal" @close="onCloseModal" @saved="onSaved" />
 
     <!-- Modal Chỉnh sửa Phim -->
     <transition name="modal-fade">
@@ -372,13 +282,13 @@
                 <label for="edit-duration">Thời lượng (phút) *</label>
                 <input id="edit-duration" type="number" v-model="editForm.thoiLuong" required />
               </div>
-  </div>
+            </div>
 
             <div class="form-group">
               <label for="edit-description">Mô tả</label>
               <textarea id="edit-description" v-model="editForm.moTa" rows="3"></textarea>
             </div>
-            
+
             <div class="form-row">
               <div class="form-group">
                 <label for="edit-release">Ngày phát hành</label>
@@ -393,7 +303,7 @@
                 </select>
               </div>
             </div>
-            
+
             <div class="form-row">
               <div class="form-group">
                 <label for="edit-status">Trạng thái</label>
@@ -407,7 +317,7 @@
                 <input id="edit-category" v-model="editForm.theLoai" placeholder="Phân cách bằng dấu phẩy" />
               </div>
             </div>
-            
+
             <div class="form-row">
               <div class="form-group">
                 <label for="edit-director">Đạo diễn</label>
@@ -418,7 +328,7 @@
                 <input id="edit-actors" v-model="editForm.dienVien" placeholder="Phân cách bằng dấu phẩy" />
               </div>
             </div>
-            
+
             <div class="form-row">
               <div class="form-group">
                 <label for="edit-poster">URL Poster</label>
@@ -429,12 +339,12 @@
                 <input id="edit-banner" v-model="editForm.bannerUrl" placeholder="Đường dẫn ảnh banner" />
               </div>
             </div>
-            
+
             <div class="form-group">
               <label for="edit-trailer">URL Trailer</label>
               <input id="edit-trailer" v-model="editForm.trailerUrl" placeholder="Đường dẫn video trailer" />
             </div>
-            
+
             <div class="modal-actions">
               <button type="button" class="btn btn-secondary" @click="closeEditModal" :disabled="isLoading">
                 Hủy
@@ -461,12 +371,8 @@
             <div class="delete-icon">⚠️</div>
             <h3>Bạn có chắc chắn muốn xóa phim này?</h3>
             <div class="movie-preview" v-if="movieToDelete">
-              <img 
-                v-if="movieToDelete.posterUrl" 
-                :src="fullImageUrl(movieToDelete.posterUrl)" 
-                :alt="movieToDelete.tenPhim"
-                class="preview-poster"
-              />
+              <img v-if="movieToDelete.posterUrl" :src="fullImageUrl(movieToDelete.posterUrl)"
+                :alt="movieToDelete.tenPhim" class="preview-poster" />
               <div v-else class="preview-placeholder">🎬</div>
               <div class="preview-info">
                 <h4>{{ movieToDelete.tenPhim }}</h4>
@@ -504,28 +410,31 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { fetchMovies, deleteMovie, updateMovie, addMovie } from '../services/movieService'
+import { useRouter } from 'vue-router'
+import { fetchMovies, updateMovie, addMovie } from '../services/movieService'
 import TrailerModal from './TrailerModal.vue'
-import AddMovieModal from '../external/components/AddMovieModal.vue'
+import AddMovieModal from '../components/AddMovieModal.vue'
+import PaginationComponent from '../components/PaginationComponent.vue'
 import * as XLSX from 'xlsx'
+import { fetchDirectors } from '@/services/directorService'
 
 const movies = ref([])
+const directors = ref([])
 const currentPage = ref(1)
 const pageSize = 7
 const searchQuery = ref('')
 
-import { API_BASE_URL } from '../services/api'
-const BASE_URL = API_BASE_URL
+const BASE_URL = 'http://localhost:8080'
 
 // Modal states
 const showTrailerModal = ref(false)
 const currentTrailerUrl = ref('')
 const showAddModal = ref(false)
 const showEditModal = ref(false)
-const showDeleteModal = ref(false)
-const movieToDelete = ref(null)
+
 const isLoading = ref(false)
 const isExporting = ref(false)
+const router = useRouter()
 
 // Toast state
 const toast = ref({ show: false, message: '', type: '' })
@@ -555,34 +464,35 @@ const editForm = ref({
 
 // Computed properties
 const filteredMovies = computed(() => {
-  let filtered = movies.value
-  
+  // Loại bỏ mọi phim đã xóa mềm (an toàn nếu dữ liệu cũ lọt vào)
+  let filtered = movies.value.filter(m => !(m.daXoa === true || m.deleted === true || m.trangThai === 'DA_XOA' || m.isDeleted))
+
   // Search filter
   if (searchQuery.value) {
-    filtered = filtered.filter(movie => 
+    filtered = filtered.filter(movie =>
       movie.tenPhim.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
       movie.moTa.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
       movie.dinhDang.toLowerCase().includes(searchQuery.value.toLowerCase())
     )
   }
-  
+
   // Status filter
   if (statusFilter.value) {
     filtered = filtered.filter(movie => movie.trangThai === statusFilter.value)
   }
-  
+
   // Category filter
   if (categoryFilter.value) {
-    filtered = filtered.filter(movie => 
+    filtered = filtered.filter(movie =>
       Array.isArray(movie.theLoai) && movie.theLoai.includes(categoryFilter.value)
     )
   }
-  
+
   // Format filter
   if (formatFilter.value) {
     filtered = filtered.filter(movie => movie.dinhDang === formatFilter.value)
   }
-  
+
   return filtered
 })
 
@@ -607,39 +517,15 @@ const paginatedMovies = computed(() => {
   return filteredMovies.value.slice(start, start + pageSize)
 })
 
-const activeMovies = computed(() => 
+const activeMovies = computed(() =>
   movies.value.filter(movie => movie.trangThai === 'DANG_CHIEU').length
 )
 
-const inactiveMovies = computed(() => 
+const inactiveMovies = computed(() =>
   movies.value.filter(movie => movie.trangThai === 'NGUNG_CHIEU').length
 )
 
-const visiblePages = computed(() => {
-  const pages = []
-  const maxVisible = 5
-  let start = Math.max(1, currentPage.value - Math.floor(maxVisible / 2))
-  let end = Math.min(totalPages.value, start + maxVisible - 1)
-  
-  if (end - start + 1 < maxVisible) {
-    start = Math.max(1, end - maxVisible + 1)
-  }
-  
-  for (let i = start; i <= end; i++) {
-    pages.push(i)
-  }
-  return pages
-})
-
 // Methods
-function nextPage() {
-  if (currentPage.value < totalPages.value) currentPage.value++
-}
-
-function prevPage() {
-  if (currentPage.value > 1) currentPage.value--
-}
-
 function goToPage(page) {
   currentPage.value = page
 }
@@ -657,13 +543,20 @@ function onCloseModal() {
   showAddModal.value = false
 }
 
+function getMovieId(m) {
+  return m.idPhim || m.id || m.id_phim
+}
+
 async function onSaved() {
   showAddModal.value = false
   showToast('🎉 Lưu phim thành công!', 'success')
   try {
     const response = await fetchMovies()
-    movies.value = response.data
-    
+    const moviesData = response.data || []
+    // Loại bỏ phim đã xóa mềm khỏi danh sách chính
+    const activeList = moviesData.filter(m => !(m.daXoa === true || m.deleted === true || m.trangThai === 'DA_XOA' || m.isDeleted))
+    movies.value = activeList.sort((a, b) => (b.id || 0) - (a.id || 0))
+
     // Thông báo cho các trang khác biết có thay đổi dữ liệu
     localStorage.setItem('moviesUpdated', Date.now().toString())
     window.dispatchEvent(new CustomEvent('moviesUpdated'))
@@ -682,18 +575,36 @@ function onEdit(movie) {
   showEditModal.value = true
 }
 
-function onDelete(movie) {
-  showDeleteModal.value = true
-  movieToDelete.value = movie
-}
+
 
 function updateMovieStatus(movie) {
   showToast(`🎬 Cập nhật trạng thái phim "${movie.tenPhim}"`, 'success')
 }
 
+// Functions to manage movies list
+function addNewMovie(newMovie) {
+  // Thêm item mới lên đầu danh sách
+  movies.value.unshift(newMovie)
+  console.log('✅ New movie added to top:', newMovie)
+}
+
+function updateMovieInList(updatedMovie) {
+  const index = movies.value.findIndex(movie => movie.id === updatedMovie.id)
+  if (index !== -1) {
+    movies.value[index] = updatedMovie
+    console.log('✅ Movie updated:', updatedMovie)
+  }
+}
+
+function removeMovie(movieId) {
+  movies.value = movies.value.filter(movie => movie.id !== movieId)
+  console.log('✅ Movie removed:', movieId)
+}
+
 function getStatusClass(status) {
   const statusClasses = {
     'DANG_CHIEU': 'status-active',
+    'SAP_CHIEU': 'status-upcoming',
     'NGUNG_CHIEU': 'status-inactive'
   }
   return statusClasses[status] || 'status-default'
@@ -721,6 +632,8 @@ const formatStatus = (status) => {
   switch (status) {
     case 'DANG_CHIEU':
       return 'Đang Chiếu'
+    case 'SAP_CHIEU':
+      return 'Sắp Chiếu'
     case 'NGUNG_CHIEU':
       return 'Ngừng Chiếu'
     default:
@@ -730,37 +643,24 @@ const formatStatus = (status) => {
 
 const joinNames = (arr) => (Array.isArray(arr) ? arr.join(', ') : '')
 
-// Helper: safely read either camelCase or snake_case from API
-const field = (obj, camel, snake) => {
-  if (!obj) return undefined
-  if (obj[camel] !== undefined && obj[camel] !== null) return obj[camel]
-  return obj[snake]
-}
-
-const formatPrice = (price) => {
-  if (price == null) return ''
-  try {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price)
-  } catch {
-    return `${price} VND`
-  }
-}
-
 const fullImageUrl = (path) => {
-  if (!path) return '/dev.png'
-  const value = String(path).trim()
-  // absolute URL
-  if (/^https?:\/\//i.test(value)) return value
-  // data URL
-  if (value.startsWith('data:image')) return value
-  // relative uploads path
-  if (value.startsWith('/uploads') || value.startsWith('uploads/')) {
-    return value.startsWith('/uploads') ? `${BASE_URL}${value}` : `${BASE_URL}/${value}`
+  if (!path) return ''
+
+  // Nếu path đã là URL đầy đủ, trả về nguyên
+  if (path.startsWith('http')) {
+    return path
   }
-  // public assets
-  if (value.startsWith('/')) return value
-  // default
-  return '/dev.png'
+
+  // Nếu path bắt đầu với /uploads, thêm BASE_URL
+  if (path.startsWith('/uploads')) {
+    return `${BASE_URL}${path}`
+  }
+
+  // Trường hợp khác, thêm BASE_URL và /
+  return `${BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`.replace(
+    /([^:]\/)\/+/g,
+    '$1'
+  )
 }
 
 const logImageError = (path) => {
@@ -770,7 +670,7 @@ const logImageError = (path) => {
 
 const handleImageError = (event, path, type) => {
   console.error(`❌ [Image Load Error] Không tải được ${type} tại: ${path}`)
-  
+
   // Thay thế bằng ảnh placeholder
   const target = event.target
   if (type === 'poster') {
@@ -780,19 +680,45 @@ const handleImageError = (event, path, type) => {
     target.src = '/dev.png' // Sử dụng ảnh có sẵn trong public
     target.alt = 'Banner không khả dụng'
   }
-  
+
   // Thêm class để style khác
   target.classList.add('image-error')
 }
 
 const calculateIndex = (index) => (currentPage.value - 1) * pageSize + index + 1
 
+function findDirectorsOfMovie(movie) {
+  if (Array.isArray(movie.daoDien) && movie.daoDien.length) return movie.daoDien
+  const results = []
+  const nameStr = movie.daoDien || movie.director || ''
+  if (typeof nameStr === 'string' && nameStr.length && directors.value?.length) {
+    const names = nameStr.split(',').map(s => s.trim().toLowerCase())
+    for (const d of directors.value) {
+      const dn = (d.ten_dao_dien || d.ten || d.name || '').toLowerCase()
+      if (names.includes(dn)) results.push(d)
+    }
+  }
+  return results
+}
+
 // Lifecycle
 onMounted(async () => {
   await loadMovies()
-  
+
   // Listen for movie updates
   window.addEventListener('moviesUpdated', loadMovies)
+
+  // Load directors với error handling tốt hơn
+  try {
+    console.log('🔄 Loading directors...')
+    const res = await fetchDirectors()
+    directors.value = res.data?.data || res.data || []
+    console.log('✅ Directors loaded:', directors.value.length)
+  } catch (e) {
+    console.error('❌ Error loading directors:', e)
+    console.log('🔄 Using empty directors array')
+    directors.value = []
+  }
 })
 
 // Cleanup
@@ -804,9 +730,15 @@ async function loadMovies() {
   try {
     console.log('🔄 Loading movies...')
     const response = await fetchMovies()
-    movies.value = response.data
+
+    // Sắp xếp theo ID giảm dần để phim mới nhất lên đầu
+    const moviesData = response.data || []
+    // Loại bỏ phim đã xóa mềm khỏi danh sách chính
+    const activeList = moviesData.filter(m => !(m.daXoa === true || m.deleted === true || m.trangThai === 'DA_XOA' || m.isDeleted))
+    movies.value = activeList.sort((a, b) => (b.id || 0) - (a.id || 0))
+
     console.log('✅ Movies loaded:', movies.value.length)
-    
+
     // Debug: Kiểm tra cấu trúc dữ liệu của phim đầu tiên
     if (movies.value && movies.value.length > 0) {
       const firstMovie = movies.value[0]
@@ -814,6 +746,8 @@ async function loadMovies() {
       console.log('🔍 Available fields:', Object.keys(firstMovie))
       console.log('🔍 Poster URL field:', firstMovie.posterUrl)
       console.log('🔍 Banner URL field:', firstMovie.bannerUrl)
+    } else {
+      console.log('⚠️ Không có dữ liệu phim từ API')
     }
   } catch (error) {
     console.error('❌ [Fetch Error]:', error)
@@ -844,16 +778,21 @@ function closeEditModal() {
 async function submitEditForm() {
   isLoading.value = true
   try {
-    await updateMovie(editForm.value.idPhim, editForm.value)
-    
-    // Cập nhật local state
-    const idx = movies.value.findIndex(m => m.idPhim === editForm.value.idPhim)
-    if (idx !== -1) {
-      movies.value[idx] = { ...editForm.value }
+    const updateResponse = await updateMovie(editForm.value.idPhim, editForm.value)
+
+    // Cập nhật local state sử dụng function mới
+    if (updateResponse && updateResponse.data) {
+      updateMovieInList(updateResponse.data)
+    } else {
+      // Fallback: cập nhật thủ công
+      const idx = movies.value.findIndex(m => m.idPhim === editForm.value.idPhim)
+      if (idx !== -1) {
+        movies.value[idx] = { ...editForm.value }
+      }
     }
-    
+
     showToast('🎉 Cập nhật phim thành công!', 'success')
-    
+
     // Thông báo cho các trang khác biết có thay đổi dữ liệu
     localStorage.setItem('moviesUpdated', Date.now().toString())
     window.dispatchEvent(new CustomEvent('moviesUpdated'))
@@ -866,30 +805,7 @@ async function submitEditForm() {
   }
 }
 
-function closeDeleteModal() {
-  showDeleteModal.value = false
-  movieToDelete.value = null
-}
 
-async function confirmDeleteMovie() {
-  isLoading.value = true
-  try {
-    await deleteMovie(movieToDelete.value.idPhim)
-    // Xóa khỏi local state sau khi API thành công
-    movies.value = movies.value.filter(m => m.idPhim !== movieToDelete.value.idPhim)
-    showToast('🗑️ Xóa phim thành công!', 'success')
-    
-    // Thông báo cho các trang khác biết có thay đổi dữ liệu
-    localStorage.setItem('moviesUpdated', Date.now().toString())
-    window.dispatchEvent(new CustomEvent('moviesUpdated'))
-  } catch (error) {
-    console.error('❌ [Delete Error]:', error)
-    showToast('❌ Lỗi khi xóa phim!', 'error')
-  } finally {
-    isLoading.value = false
-    closeDeleteModal()
-  }
-}
 
 // Filter functionality
 function clearFilters() {
@@ -916,16 +832,16 @@ function exportData() {
       'Diễn viên': joinNames(movie.dienVien) || '',
       'Thể loại': joinNames(movie.theLoai) || ''
     }))
-    
+
     if (data.length === 0) {
       showToast('⚠️ Không có dữ liệu để xuất!', 'error')
       return
     }
-    
+
     // Tạo workbook và worksheet
     const workbook = XLSX.utils.book_new()
     const worksheet = XLSX.utils.json_to_sheet(data)
-    
+
     // Thiết lập column widths
     const columnWidths = [
       { wch: 30 }, // Tên phim
@@ -940,35 +856,35 @@ function exportData() {
       { wch: 20 }  // Thể loại
     ]
     worksheet['!cols'] = columnWidths
-    
+
     // Thiết lập header style (optional - sẽ được áp dụng khi mở trong Excel)
     const headerRange = XLSX.utils.decode_range(worksheet['!ref'])
     for (let col = headerRange.s.c; col <= headerRange.e.c; col++) {
       const cellAddress = XLSX.utils.encode_cell({ r: 0, c: col })
       if (!worksheet[cellAddress]) continue
-      
+
       worksheet[cellAddress].s = {
         font: { bold: true, color: { rgb: "FFFFFF" } },
         fill: { fgColor: { rgb: "4472C4" } },
         alignment: { horizontal: "center" }
       }
     }
-    
+
     // Thêm worksheet vào workbook
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Danh sách phim')
-    
+
     // Tạo file Excel
-    const excelBuffer = XLSX.write(workbook, { 
-      bookType: 'xlsx', 
+    const excelBuffer = XLSX.write(workbook, {
+      bookType: 'xlsx',
       type: 'array',
       bookSST: false
     })
-    
+
     // Tạo blob và download
-    const blob = new Blob([excelBuffer], { 
-      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' 
+    const blob = new Blob([excelBuffer], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     })
-    
+
     const link = document.createElement('a')
     const url = URL.createObjectURL(blob)
     link.setAttribute('href', url)
@@ -978,7 +894,7 @@ function exportData() {
     link.click()
     document.body.removeChild(link)
     URL.revokeObjectURL(url) // Clean up
-    
+
     showToast('📊 Xuất Excel thành công!', 'success')
   } catch (error) {
     console.error('❌ [Export Error]:', error)
@@ -1217,7 +1133,7 @@ function exportData() {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 1700px;
+  min-width: 1400px;
 }
 
 .data-table th {
@@ -1250,6 +1166,38 @@ function exportData() {
 .table-row:hover {
   background: #f8f9fa;
   transform: scale(1.01);
+}
+
+/* Directors */
+.director-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.director-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f7f9fc;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid #eef2f7;
+}
+
+.director-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+}
+
+.director-name {
+  max-width: 140px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 /* Movie info */
@@ -1306,50 +1254,6 @@ function exportData() {
   letter-spacing: 0.5px;
 }
 
-/* Age, Year, Price, Popularity */
-.td-age, .td-year, .td-price { text-align: center; }
-
-.age-badge {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 4px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.price-badge {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: white;
-  padding: 4px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.td-popularity { min-width: 120px; }
-.popularity-bar {
-  position: relative;
-  background: #e5e7eb;
-  border-radius: 8px;
-  height: 20px;
-  overflow: hidden;
-}
-.popularity-fill {
-  height: 100%;
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-  transition: width 0.3s ease;
-}
-.popularity-text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 10px;
-  font-weight: 700;
-  color: #374151;
-}
-
 .status-active {
   background: linear-gradient(135deg, #48dbfb 0%, #0abde3 100%);
   color: white;
@@ -1358,6 +1262,11 @@ function exportData() {
 .status-inactive {
   background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
   color: white;
+}
+
+.status-upcoming {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #111827;
 }
 
 .status-default {
@@ -1519,16 +1428,17 @@ function exportData() {
   border-radius: 50%;
 }
 
-input:checked + .toggle-slider {
+input:checked+.toggle-slider {
   background: linear-gradient(135deg, #48dbfb 0%, #0abde3 100%);
 }
 
-input:checked + .toggle-slider:before {
+input:checked+.toggle-slider:before {
   transform: translateX(26px);
 }
 
 /* Empty and Loading states */
-.empty-state, .loading-state {
+.empty-state,
+.loading-state {
   text-align: center;
   padding: 60px 20px;
   color: #7f8c8d;
@@ -1550,8 +1460,13 @@ input:checked + .toggle-slider:before {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 /* Pagination */
@@ -1632,7 +1547,10 @@ input:checked + .toggle-slider:before {
 /* Modal styles */
 .modal-overlay {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: rgba(44, 62, 80, 0.45);
   z-index: 1000;
   display: flex;
@@ -1642,18 +1560,23 @@ input:checked + .toggle-slider:before {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .modal-card {
   background: #fff;
   border-radius: 18px;
-  box-shadow: 0 8px 40px rgba(44,62,80,0.18);
+  box-shadow: 0 8px 40px rgba(44, 62, 80, 0.18);
   padding: 32px 28px 24px;
   min-width: 320px;
   max-width: 95vw;
-  animation: popIn 0.3s cubic-bezier(.4,2,.6,1);
+  animation: popIn 0.3s cubic-bezier(.4, 2, .6, 1);
   position: relative;
 }
 
@@ -1859,11 +1782,13 @@ input:checked + .toggle-slider:before {
 }
 
 /* Modal transition */
-.modal-fade-enter-active, .modal-fade-leave-active {
+.modal-fade-enter-active,
+.modal-fade-leave-active {
   transition: opacity 0.25s;
 }
 
-.modal-fade-enter-from, .modal-fade-leave-to {
+.modal-fade-enter-from,
+.modal-fade-leave-to {
   opacity: 0;
 }
 
@@ -1878,7 +1803,7 @@ input:checked + .toggle-slider:before {
   color: #2c3e50;
   padding: 16px 32px;
   border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(44,62,80,0.18);
+  box-shadow: 0 4px 24px rgba(44, 62, 80, 0.18);
   font-weight: 600;
   font-size: 15px;
   z-index: 2000;
@@ -1897,17 +1822,26 @@ input:checked + .toggle-slider:before {
   border-left: 6px solid #667eea;
 }
 
-.toast-fade-enter-active, .toast-fade-leave-active {
+.toast-fade-enter-active,
+.toast-fade-leave-active {
   transition: opacity 0.3s;
 }
 
-.toast-fade-enter-from, .toast-fade-leave-to {
+.toast-fade-enter-from,
+.toast-fade-leave-to {
   opacity: 0;
 }
 
 @keyframes popIn {
-  from { transform: translateX(-50%) scale(0.85); opacity: 0; }
-  to { transform: translateX(-50%) scale(1); opacity: 1; }
+  from {
+    transform: translateX(-50%) scale(0.85);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
 }
 
 /* Enhanced Filters */
@@ -2079,22 +2013,22 @@ input:checked + .toggle-slider:before {
     gap: 1rem;
     padding: 1rem;
   }
-  
+
   .filter-group {
     min-width: 100%;
   }
-  
+
   .filter-actions {
     width: 100%;
     justify-content: stretch;
   }
-  
+
   .btn-clear-filters,
   .btn-export {
     flex: 1;
     justify-content: center;
   }
-  
+
   .search-section {
     min-width: 100%;
   }
@@ -2105,15 +2039,24 @@ input:checked + .toggle-slider:before {
   animation: slideInUp 0.5s ease-out;
 }
 
-.filter-group:nth-child(1) { animation-delay: 0.1s; }
-.filter-group:nth-child(2) { animation-delay: 0.2s; }
-.filter-group:nth-child(3) { animation-delay: 0.3s; }
+.filter-group:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.filter-group:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.filter-group:nth-child(3) {
+  animation-delay: 0.3s;
+}
 
 @keyframes slideInUp {
   from {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -2165,55 +2108,55 @@ input:checked + .toggle-slider:before {
   .movie-page {
     padding: 16px;
   }
-  
+
   .page-header {
     flex-direction: column;
     gap: 20px;
     padding: 20px;
   }
-  
+
   .header-actions {
     width: 100%;
     justify-content: stretch;
   }
-  
+
   .btn {
     flex: 1;
     justify-content: center;
   }
-  
+
   .stats-section {
     grid-template-columns: 1fr;
   }
-  
+
   .table-header {
     flex-direction: column;
     gap: 16px;
     align-items: stretch;
   }
-  
+
   .filters-section {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .filter-group {
     min-width: auto;
   }
-  
+
   .search-section {
     min-width: auto;
   }
-  
+
   .search-input {
     width: 100%;
   }
-  
+
   .pagination-section {
     flex-direction: column;
     gap: 16px;
   }
-  
+
   .pagination-controls {
     flex-wrap: wrap;
     justify-content: center;

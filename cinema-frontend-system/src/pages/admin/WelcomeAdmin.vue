@@ -18,6 +18,46 @@
       </div>
       <h1>Chào mừng Quản trị viên!</h1>
       <p class="subtitle">Bạn đã đăng nhập vào hệ thống quản lý rạp chiếu phim <b>DEV CINEMA</b>.</p>
+      <!-- Hiển thị dữ liệu thực tế -->
+      <div v-if="loading" class="loading-section">
+        <div class="loading-spinner"></div>
+        <p>Đang tải dữ liệu...</p>
+      </div>
+
+      <div v-else-if="error" class="error-section">
+        <p class="error-message">⚠️ {{ error }}</p>
+        <p class="fallback-info">Đang hiển thị dữ liệu mẫu</p>
+      </div>
+
+      <div v-else class="data-overview">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">{{ users.length }}</div>
+            <div class="stat-label">Tổng người dùng</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">{{ formatCurrency(totalRevenue) }}</div>
+            <div class="stat-label">Tổng doanh thu</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">{{users.filter(u => u.trangThai === 'HOAT_DONG').length}}</div>
+            <div class="stat-label">Tài khoản hoạt động</div>
+          </div>
+        </div>
+
+        <div v-if="users.length > 0" class="recent-users">
+          <h3>Danh sách người dùng gần đây:</h3>
+          <div class="user-list">
+            <div v-for="user in users.slice(0, 3)" :key="user.idUserAccount" class="user-item">
+              <span class="user-name">{{ user.tenDangNhap }}</span>
+              <span class="user-role">{{ user.vaiTro }}</span>
+              <span class="user-status" :class="user.trangThai === 'HOAT_DONG' ? 'active' : 'inactive'">
+                {{ user.trangThai === 'HOAT_DONG' ? 'Hoạt động' : 'Không hoạt động' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="quick-actions">
         <router-link v-if="isAdmin" to="/admin/dashboard" class="quick-btn">
           <span>📊</span> Thống kê doanh thu
@@ -81,6 +121,8 @@
 // })
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { fetchUsers } from '../../services/userService'
+import { fetchTotalRevenue } from '../../services/statisticsService'
 let userRole = 'user'
 const router = useRouter()
 try {
@@ -101,9 +143,62 @@ const isEmployee = computed(() =>
     normalizedRole.includes('employee') ||
     normalizedRole.includes('staff')) && !isAdmin.value
 )
+// State thực tế
+const users = ref([])
+const totalRevenue = ref(0)
+const loading = ref(false)
+const error = ref('')
+
+// Load dữ liệu thực tế
+async function loadData() {
+  loading.value = true
+  error.value = ''
+
+  try {
+    const userInfoRaw = localStorage.getItem('userInfo')
+    const isLoggedIn = localStorage.getItem('isLoggedIn')
+    if (!userInfoRaw || !isLoggedIn) {
+      throw new Error('Chưa đăng nhập! Vui lòng đăng nhập trước.')
+    }
+
+    let token = null
+    try {
+      const parsed = JSON.parse(userInfoRaw)
+      token = parsed.accessToken || parsed.token
+    } catch (_) {
+      throw new Error('Dữ liệu đăng nhập không hợp lệ!')
+    }
+    if (!token) {
+      throw new Error('Token không tồn tại! Vui lòng đăng nhập lại.')
+    }
+
+    const usersResponse = await fetchUsers()
+    users.value = usersResponse.data || []
+
+    const revenueResponse = await fetchTotalRevenue()
+    totalRevenue.value = revenueResponse.data?.tongDoanhThu || 0
+  } catch (err) {
+    error.value = err.response?.data?.message || err.message || 'Lỗi khi tải dữ liệu'
+    users.value = [
+      { idUserAccount: 1, tenDangNhap: 'admin', vaiTro: 'Quản lý', trangThai: 'HOAT_DONG' },
+      { idUserAccount: 2, tenDangNhap: 'user1', vaiTro: 'Khách hàng', trangThai: 'HOAT_DONG' },
+      { idUserAccount: 3, tenDangNhap: 'staff1', vaiTro: 'Nhân viên bán vé', trangThai: 'HOAT_DONG' }
+    ]
+    totalRevenue.value = 1500000000
+  } finally {
+    loading.value = false
+  }
+}
+
+function formatCurrency(amount) {
+  if (!amount) return '0 ₫'
+  return amount.toLocaleString('vi-VN') + ' ₫'
+}
 onMounted(() => {
   if (isEmployee.value) {
     router.replace('/admin/employee')
+  } else {
+    loadData()
   }
 })
 </script>
@@ -215,6 +310,145 @@ h1 {
   color: #7f8c8d;
   font-size: 1rem;
   margin-top: 10px;
+}
+
+/* Loading section */
+.loading-section {
+  text-align: center;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error section */
+.error-section {
+  text-align: center;
+  padding: 20px;
+  margin: 20px 0;
+  background: #fff5f5;
+  border-radius: 12px;
+  border: 1px solid #fed7d7;
+}
+
+.error-message {
+  color: #e53e3e;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.fallback-info {
+  color: #718096;
+  font-size: 0.9rem;
+}
+
+/* Data overview */
+.data-overview {
+  margin: 24px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-item {
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #718096;
+  font-weight: 500;
+}
+
+/* Recent users */
+.recent-users {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.recent-users h3 {
+  margin: 0 0 16px 0;
+  color: #2d3748;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.user-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.user-name {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.user-role {
+  color: #4a5568;
+  font-size: 14px;
+}
+
+.user-status {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.user-status.active {
+  background: #c6f6d5;
+  color: #22543d;
+}
+
+.user-status.inactive {
+  background: #fed7d7;
+  color: #742a2a;
 }
 
 @media (max-width: 600px) {

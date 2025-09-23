@@ -40,38 +40,39 @@ try {
 
 <style scoped>
 .admin-layout {
-  display: block;
+  display: flex;
   min-height: 100vh;
-  background: #f5f7fa;
+  background: linear-gradient(135deg, #BFA2DB 0%, #B7E4C7 100%);
 }
+
 .admin-sidebar {
   width: 260px;
-  background: #1f2937;
+  background: linear-gradient(135deg, #BFA2DB 0%, #B7E4C7 100%);
   min-height: 100vh;
-  box-shadow: 2px 0 16px rgba(0,0,0,0.08);
-  z-index: 100;
+  box-shadow: 2px 0 16px rgba(191, 162, 219, 0.08);
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding-top: 36px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
 }
+
 .admin-logo {
   width: 120px;
   margin-bottom: 36px;
   border-radius: 18px;
-  box-shadow: 0 2px 12px rgba(191,162,219,0.10);
+  box-shadow: 0 2px 12px rgba(191, 162, 219, 0.10);
 }
+
 .admin-content {
-  margin-left: 260px;
+  flex: 1;
   background: #fff;
   min-height: 100vh;
-  border-radius: 0;
-  padding: 0;
-  box-shadow: none;
+  border-radius: 32px 0 0 32px;
+  margin: 24px 0 24px 0;
+  padding: 0 0 0 0;
+  box-shadow: 0 4px 32px rgba(183, 228, 199, 0.08);
+  overflow: hidden;
   position: relative;
 }
 
@@ -90,22 +91,40 @@ try {
   gap: 8px;
   z-index: 20;
 }
-.user-line { display: flex; align-items: center; gap: 8px; }
-.user-name { color: #e5e7eb; }
-.user-role { color: #93c5fd; text-transform: lowercase; }
-.dot { opacity: 0.6; }
+
+.user-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-name {
+  color: #e5e7eb;
+}
+
+.user-role {
+  color: #93c5fd;
+  text-transform: lowercase;
+}
+
+.dot {
+  opacity: 0.6;
+}
+
 @media (max-width: 900px) {
   .admin-sidebar {
     width: 70px;
     padding-top: 18px;
   }
+
   .admin-logo {
     width: 48px;
     margin-bottom: 18px;
   }
+
   .admin-content {
     border-radius: 0;
     margin: 0;
   }
 }
-</style> 
+</style>
