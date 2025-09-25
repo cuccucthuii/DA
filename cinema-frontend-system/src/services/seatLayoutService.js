@@ -3,7 +3,7 @@ import api from './api'
 // Lấy thông tin phòng chiếu thực tế
 export async function getRoomInfo(showTimeId) {
   try {
-    const response = await api.get(`/api/rooms/showtime/${showTimeId}`)
+    const response = await api.get(`/api/phong_chieu/${showTimeId}`)
     return response.data
   } catch (error) {
     console.error('Error fetching room info:', error)
@@ -11,52 +11,74 @@ export async function getRoomInfo(showTimeId) {
   }
 }
 
-// Tính toán sơ đồ ghế dựa trên diện tích phòng
-export function calculateSeatLayout(roomInfo) {
-  const { area, totalSeats, roomType } = roomInfo
-  
-  // Diện tích trung bình mỗi ghế
-  const avgSeatArea = area / totalSeats
-  
-  // Tính số hàng và cột dựa trên tỷ lệ phòng (giả sử phòng có tỷ lệ 16:9)
-  const aspectRatio = 16 / 9
-  const roomWidth = Math.sqrt(area * aspectRatio)
-  const roomHeight = area / roomWidth
-  
-  // Tính kích thước ghế (giả sử ghế vuông)
-  const seatSize = Math.sqrt(avgSeatArea)
-  
-  // Tính số cột và hàng
-  const cols = Math.floor(roomWidth / seatSize)
-  const rows = Math.floor(roomHeight / seatSize)
-  
-  // Đảm bảo không vượt quá tổng số ghế
-  const maxSeats = rows * cols
-  const actualSeats = Math.min(totalSeats, maxSeats)
-  
-  // Tạo mảng hàng (A, B, C, ...)
-  const seatRows = []
-  for (let i = 0; i < rows; i++) {
-    seatRows.push(String.fromCharCode(65 + i)) // A, B, C, ...
+export function calculateSeatLayout(seatData) {
+  if (!seatData || !Array.isArray(seatData)) {
+    console.warn('Invalid seat data provided to calculateSeatLayout')
+    return {
+      rows: [],
+      columns: [],
+      totalSeats: 0,
+      seatMap: new Map()
+    }
   }
+
+  // Extract unique rows and columns from the API data
+  const uniqueRows = [...new Set(seatData.map(seat => seat.hangGhe))].sort()
+  const uniqueCols = [...new Set(seatData.map(seat => parseInt(seat.soGhe)))].sort((a, b) => a - b)
   
-  // Tạo mảng cột (1, 2, 3, ...)
-  const seatCols = []
-  for (let i = 1; i <= cols; i++) {
-    seatCols.push(i)
+  // Create a Map for quick seat lookup by position
+  const seatMap = new Map()
+  seatData.forEach(seat => {
+    const key = `${seat.hangGhe}${seat.soGhe}`
+    seatMap.set(key, {
+      id: seat.idGheNgoi,
+      position: seat.viTriGhe,
+      price: seat.giaGhe,
+      status: seat.trangThai,
+      type: seat.loaiGhe,
+      roomId: seat.idPhongChieu,
+      roomName: seat.tenPhongChieu
+    })
+  })
+
+  // Get room info from the first seat (all seats belong to same room)
+  const firstSeat = seatData[0]
+  const roomInfo = {
+    id: firstSeat.idPhongChieu,
+    name: firstSeat.tenPhongChieu,
+    totalSeats: seatData.length,
+    availableSeats: seatData.filter(seat => seat.trangThai === 'CON_TRONG').length,
+    bookedSeats: seatData.filter(seat => seat.trangThai === 'DA_DAT').length
   }
-  
+
+  // Calculate seat type distribution
+  const seatTypes = seatData.reduce((acc, seat) => {
+    const type = seat.loaiGhe
+    if (!acc[type]) {
+      acc[type] = { count: 0, price: seat.giaGhe }
+    }
+    acc[type].count++
+    return acc
+  }, {})
+
   return {
-    rows: seatRows,
-    columns: seatCols,
-    totalSeats: actualSeats,
-    roomInfo: {
-      area,
-      avgSeatArea,
-      seatSize,
-      roomWidth,
-      roomHeight,
-      aspectRatio
+    rows: uniqueRows,
+    columns: uniqueCols,
+    totalSeats: seatData.length,
+    seatMap: seatMap,
+    roomInfo: roomInfo,
+    seatTypes: seatTypes,
+    // Helper function to get seat info by position
+    getSeat: (row, col) => seatMap.get(`${row}${col}`),
+    // Helper function to check if seat is available
+    isSeatAvailable: (row, col) => {
+      const seat = seatMap.get(`${row}${col}`)
+      return seat && seat.status === 'CON_TRONG'
+    },
+    // Helper function to get seat price by position
+    getSeatPrice: (row, col) => {
+      const seat = seatMap.get(`${row}${col}`)
+      return seat ? seat.price : 0
     }
   }
 }

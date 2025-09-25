@@ -5,7 +5,8 @@
         <!-- Close button -->
         <button class="close-btn" @click="closeModal">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
           </svg>
         </button>
 
@@ -14,7 +15,7 @@
           <div class="payment-header">
             <h2>💳 Thanh toán</h2>
             <div class="total-amount">
-              Tổng tiền: <span class="amount">{{ formatCurrency(totalAmount) }}</span>
+              Tổng tiền: <span class="amount">{{ formatCurrency(result.tongThanhToan) }}</span>
             </div>
           </div>
 
@@ -48,11 +49,7 @@
 
           <div class="payment-actions">
             <button class="btn-cancel" @click="closeModal">Hủy</button>
-            <button 
-              class="btn-pay" 
-              @click="processPayment"
-              :disabled="!selectedMethod || isLoading"
-            >
+            <button class="btn-pay" @click="processPayment" :disabled="!selectedMethod || isLoading">
               <span v-if="isLoading">Đang xử lý...</span>
               <span v-else>Thanh toán</span>
             </button>
@@ -64,7 +61,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { createSeats } from '../services/seatService'
 import { useRouter, useRoute } from 'vue-router'
 
@@ -75,6 +72,22 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  suatchieu: {
+    type: Object,
+    default: () => ({})
+  },
+  selectedSeats: {
+    type: Array,
+    default: () => []
+  },
+  selectedVoucherid: {
+    type: String,
+    default: ''
+  },
+  selectedCombos: {
+    type: Array,
+    default: () => []
+  },
   totalAmount: {
     type: Number,
     default: 0
@@ -84,7 +97,37 @@ const props = defineProps({
 const emit = defineEmits(['close', 'payment-success'])
 
 const selectedMethod = ref('')
+const result = ref({});
 const isLoading = ref(false)
+
+watch(
+  () => props.show,
+  async (newVal) => {
+    if (newVal) {
+      // chỉ gọi API khi modal mở
+      const payload = {
+        danhSachIdGheNgoi: props.selectedSeats,
+        idLichChieu: props.suatchieu?.idSuatChieu ?? null,
+        idKhachHang: 18,
+        doAnKems: props.selectedCombos.map(c => ({
+          idCombo: c.id,
+          soLuong: c.quantity
+        })),
+        idVoucher: props.selectedVoucherid || null
+      }
+      try {
+        isLoading.value = true
+        const res = await createSeats(payload)
+        result.value = res.data
+      } catch (e) {
+        console.error(e)
+      } finally {
+        isLoading.value = false
+      }
+    }
+  },
+  { immediate: true } // nếu muốn chạy ngay lần đầu
+)
 
 function closeModal() {
   emit('close')
@@ -101,28 +144,19 @@ async function processPayment() {
   }
 
   isLoading.value = true
-  
-  try {
-    // Simulate payment processing
-    const res = await createSeats(
-      {
-        danhSachIdGheNgoi: [37],
-        idLichChieu: 16,
-        idKhachHang: 18
-      }
-    );
 
-    if (selectedMethod.value == 'vnpay'){
-      
-      fetch(res.data.urlThanhToan, { method: 'GET' })
+  try {
+    if (selectedMethod.value == 'vnpay') {
+
+      fetch(result.value.urlThanhToan, { method: 'GET' })
         .then(res => res.text()) // hoặc res.json() tùy server trả gì
         .then(data => {
           window.location.href = data;
         });
-    }else{
+    } else {
       router.push({ name: 'paymentSuccess' })
     }
-    
+
   } catch (error) {
     console.error('Payment error:', error)
     alert('Lỗi thanh toán! Vui lòng thử lại.')
@@ -325,11 +359,13 @@ async function processPayment() {
 }
 
 /* Animation */
-.modal-fade-enter-active, .modal-fade-leave-active {
+.modal-fade-enter-active,
+.modal-fade-leave-active {
   transition: opacity 0.3s ease;
 }
 
-.modal-fade-enter-from, .modal-fade-leave-to {
+.modal-fade-enter-from,
+.modal-fade-leave-to {
   opacity: 0;
 }
 
@@ -351,11 +387,11 @@ async function processPayment() {
   .modal-content {
     padding: 30px 20px;
   }
-  
+
   .payment-header h2 {
     font-size: 24px;
   }
-  
+
   .amount {
     font-size: 20px;
   }
