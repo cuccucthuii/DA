@@ -5,7 +5,13 @@
         <!-- Close button -->
         <button class="close-btn" @click="closeModal">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path
+              d="M18 6L6 18M6 6L18 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
           </svg>
         </button>
 
@@ -14,15 +20,18 @@
           <div class="payment-header">
             <h2>💳 Thanh toán</h2>
             <div class="total-amount">
-              Tổng tiền: <span class="amount">{{ formatCurrency(totalAmount) }}</span>
+              Tổng tiền:
+              <span class="amount">{{ formatCurrency(totalAmount) }}</span>
             </div>
           </div>
 
           <div class="payment-methods">
             <h3>Chọn phương thức thanh toán:</h3>
             <div class="payment-options">
-
-              <label class="payment-option" :class="{ active: selectedMethod === 'vnpay' }">
+              <label
+                class="payment-option"
+                :class="{ active: selectedMethod === 'vnpay' }"
+              >
                 <input type="radio" v-model="selectedMethod" value="vnpay" />
                 <div class="option-content">
                   <div class="option-icon">🏦</div>
@@ -33,7 +42,10 @@
                 </div>
               </label>
 
-              <label class="payment-option" :class="{ active: selectedMethod === 'cash' }">
+              <label
+                class="payment-option"
+                :class="{ active: selectedMethod === 'cash' }"
+              >
                 <input type="radio" v-model="selectedMethod" value="cash" />
                 <div class="option-content">
                   <div class="option-icon">💵</div>
@@ -48,8 +60,8 @@
 
           <div class="payment-actions">
             <button class="btn-cancel" @click="closeModal">Hủy</button>
-            <button 
-              class="btn-pay" 
+            <button
+              class="btn-pay"
               @click="processPayment"
               :disabled="!selectedMethod || isLoading"
             >
@@ -64,70 +76,66 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { createSeats } from '../services/seatService'
-import { useRouter, useRoute } from 'vue-router'
+import { ref } from "vue";
+import { createSeats } from "../services/seatService";
+import { useRouter, useRoute } from "vue-router";
 
-const router = useRouter()
+const router = useRouter();
 
 const props = defineProps({
   show: {
     type: Boolean,
-    default: false
+    default: false,
   },
   totalAmount: {
     type: Number,
-    default: 0
-  }
-})
+    default: 0,
+  },
+});
 
-const emit = defineEmits(['close', 'payment-success'])
+const emit = defineEmits(["close", "payment-success"]);
 
-const selectedMethod = ref('')
-const isLoading = ref(false)
+const selectedMethod = ref("");
+const isLoading = ref(false);
 
 function closeModal() {
-  emit('close')
+  emit("close");
 }
 
 function formatCurrency(amount) {
-  return amount.toLocaleString('vi-VN') + ' ₫'
+  return amount.toLocaleString("vi-VN") + " ₫";
 }
 
 async function processPayment() {
   if (!selectedMethod.value) {
-    alert('Vui lòng chọn phương thức thanh toán!')
-    return
+    alert("Vui lòng chọn phương thức thanh toán!");
+    return;
   }
 
-  isLoading.value = true
-  
+  isLoading.value = true;
+
   try {
     // Simulate payment processing
-    const res = await createSeats(
-      {
-        danhSachIdGheNgoi: [37],
-        idLichChieu: 16,
-        idKhachHang: 18
-      }
-    );
+    const res = await createSeats({
+      danhSachIdGheNgoi: [45],
+      idLichChieu: 16,
+      idKhachHang: 18,
+    });
 
-    if (selectedMethod.value == 'vnpay'){
-      
-      fetch(res.data.urlThanhToan, { method: 'GET' })
-        .then(res => res.text()) // hoặc res.json() tùy server trả gì
-        .then(data => {
+    if (selectedMethod.value == "vnpay") {
+      fetch(res.data.urlThanhToan, { method: "GET" })
+        .then((res) => res.text()) // hoặc res.json() tùy server trả gì
+        .then((data) => {
           window.location.href = data;
         });
-    }else{
-      router.push({ name: 'paymentSuccess' })
+    } else {
+      router.push({ name: "paymentSuccess" });
     }
-    
   } catch (error) {
-    console.error('Payment error:', error)
-    alert('Lỗi thanh toán! Vui lòng thử lại.')
+    console.error("Payment error:", error);
+    alert("Lỗi thanh toán! Vui lòng thử lại.");
   } finally {
-    isLoading.value = false
+    isLoading.value = false;
   }
 }
 </script>
@@ -325,11 +333,13 @@ async function processPayment() {
 }
 
 /* Animation */
-.modal-fade-enter-active, .modal-fade-leave-active {
+.modal-fade-enter-active,
+.modal-fade-leave-active {
   transition: opacity 0.3s ease;
 }
 
-.modal-fade-enter-from, .modal-fade-leave-to {
+.modal-fade-enter-from,
+.modal-fade-leave-to {
   opacity: 0;
 }
 
@@ -351,11 +361,11 @@ async function processPayment() {
   .modal-content {
     padding: 30px 20px;
   }
-  
+
   .payment-header h2 {
     font-size: 24px;
   }
-  
+
   .amount {
     font-size: 20px;
   }
