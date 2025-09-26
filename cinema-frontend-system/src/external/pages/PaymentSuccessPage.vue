@@ -79,7 +79,8 @@ function generateTransactionId() {
 function goHome() {
   // Clear booking data
   localStorage.removeItem('bookingData')
-  router.push({ name: 'Home' })
+  // router.push({ name: 'Home' })
+  router.push('/') 
 }
 
 function bookAnother() {
